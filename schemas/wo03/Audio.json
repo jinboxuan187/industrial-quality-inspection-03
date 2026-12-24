@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "Prediction": {
+      "properties": {
+        "status": {
+          "enum": [
+            "normal",
+            "abnormal"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "anomaly_score": {
+          "title": "Anomaly Score",
+          "type": "number"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "calibrated_abnormal_probability": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Calibrated Abnormal Probability",
+          "type": "number"
+        }
+      },
+      "required": [
+        "status",
+        "anomaly_score",
+        "threshold",
+        "confidence",
+        "calibrated_abnormal_probability"
+      ],
+      "title": "Prediction",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "sample_id": {
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "task_type": {
+      "const": "audio_anomaly_detection",
+      "enum": [
+        "audio_anomaly_detection"
+      ],
+      "title": "Task Type",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "object"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "prediction": {
+      "$ref": "#/$defs/Prediction"
+    },
+    "features": {
+      "title": "Features",
+      "type": "object"
+    },
+    "segments": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Segments",
+      "type": "array"
+    },
+    "peak_segment": {
+      "title": "Peak Segment",
+      "type": "object"
+    },
+    "review_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Review Reasons",
+      "type": "array"
+    },
+    "review_required": {
+      "title": "Review Required",
+      "type": "boolean"
+    },
+    "inference_time_ms": {
+      "title": "Inference Time Ms",
+      "type": "number"
+    },
+    "images": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Images",
+      "type": "object"
+    }
+  },
+  "required": [
+    "sample_id",
+    "dataset_id",
+    "task_type",
+    "model_version",
+    "source",
+    "created_at",
+    "prediction",
+    "features",
+    "segments",
+    "peak_segment",
+    "review_reasons",
+    "review_required",
+    "inference_time_ms",
+    "images"
+  ],
+  "title": "Audio",
+  "type": "object"
+}

@@ -1,0 +1,497 @@
+{
+  "work_order": "03",
+  "subtask": "03-2",
+  "experiment_id": "D04-wo03-v2",
+  "timestamp": "2026-12-24T06:16:00+00:00",
+  "git": "05725f5b0a299792e8163ad5d4fcd6a2c4875794",
+  "parameters": {
+    "dataset": "MIMII Pump v1.1 | Zenodo 3384388",
+    "model_version": "pump-cnn-kernel-v2.1",
+    "seed": 31107,
+    "sample_rate": 16000,
+    "frame": 1024,
+    "hop": 256,
+    "mel_bins": 96,
+    "mfcc": 20,
+    "segment_seconds": 2,
+    "max_seconds": 60,
+    "min_seconds": 0.5,
+    "folds": 4,
+    "channels": "first channel (same as WO02)",
+    "augmentation": "paired -6 dB training originals and SpecAugment masks",
+    "epochs": 24,
+    "learning_rate": 0.002,
+    "batch": 48,
+    "svm_C": 8.0,
+    "ae_epochs": 60,
+    "regularization": 0.001,
+    "cnn_weights": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "false_negative_cost": 2,
+    "feature_bank": "power spectrum + log-Mel mean, variance, temporal difference and MFCC statistics",
+    "threshold_rule": "cost on group-disjoint 4-fold validation predictions, midpoint between observed scores; no test data",
+    "selected": {
+      "cnn_weight": 0.25,
+      "coef": 4.010667015559422,
+      "bias": -0.28562324634290853,
+      "threshold": 0.22415463719516993,
+      "cnn_cut": -0.020992550998926163,
+      "svc_cut": -0.061613116413354874,
+      "ae_cut": 0.5137947201728821
+    }
+  },
+  "splits": {
+    "train_originals": 80,
+    "paired_augmentations": 80,
+    "validation": "grouped 4 folds on train",
+    "test_originals": 128,
+    "conditions_db": [
+      6,
+      0,
+      -6
+    ]
+  },
+  "weights": {
+    "models/wo03/pump-cnn.pt": "64227e1b5f1fc2cc6e64570780dcbf9a682db30feffee43748db1307de85d91b",
+    "models/d04/cnn_stftmel_1.0.pth": "f2a2dab600bcda2f5fd7f161381175ae3e6375c2191bfbee9596db7000f8d70d"
+  },
+  "metrics": {
+    "n": 128,
+    "positive": 64,
+    "threshold": 0.22415463719516993,
+    "AUROC": 0.99951171875,
+    "AUPRC": 0.9995265151515151,
+    "F1": 0.7924528301886793,
+    "Recall": 0.65625,
+    "Precision": 1.0,
+    "FPR": 0.0,
+    "FNR": 0.34375,
+    "confusion_matrix_tn_fp_fn_tp": [
+      64,
+      0,
+      22,
+      42
+    ]
+  },
+  "python": "3.9.23",
+  "ai_log": "docs/wo03/AI记录.md",
+  "human_review": "pending",
+  "baseline": {
+    "n": 128,
+    "positive": 64,
+    "threshold": 0.5,
+    "AUROC": 0.991943359375,
+    "AUPRC": 0.9929361543890289,
+    "F1": 0.9333333333333333,
+    "Recall": 0.875,
+    "Precision": 1.0,
+    "FPR": 0.0,
+    "FNR": 0.125,
+    "confusion_matrix_tn_fp_fn_tp": [
+      64,
+      0,
+      8,
+      56
+    ]
+  },
+  "conditions": {
+    "+6dB": {
+      "baseline": {
+        "n": 128,
+        "positive": 64,
+        "threshold": 0.5,
+        "AUROC": 0.991943359375,
+        "AUPRC": 0.9929361543890289,
+        "F1": 0.9333333333333333,
+        "Recall": 0.875,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.125,
+        "confusion_matrix_tn_fp_fn_tp": [
+          64,
+          0,
+          8,
+          56
+        ]
+      },
+      "cnn": {
+        "n": 128,
+        "positive": 64,
+        "threshold": -0.020992550998926163,
+        "AUROC": 0.928955078125,
+        "AUPRC": 0.9554030824619462,
+        "F1": 0.8571428571428571,
+        "Recall": 0.75,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.25,
+        "confusion_matrix_tn_fp_fn_tp": [
+          64,
+          0,
+          16,
+          48
+        ]
+      },
+      "svm": {
+        "n": 128,
+        "positive": 64,
+        "threshold": -0.061613116413354874,
+        "AUROC": 1.0,
+        "AUPRC": 1.0,
+        "F1": 0.8037383177570093,
+        "Recall": 0.671875,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.328125,
+        "confusion_matrix_tn_fp_fn_tp": [
+          64,
+          0,
+          21,
+          43
+        ]
+      },
+      "ae": {
+        "n": 128,
+        "positive": 64,
+        "threshold": 0.5137947201728821,
+        "AUROC": 0.968994140625,
+        "AUPRC": 0.9767790987786695,
+        "F1": 0.8976377952755905,
+        "Recall": 0.890625,
+        "Precision": 0.9047619047619048,
+        "FPR": 0.09375,
+        "FNR": 0.109375,
+        "confusion_matrix_tn_fp_fn_tp": [
+          58,
+          6,
+          7,
+          57
+        ]
+      },
+      "anomaly_score": {
+        "n": 128,
+        "positive": 64,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.99951171875,
+        "AUPRC": 0.9995265151515151,
+        "F1": 0.7924528301886793,
+        "Recall": 0.65625,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.34375,
+        "confusion_matrix_tn_fp_fn_tp": [
+          64,
+          0,
+          22,
+          42
+        ]
+      }
+    },
+    "0dB": {
+      "baseline": {
+        "n": 128,
+        "positive": 64,
+        "threshold": 0.5,
+        "AUROC": 0.9775390625,
+        "AUPRC": 0.9823179436480224,
+        "F1": 0.8920863309352518,
+        "Recall": 0.96875,
+        "Precision": 0.8266666666666667,
+        "FPR": 0.203125,
+        "FNR": 0.03125,
+        "confusion_matrix_tn_fp_fn_tp": [
+          51,
+          13,
+          2,
+          62
+        ]
+      },
+      "cnn": {
+        "n": 128,
+        "positive": 64,
+        "threshold": -0.020992550998926163,
+        "AUROC": 0.988525390625,
+        "AUPRC": 0.992477692452914,
+        "F1": 0.8771929824561403,
+        "Recall": 0.78125,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.21875,
+        "confusion_matrix_tn_fp_fn_tp": [
+          64,
+          0,
+          14,
+          50
+        ]
+      },
+      "svm": {
+        "n": 128,
+        "positive": 64,
+        "threshold": -0.061613116413354874,
+        "AUROC": 0.99951171875,
+        "AUPRC": 0.9995154747596153,
+        "F1": 0.8256880733944955,
+        "Recall": 0.703125,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.296875,
+        "confusion_matrix_tn_fp_fn_tp": [
+          64,
+          0,
+          19,
+          45
+        ]
+      },
+      "ae": {
+        "n": 128,
+        "positive": 64,
+        "threshold": 0.5137947201728821,
+        "AUROC": 0.909912109375,
+        "AUPRC": 0.9305654565291231,
+        "F1": 0.8307692307692308,
+        "Recall": 0.84375,
+        "Precision": 0.8181818181818182,
+        "FPR": 0.1875,
+        "FNR": 0.15625,
+        "confusion_matrix_tn_fp_fn_tp": [
+          52,
+          12,
+          10,
+          54
+        ]
+      },
+      "anomaly_score": {
+        "n": 128,
+        "positive": 64,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.999755859375,
+        "AUPRC": 0.9997596153846153,
+        "F1": 0.7924528301886793,
+        "Recall": 0.65625,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.34375,
+        "confusion_matrix_tn_fp_fn_tp": [
+          64,
+          0,
+          22,
+          42
+        ]
+      }
+    },
+    "-6dB": {
+      "baseline": {
+        "n": 128,
+        "positive": 64,
+        "threshold": 0.5,
+        "AUROC": 0.927734375,
+        "AUPRC": 0.937049229791892,
+        "F1": 0.6808510638297872,
+        "Recall": 1.0,
+        "Precision": 0.5161290322580645,
+        "FPR": 0.9375,
+        "FNR": 0.0,
+        "confusion_matrix_tn_fp_fn_tp": [
+          4,
+          60,
+          0,
+          64
+        ]
+      },
+      "cnn": {
+        "n": 128,
+        "positive": 64,
+        "threshold": -0.020992550998926163,
+        "AUROC": 0.95166015625,
+        "AUPRC": 0.9698199566425562,
+        "F1": 0.896551724137931,
+        "Recall": 0.8125,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.1875,
+        "confusion_matrix_tn_fp_fn_tp": [
+          64,
+          0,
+          12,
+          52
+        ]
+      },
+      "svm": {
+        "n": 128,
+        "positive": 64,
+        "threshold": -0.061613116413354874,
+        "AUROC": 0.98779296875,
+        "AUPRC": 0.9892578555067342,
+        "F1": 0.9166666666666666,
+        "Recall": 0.859375,
+        "Precision": 0.9821428571428571,
+        "FPR": 0.015625,
+        "FNR": 0.140625,
+        "confusion_matrix_tn_fp_fn_tp": [
+          63,
+          1,
+          9,
+          55
+        ]
+      },
+      "ae": {
+        "n": 128,
+        "positive": 64,
+        "threshold": 0.5137947201728821,
+        "AUROC": 0.84912109375,
+        "AUPRC": 0.8656983625209091,
+        "F1": 0.7596899224806202,
+        "Recall": 0.765625,
+        "Precision": 0.7538461538461538,
+        "FPR": 0.25,
+        "FNR": 0.234375,
+        "confusion_matrix_tn_fp_fn_tp": [
+          48,
+          16,
+          15,
+          49
+        ]
+      },
+      "anomaly_score": {
+        "n": 128,
+        "positive": 64,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.981689453125,
+        "AUPRC": 0.986813534811033,
+        "F1": 0.8571428571428571,
+        "Recall": 0.75,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.25,
+        "confusion_matrix_tn_fp_fn_tp": [
+          64,
+          0,
+          16,
+          48
+        ]
+      }
+    }
+  },
+  "by_machine": {
+    "+6dB": {
+      "00": {
+        "n": 64,
+        "positive": 32,
+        "threshold": 0.22415463719516993,
+        "AUROC": 1.0,
+        "AUPRC": 1.0,
+        "F1": 0.8363636363636363,
+        "Recall": 0.71875,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.28125,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          9,
+          23
+        ]
+      },
+      "02": {
+        "n": 64,
+        "positive": 32,
+        "threshold": 0.22415463719516993,
+        "AUROC": 1.0,
+        "AUPRC": 1.0,
+        "F1": 0.7450980392156863,
+        "Recall": 0.59375,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.40625,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          13,
+          19
+        ]
+      }
+    },
+    "0dB": {
+      "00": {
+        "n": 64,
+        "positive": 32,
+        "threshold": 0.22415463719516993,
+        "AUROC": 1.0,
+        "AUPRC": 1.0,
+        "F1": 0.8571428571428571,
+        "Recall": 0.75,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.25,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          8,
+          24
+        ]
+      },
+      "02": {
+        "n": 64,
+        "positive": 32,
+        "threshold": 0.22415463719516993,
+        "AUROC": 1.0,
+        "AUPRC": 1.0,
+        "F1": 0.72,
+        "Recall": 0.5625,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.4375,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          14,
+          18
+        ]
+      }
+    },
+    "-6dB": {
+      "00": {
+        "n": 64,
+        "positive": 32,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.96484375,
+        "AUPRC": 0.9787311049606132,
+        "F1": 0.8771929824561403,
+        "Recall": 0.78125,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.21875,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          7,
+          25
+        ]
+      },
+      "02": {
+        "n": 64,
+        "positive": 32,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.990234375,
+        "AUPRC": 0.9902152379463516,
+        "F1": 0.8363636363636363,
+        "Recall": 0.71875,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.28125,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          9,
+          23
+        ]
+      }
+    }
+  },
+  "baseline_reproduced": true,
+  "scope": "仅同设备两台水泵的公开样本。同源三种噪声版本各 128 条，共 128 个独立原录音。使用原数据集已混合的背景噪声。"
+}

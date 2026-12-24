@@ -1,0 +1,33 @@
+{
+  "model_version": "pump-cnn-kernel-v2.2",
+  "params": {
+    "cnn_weight": 0.25,
+    "coef": 4.823740195341918,
+    "bias": 1.1068621567814076,
+    "threshold": -0.41836822032928467,
+    "cnn_cut": -0.020992550998926163,
+    "svc_cut": -0.061613116413354874,
+    "ae_cut": 0.5137947201728821
+  },
+  "calibration_metrics": {
+    "n": 256,
+    "positive": 128,
+    "threshold": -0.41836822032928467,
+    "AUROC": 0.99652099609375,
+    "AUPRC": 0.9973198356732561,
+    "F1": 0.9844961240310077,
+    "Recall": 0.9921875,
+    "Precision": 0.9769230769230769,
+    "FPR": 0.0234375,
+    "FNR": 0.0078125,
+    "confusion_matrix_tn_fp_fn_tp": [
+      125,
+      3,
+      1,
+      127
+    ]
+  },
+  "source_sha256": "f444be05ee6fe63cb4329ef39e9e675382ca7b557034c09dda3591436f9e457d",
+  "weight": "64227e1b5f1fc2cc6e64570780dcbf9a682db30feffee43748db1307de85d91b",
+  "cost": 5
+}

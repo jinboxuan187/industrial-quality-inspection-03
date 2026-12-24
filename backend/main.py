@@ -4,3 +4,5 @@ from backend import vision
 app.include_router(vision.router)
 app.title='工业质检 · 多模态工作台'
 app.version='2.0.0-rc.1'
+from backend import audio
+app.include_router(audio.router)
