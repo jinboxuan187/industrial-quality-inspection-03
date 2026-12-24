@@ -1,0 +1,11 @@
+{
+  "pairing_type": "synthetic",
+  "manifest_sha256": "c8cbf2108ccb5758edca06fe71e4e9d6980332683813c2e32852e462485c2e5e",
+  "version": "paired-concat-1.0",
+  "train_n": 80,
+  "vision_features": 1024,
+  "audio_features": 96,
+  "projected_per_branch": 24,
+  "sha256": "e87bd3b238b5ed6cfb3cc01ade987a92f2f9727d2ea6c5b8ac98419dd746b338",
+  "labels": "OR of simulated appearance and acoustic scenarios only. No metrology in learned head."
+}
