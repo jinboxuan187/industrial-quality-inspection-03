@@ -1,0 +1,603 @@
+{
+  "$defs": {
+    "Association": {
+      "additionalProperties": false,
+      "properties": {
+        "inspection_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Inspection Id",
+          "type": "string"
+        },
+        "product_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "batch_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Batch Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "3.1.0",
+          "default": "3.1.0",
+          "enum": [
+            "3.1.0"
+          ],
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "pairing_type": {
+          "enum": [
+            "synthetic",
+            "real"
+          ],
+          "title": "Pairing Type",
+          "type": "string"
+        },
+        "record_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Record Id"
+        },
+        "visual": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "measurement": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "audio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Evidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "inspection_id",
+        "product_id",
+        "batch_id",
+        "timestamp",
+        "pairing_type"
+      ],
+      "title": "Association",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "inspection_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Inspection Id",
+          "type": "string"
+        },
+        "product_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "batch_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Batch Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "result_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Result Id",
+          "type": "string"
+        },
+        "model_version": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Model Version",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "OK",
+            "NG",
+            "REVIEW"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "abnormal_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Abnormal Score"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "warning": {
+          "anyOf": [
+            {
+              "maxLength": 180,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warning"
+        }
+      },
+      "required": [
+        "inspection_id",
+        "product_id",
+        "batch_id",
+        "timestamp",
+        "result_id",
+        "model_version",
+        "sha256",
+        "status"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "FusionOutput": {
+      "additionalProperties": false,
+      "properties": {
+        "quality_status": {
+          "enum": [
+            "OK",
+            "NG",
+            "REVIEW"
+          ],
+          "title": "Quality Status",
+          "type": "string"
+        },
+        "policy_version": {
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "conflict_detected": {
+          "title": "Conflict Detected",
+          "type": "boolean"
+        },
+        "review_required": {
+          "title": "Review Required",
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "rules": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Rules",
+          "type": "array"
+        },
+        "confidence_score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Confidence Score"
+        },
+        "equipment_release": {
+          "const": false,
+          "default": false,
+          "enum": [
+            false
+          ],
+          "title": "Equipment Release",
+          "type": "boolean"
+        },
+        "pairing_type": {
+          "enum": [
+            "real",
+            "synthetic"
+          ],
+          "title": "Pairing Type",
+          "type": "string"
+        },
+        "association": {
+          "$ref": "#/$defs/Association"
+        },
+        "feature_model": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Feature Model"
+        }
+      },
+      "required": [
+        "quality_status",
+        "policy_version",
+        "conflict_detected",
+        "review_required",
+        "reasons",
+        "rules",
+        "confidence_score",
+        "pairing_type",
+        "association"
+      ],
+      "title": "FusionOutput",
+      "type": "object"
+    },
+    "Hypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "hypothesis": {
+          "title": "Hypothesis",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "confirmed": {
+          "const": false,
+          "default": false,
+          "enum": [
+            false
+          ],
+          "title": "Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hypothesis",
+        "evidence_ids"
+      ],
+      "title": "Hypothesis",
+      "type": "object"
+    },
+    "Product": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "batch_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Batch Id",
+          "type": "string"
+        },
+        "product_type": {
+          "const": "industrial_pump",
+          "default": "industrial_pump",
+          "enum": [
+            "industrial_pump"
+          ],
+          "title": "Product Type",
+          "type": "string"
+        },
+        "pairing_type": {
+          "enum": [
+            "real",
+            "synthetic"
+          ],
+          "title": "Pairing Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "batch_id",
+        "pairing_type"
+      ],
+      "title": "Product",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "location": {
+          "title": "Location",
+          "type": "string"
+        },
+        "locator": {
+          "title": "Locator",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        },
+        "suggestion": {
+          "title": "Suggestion",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "hybrid",
+            "keyword",
+            "dense"
+          ],
+          "title": "Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "document",
+        "location",
+        "locator",
+        "title",
+        "version",
+        "source_sha256",
+        "body",
+        "suggestion",
+        "scope",
+        "method"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "inspection_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Inspection Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "product_info": {
+      "$ref": "#/$defs/Product"
+    },
+    "inspection_summary": {
+      "minLength": 1,
+      "title": "Inspection Summary",
+      "type": "string"
+    },
+    "quality_level": {
+      "enum": [
+        "OK",
+        "NG",
+        "REVIEW"
+      ],
+      "title": "Quality Level",
+      "type": "string"
+    },
+    "visual_findings": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Visual Findings",
+      "type": "array"
+    },
+    "measurement_findings": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Measurement Findings",
+      "type": "array"
+    },
+    "audio_findings": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Audio Findings",
+      "type": "array"
+    },
+    "fusion_result": {
+      "$ref": "#/$defs/FusionOutput"
+    },
+    "possible_causes": {
+      "items": {
+        "$ref": "#/$defs/Hypothesis"
+      },
+      "title": "Possible Causes",
+      "type": "array"
+    },
+    "evidence_sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Evidence Sources",
+      "type": "array"
+    },
+    "confidence_score": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Confidence Score"
+    },
+    "handling_suggestion": {
+      "minLength": 1,
+      "title": "Handling Suggestion",
+      "type": "string"
+    },
+    "review_required": {
+      "title": "Review Required",
+      "type": "boolean"
+    },
+    "review_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Review Reasons",
+      "type": "array"
+    },
+    "vlm_observation": {
+      "title": "Vlm Observation",
+      "type": "object"
+    },
+    "source_ids": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Source Ids",
+      "type": "object"
+    },
+    "versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Versions",
+      "type": "object"
+    },
+    "report_version": {
+      "title": "Report Version",
+      "type": "string"
+    },
+    "production_release": {
+      "const": false,
+      "default": false,
+      "enum": [
+        false
+      ],
+      "title": "Production Release",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "inspection_id",
+    "timestamp",
+    "product_info",
+    "inspection_summary",
+    "quality_level",
+    "visual_findings",
+    "measurement_findings",
+    "audio_findings",
+    "fusion_result",
+    "possible_causes",
+    "evidence_sources",
+    "confidence_score",
+    "handling_suggestion",
+    "review_required",
+    "review_reasons",
+    "vlm_observation",
+    "source_ids",
+    "versions",
+    "report_version"
+  ],
+  "title": "Diagnosis",
+  "type": "object"
+}

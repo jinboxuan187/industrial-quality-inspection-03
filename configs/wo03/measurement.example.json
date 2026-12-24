@@ -1,0 +1,69 @@
+{
+  "camera": {
+    "calibration_id": "NUMERIC-ONLY-03",
+    "station": "DEMO-S20",
+    "image_size": [
+      1024,
+      768
+    ],
+    "K": [
+      [
+        1100.0,
+        0.0,
+        512.0
+      ],
+      [
+        0.0,
+        1100.0,
+        384.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "dist": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rectified_to_mm": [
+      [
+        0.04,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.04,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "reprojection_rms_px": 0.0,
+    "kind": "synthetic"
+  },
+  "spec": {
+    "item": "模拟孔径",
+    "nominal_mm": 20.0,
+    "lower_mm": 19.95,
+    "upper_mm": 20.05,
+    "uncertainty_mm": 0.01,
+    "reference_mm": null,
+    "document_id": "WO01-TC-12-DEMO"
+  },
+  "rois": [
+    [
+      511,
+      384,
+      250
+    ]
+  ]
+}

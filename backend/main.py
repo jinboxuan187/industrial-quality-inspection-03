@@ -8,3 +8,5 @@ from backend import audio
 app.include_router(audio.router)
 from backend import fusion
 app.include_router(fusion.router)
+from backend import diagnosis
+app.include_router(diagnosis.router)

@@ -1,0 +1,361 @@
+[
+  {
+    "scenario": "normal",
+    "expected": "OK",
+    "actual": "OK",
+    "review": false,
+    "source_ids": {
+      "visual": "ea088d798bc5b8a9cc6e9d89fe0da13fb732c4b1ead405166dbc5cc387acc80a",
+      "audio": "6020d7cb61b949a472e1476534c491b5017d4481e4d39bf1cf4f33bfae31bc51",
+      "measurement": "a8d916cb846815bfe30700abcc4faf83f160f6e76f62ef3c08466d202ecc6043"
+    },
+    "vlm_mode": "cached",
+    "trace": [
+      {
+        "node": "register",
+        "elapsed_ms": 0.11,
+        "error": null
+      },
+      {
+        "node": "appearance",
+        "elapsed_ms": 366.84,
+        "error": null
+      },
+      {
+        "node": "metrology",
+        "elapsed_ms": 113.3,
+        "error": null
+      },
+      {
+        "node": "acoustic",
+        "elapsed_ms": 189.11,
+        "error": null
+      },
+      {
+        "node": "decision",
+        "elapsed_ms": 1.18,
+        "error": null
+      },
+      {
+        "node": "vision_language",
+        "elapsed_ms": 16.93,
+        "error": null
+      },
+      {
+        "node": "references",
+        "elapsed_ms": 44.57,
+        "error": null
+      },
+      {
+        "node": "review_gate",
+        "elapsed_ms": 2.03,
+        "error": null
+      },
+      {
+        "node": "report",
+        "elapsed_ms": 1.31,
+        "error": null
+      }
+    ],
+    "success": true
+  },
+  {
+    "scenario": "conflict",
+    "expected": "REVIEW",
+    "actual": "REVIEW",
+    "review": true,
+    "source_ids": {
+      "visual": "ea088d798bc5b8a9cc6e9d89fe0da13fb732c4b1ead405166dbc5cc387acc80a",
+      "audio": "7cde73f34bfa42d639ec1ee4fdff095d3ec6ee53f3c084be0c358c54d71788d6",
+      "measurement": "a8d916cb846815bfe30700abcc4faf83f160f6e76f62ef3c08466d202ecc6043"
+    },
+    "vlm_mode": "cached",
+    "trace": [
+      {
+        "node": "register",
+        "elapsed_ms": 0.73,
+        "error": null
+      },
+      {
+        "node": "appearance",
+        "elapsed_ms": 22538.43,
+        "error": null
+      },
+      {
+        "node": "metrology",
+        "elapsed_ms": 105.9,
+        "error": null
+      },
+      {
+        "node": "acoustic",
+        "elapsed_ms": 5806.65,
+        "error": null
+      },
+      {
+        "node": "decision",
+        "elapsed_ms": 29.57,
+        "error": null
+      },
+      {
+        "node": "vision_language",
+        "elapsed_ms": 35.0,
+        "error": null
+      },
+      {
+        "node": "references",
+        "elapsed_ms": 6677.6,
+        "error": null
+      },
+      {
+        "node": "review_gate",
+        "elapsed_ms": 5.5,
+        "error": null
+      },
+      {
+        "node": "report",
+        "elapsed_ms": 2.48,
+        "error": null
+      }
+    ],
+    "success": true
+  },
+  {
+    "scenario": "oversize",
+    "expected": "NG",
+    "actual": "NG",
+    "review": false,
+    "source_ids": {
+      "visual": "ea088d798bc5b8a9cc6e9d89fe0da13fb732c4b1ead405166dbc5cc387acc80a",
+      "audio": "6020d7cb61b949a472e1476534c491b5017d4481e4d39bf1cf4f33bfae31bc51",
+      "measurement": "da3b4a0d47bcd66a1bb14c42a15f0b32aa695fafac8764d3a1ec964345cec233"
+    },
+    "vlm_mode": "cached",
+    "trace": [
+      {
+        "node": "register",
+        "elapsed_ms": 0.13,
+        "error": null
+      },
+      {
+        "node": "appearance",
+        "elapsed_ms": 317.09,
+        "error": null
+      },
+      {
+        "node": "metrology",
+        "elapsed_ms": 94.75,
+        "error": null
+      },
+      {
+        "node": "acoustic",
+        "elapsed_ms": 147.21,
+        "error": null
+      },
+      {
+        "node": "decision",
+        "elapsed_ms": 1.03,
+        "error": null
+      },
+      {
+        "node": "vision_language",
+        "elapsed_ms": 20.01,
+        "error": null
+      },
+      {
+        "node": "references",
+        "elapsed_ms": 72.04,
+        "error": null
+      },
+      {
+        "node": "review_gate",
+        "elapsed_ms": 3.42,
+        "error": null
+      },
+      {
+        "node": "report",
+        "elapsed_ms": 0.53,
+        "error": null
+      }
+    ],
+    "success": true
+  },
+  {
+    "scenario": "border",
+    "expected": "REVIEW",
+    "actual": "REVIEW",
+    "review": true,
+    "source_ids": {
+      "visual": "ea088d798bc5b8a9cc6e9d89fe0da13fb732c4b1ead405166dbc5cc387acc80a",
+      "audio": "6020d7cb61b949a472e1476534c491b5017d4481e4d39bf1cf4f33bfae31bc51",
+      "measurement": "0c77672bec6d9abd9a7ff1ee78152529d8baac8304fc6662c68b2cb820393124"
+    },
+    "vlm_mode": "cached",
+    "trace": [
+      {
+        "node": "register",
+        "elapsed_ms": 0.11,
+        "error": null
+      },
+      {
+        "node": "appearance",
+        "elapsed_ms": 352.24,
+        "error": null
+      },
+      {
+        "node": "metrology",
+        "elapsed_ms": 101.76,
+        "error": null
+      },
+      {
+        "node": "acoustic",
+        "elapsed_ms": 200.98,
+        "error": null
+      },
+      {
+        "node": "decision",
+        "elapsed_ms": 1.21,
+        "error": null
+      },
+      {
+        "node": "vision_language",
+        "elapsed_ms": 20.38,
+        "error": null
+      },
+      {
+        "node": "references",
+        "elapsed_ms": 52.34,
+        "error": null
+      },
+      {
+        "node": "review_gate",
+        "elapsed_ms": 2.45,
+        "error": null
+      },
+      {
+        "node": "report",
+        "elapsed_ms": 1.2,
+        "error": null
+      }
+    ],
+    "success": true
+  },
+  {
+    "scenario": "reject",
+    "expected": "NG",
+    "actual": "NG",
+    "review": true,
+    "source_ids": {
+      "visual": "69fdc16f6b45c79b7ae8b42b3e9fcd32fbae95ae6a19b229f1790305d6d5c24a",
+      "audio": "7cde73f34bfa42d639ec1ee4fdff095d3ec6ee53f3c084be0c358c54d71788d6",
+      "measurement": "a8d916cb846815bfe30700abcc4faf83f160f6e76f62ef3c08466d202ecc6043"
+    },
+    "vlm_mode": "cached",
+    "trace": [
+      {
+        "node": "register",
+        "elapsed_ms": 0.07,
+        "error": null
+      },
+      {
+        "node": "appearance",
+        "elapsed_ms": 275.12,
+        "error": null
+      },
+      {
+        "node": "metrology",
+        "elapsed_ms": 102.85,
+        "error": null
+      },
+      {
+        "node": "acoustic",
+        "elapsed_ms": 173.31,
+        "error": null
+      },
+      {
+        "node": "decision",
+        "elapsed_ms": 1.05,
+        "error": null
+      },
+      {
+        "node": "vision_language",
+        "elapsed_ms": 19.8,
+        "error": null
+      },
+      {
+        "node": "references",
+        "elapsed_ms": 235.1,
+        "error": null
+      },
+      {
+        "node": "review_gate",
+        "elapsed_ms": 9.2,
+        "error": null
+      },
+      {
+        "node": "report",
+        "elapsed_ms": 1.14,
+        "error": null
+      }
+    ],
+    "success": true
+  },
+  {
+    "scenario": "missing",
+    "expected": "REVIEW",
+    "actual": "REVIEW",
+    "review": true,
+    "source_ids": {
+      "visual": "ea088d798bc5b8a9cc6e9d89fe0da13fb732c4b1ead405166dbc5cc387acc80a",
+      "measurement": "a8d916cb846815bfe30700abcc4faf83f160f6e76f62ef3c08466d202ecc6043"
+    },
+    "vlm_mode": "cached",
+    "trace": [
+      {
+        "node": "register",
+        "elapsed_ms": 0.12,
+        "error": null
+      },
+      {
+        "node": "appearance",
+        "elapsed_ms": 289.91,
+        "error": null
+      },
+      {
+        "node": "metrology",
+        "elapsed_ms": 94.07,
+        "error": null
+      },
+      {
+        "node": "acoustic",
+        "elapsed_ms": 0.02,
+        "error": null
+      },
+      {
+        "node": "decision",
+        "elapsed_ms": 0.23,
+        "error": null
+      },
+      {
+        "node": "vision_language",
+        "elapsed_ms": 12.76,
+        "error": null
+      },
+      {
+        "node": "references",
+        "elapsed_ms": 95.63,
+        "error": null
+      },
+      {
+        "node": "review_gate",
+        "elapsed_ms": 4.96,
+        "error": null
+      },
+      {
+        "node": "report",
+        "elapsed_ms": 0.97,
+        "error": null
+      }
+    ],
+    "success": true
+  }
+]

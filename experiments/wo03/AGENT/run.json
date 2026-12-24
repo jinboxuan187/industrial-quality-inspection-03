@@ -1,0 +1,48 @@
+{
+  "work_order": "03",
+  "subtask": "03-4",
+  "experiment_id": "AGENT-wo03-v2",
+  "timestamp": "2026-12-24T07:52:56+00:00",
+  "git": "7ce04702a877b5e0a6ea2d6560bf0e0f75cc3963",
+  "parameters": {
+    "version": "wo03-diagnosis-1.0",
+    "nodes": [
+      "register",
+      "appearance",
+      "metrology",
+      "acoustic",
+      "decision",
+      "vision_language",
+      "references",
+      "review_gate",
+      "report"
+    ],
+    "policy": "Only typed algorithm evidence and approved knowledge affect decisions. Comments and VLM outputs have no release authority.",
+    "timeout_seconds_vlm": 300,
+    "audit": "每个节点保留输入与输出摘要、结果标识、运行时间及异常类型。原始上传文件不写入日志。"
+  },
+  "splits": {
+    "golden": 20,
+    "isolated_notes": 8,
+    "integrated_scenarios": 6
+  },
+  "weights": {
+    "workflows/diagnosis-v1.json": "9de1587b3ccafd2f3715cace7459fcc123d5773307ed491e31f1732fe6e7bda4",
+    "prompts/quality-v1.txt": "c09ad6fbed878c3ffe7514629cdce65376caf4b53379704cdabdac9acd4d6489",
+    "knowledge_base/metadata.json": "ae3389ed51192bd5c6b1e0d28b794b2cae0738dd4fa869bcba2784169e60741b"
+  },
+  "metrics": {
+    "agent_success": 1.0,
+    "traceability": 1.0,
+    "schema": 1.0,
+    "report_fields": 1.0,
+    "low_confidence_review": 1.0,
+    "untrusted_text_cases": 8,
+    "invalid_actions": 0,
+    "integrated_success": 1.0
+  },
+  "python": "3.9.23",
+  "ai_log": "docs/wo03/AI记录.md",
+  "human_review": "pending",
+  "scope": "20 个固定输入回归验证 LangGraph、检索、判定与报告，8 个无权限文字隔离用例。6 组模拟事件使用真实模型推理，视觉描述按图像及提示词摘要复用经过校验的本机结果。未验证现场产品。"
+}

@@ -1,0 +1,7 @@
+[
+ {"id":"CASE-SCREW","title":"螺钉正常图误报样本","location":"screw_test_good_004","locator":"experiments/wo03/D02/badcases.jsonl","tags":["螺钉","误报","反光","螺纹"],"body":"正常图的模型分数超过阈值，需复核螺纹边缘和反光响应。","suggestion":"检查原图与热力图的峰值位置。"},
+ {"id":"CASE-AUDIO","title":"泵声漏检实例","location":"D04_ID00_ABNORMAL_0070_+06DB","locator":"experiments/wo03/D04c/badcases.jsonl","tags":["水泵","漏检","弱异常","漏报"],"body":"工况 +6 dB 下，一条异常录音被识别为正常，最高分段为 8 至 10 秒。","suggestion":"回看异常峰值段，交叉比较同一录音的其他信噪比版本。"},
+ {"id":"DOMAIN","title":"跨工况泛化限制","location":"domains.source 和 domains.target","locator":"experiments/wo03/D05c/run.json","tags":["水泵","不同设备","跨域","新工况","D05"],"body":"D05 外测显示源域和目标域均有较高误报，不能沿用原模型作为新工况放行依据。","suggestion":"收集设备对应的独立验证数据，重新评估后再确认阈值。"},
+ {"id":"LOW","title":"模型低置信度拦截","location":"min_confidence","locator":"configs/wo03/fusion.json","tags":["置信度低","低置信度","模型不确定","人工审核"],"body":"项目联调的外观与声音置信度门槛为 0.80，低于阈值须交人工复核。","suggestion":"暂缓判定，核对成像和采集质量后复测。"},
+ {"id":"PAIR","title":"模拟配对数据边界","location":"scope 和 splits.pairing_type","locator":"experiments/wo03/FUSION/run.json","tags":["模拟配对","真实采集","关联日志","synthetic"],"body":"独立来源组合只用于演示流程，不能代表同一水泵的同步检验。","suggestion":"补充带有实际产品身份和采集时间的关联日志。"}
+]
