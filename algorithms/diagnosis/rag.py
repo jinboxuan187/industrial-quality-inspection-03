@@ -36,7 +36,9 @@ def rank(score):
     order=np.argsort(-score,kind='stable');ranks=np.empty(len(order),int);ranks[order]=np.arange(1,len(score)+1);return ranks
 
 def grounded(item):
-    p=ROOT/item['locator']
+    expected=next((d for d in corpus()[0] if d['id']==item.get('id')),None)
+    if not expected or any(item.get(k)!=expected[k] for k in ('locator','title','body','document','location','suggestion','source_sha256','version','scope')):return False
+    p=ROOT/expected['locator']
     if not p.is_file():return False
     if item['id'].startswith('WO01-'):
         source=read(p)['sources'].get(item['document'],{});return source.get('sha256')==item['source_sha256'] and source.get('rows',{}).get(item['location'])==item['body']
@@ -44,7 +46,7 @@ def grounded(item):
 
 def search(query,k=None,mode='hybrid'):
     q=query.strip();k=min(k or CFG['top_k'],8);docs=corpus()[0];s=sparse(q)
-    if not q or len(q)>240 or s.max()<CFG['lexical_min'] or re.search(r'\b(?:iso|gb/t|astm|din|asme|api\s*\d+|iec)\s*[-\d]|客户.{0,4}(标准|公差|图纸)|正式.{0,3}公差',q,re.I):return []
+    if not q or len(q)>240 or s.max()<CFG['lexical_min'] or re.search(r'(?:iso|gb(?:\s*/\s*t)?|astm|din|asme|api|iec|jb/t|en)\s*[-a-z]*\s*\d|客户.{0,8}(标准|公差|图纸)|正式.{0,5}(公差|标准|图纸)|国标|国家标准|行业标准|企业标准|国际标准',q,re.I):return []
     d=dense(q) if mode!='keyword' else None;r=CFG['rrf_k'];value=s if mode=='keyword' else d if mode=='dense' else CFG['sparse_weight']/(r+rank(s))+CFG['dense_weight']/(r+rank(d));result=[]
     for i in np.argsort(-value,kind='stable'):
         row=docs[i]

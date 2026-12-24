@@ -19,7 +19,10 @@ def task(row,mode='keyword'):
         if k=='audio':r.update(prediction=dict(status='abnormal' if state=='NG' else 'normal',anomaly_score=.91 if state=='NG' else -.65,threshold=0.,confidence=row.get('confidence',.99)),features=dict(duration_seconds=10),peak_segment=dict(start_s=2.,end_s=4.,dominant_hz=200))
         elif k=='visual':r.update(inspection_result=dict(status=state,confidence=row.get('confidence',.99)))
         else:
-            value={'NG':20.07,'OK':20.03,'REVIEW':20.045}[state];r['source'].update(kind='synthetic',calibration_id='FIXTURE-ONLY');r.update(inspection_result=dict(status=state,measurements=[dict(item='模拟孔径',measured_mm=value,lower_mm=19.95,upper_mm=20.05,uncertainty_mm=.01,interval_mm=[value-.01,value+.01],document_id='WO01-TC-12')]))
+            from algorithms.vision.measurement import assess,Specification
+            value={'NG':20.07,'OK':20.03,'REVIEW':20.045}[state];r['source'].update(kind='synthetic',calibration_id='FIXTURE-ONLY')
+            spec=Specification(item='模拟孔径',nominal_mm=20.,lower_mm=19.95,upper_mm=20.05,uncertainty_mm=.01,document_id='WO01-TC-12')
+            r.update(inspection_result=dict(status=state,measurements=[assess(value,spec)]))
         fixture[k]=r
     return dict(identity=identity,fixture=fixture,comment=row.get('note'),mode=mode)
 

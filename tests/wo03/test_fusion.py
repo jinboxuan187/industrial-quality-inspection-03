@@ -52,6 +52,19 @@ class Rules(unittest.TestCase):
                 p=root/(k+'.txt');p.write_text('protocol-fixture-'+k);record[k]=dict(**identity,file=p.name,sha256=sha(p),station_id='LAB',device_id=k);r[k]['sha256']=sha(p);log[k+'_sha256']=sha(p)
             f=root/'events.log';write(f,log);record.update(acquisition_log=f.name,acquisition_sha256=sha(f));write(root/'TEST.json',record);r.update(pairing_type='real',record_id='TEST');pair=Association.model_validate(r);verify(pair,root);self.assertRaises(ValueError,fuse,pair,dict(status='OK',training_pairs='synthetic'),root);f.write_text('changed');self.assertRaises(ValueError,verify,pair,root)
     @unittest.skipUnless(os.environ.get('QC03_LOCAL')=='1','需要本地融合报告')
+    def test_reencoded_benchmark(self):
+        from algorithms.fusion.registry import gray_digest,benchmark_hashes
+        from algorithms.common import data_root
+        from algorithms.vision.casting import gray
+        import cv2
+        r=rows(RUNS/'D03/partitions.jsonl')[0];original=data_root('D03')/r['input']
+        with tempfile.TemporaryDirectory() as folder:
+            png=Path(folder)/'repack.png';png.write_bytes(cv2.imencode('.png',gray(original))[1].tobytes())
+            self.assertNotEqual(sha(png),sha(original));self.assertIn(sha(original),benchmark_hashes());self.assertIn(gray_digest(png),benchmark_hashes())
+    def test_independent_hash_list(self):
+        from algorithms.fusion.registry import benchmark_hashes
+        self.assertGreaterEqual(len(benchmark_hashes()),7284)
+    @unittest.skipUnless(os.environ.get('QC03_LOCAL')=='1','需要本地融合报告')
     def test_same_frozen_pairs(self):
         a=rows(ROOT/'datasets/synthetic_pairs/manifest.jsonl');b=rows(RUNS/'FUSION/predictions.jsonl');self.assertEqual({r['inspection_id'] for r in a if r['split']=='test'},{r['inspection_id'] for r in b});self.assertEqual(len(b),128)
 for item in read(Path(__file__).parent/'golden/fusion.json'):setattr(Rules,'test_'+item['id'].lower(),lambda self,item=item:runrule(self,item))

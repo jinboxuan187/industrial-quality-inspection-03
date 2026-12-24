@@ -22,6 +22,12 @@ class Boundaries(unittest.TestCase):
     def test_repeat(self):self.assertAlmostEqual(repeat([20.,20.01,19.99],20.)['sd_mm'],.01)
     def test_blank(self):self.assertRaises(ValueError,locate,np.zeros((400,400),'u1'),[200,200,110])
     def test_repeat_insufficient(self):self.assertRaises(ValueError,repeat,[20],20)
+    def test_repeat_nonphysical(self):
+        for bad in [[0.,2.],[-2.,3.],[[1,2],[3,4]]]:self.assertRaises(ValueError,repeat,bad,2.)
+    def test_public_target(self):
+        from algorithms.vision.fixture import sample
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'fixture.png';specimen=sample(p);r=client.post('/api/wo03/measurement',data={'parameters':json.dumps(specimen)},files={'image':('gauge.png',p.read_bytes())});self.assertEqual(r.status_code,200,r.text[:150]);assert r.json()['source']['kind']=='synthetic';self.assertEqual(r.json()['inspection_result']['status'],'OK')
     def test_calibration_count(self):self.assertRaises(ValueError,calibrate,[],None,8,6,1,'demo','id')
     def test_v12_corrupt(self):
         r=client.post('/api/wo03/vision',data={'dataset':'D03'},files={'image':('bad.jpg',b'broken')});self.assertEqual(r.status_code,422);self.assertEqual(r.json()['detail']['code'],'INVALID_INPUT')

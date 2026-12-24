@@ -31,8 +31,13 @@ class Ledger:
             with con:yield con
         finally:con.close()
     def save(self,payload):
+        if 'diagnosis' in payload:
+            from algorithms.diagnosis.schema import Diagnosis
+            verified=Diagnosis.model_validate(payload['diagnosis'])
+            if verified.fusion_result.model_dump(mode='json')!=payload['fusion_result']:raise ValueError('检测与报告不对应')
         fusion=payload['fusion_result'];key=fusion['association']['inspection_id'];text=serialize(payload);digest=hashlib.sha256(text.encode()).hexdigest();diag=payload.get('diagnosis') or {}
         with self.session() as db:
+            db.execute('BEGIN IMMEDIATE')
             old=db.execute('SELECT digest FROM events WHERE id=?',(key,)).fetchone()
             if old:
                 if old['digest']==digest:return key
@@ -52,6 +57,7 @@ class Ledger:
         with self.session() as db:
             db.execute('BEGIN IMMEDIATE');event=db.execute('SELECT * FROM events WHERE id=?',(key,)).fetchone()
             if not event:raise KeyError('检测编号不存在')
+            if hashlib.sha256(event['payload'].encode()).hexdigest()!=event['digest']:raise ValueError('原始证据校验失败，禁止复核入库')
             n=db.execute('SELECT COUNT(*) FROM decisions WHERE id=?',(key,)).fetchone()[0]
             if n!=entry.previous_sequence:raise ValueError('复核已更新，请先刷新')
             if entry.action=='CONFIRM_OK' and (event['outcome']!='OK' or event['review']):raise ValueError('复核不能撤销异常或缺失证据，请重新检测')

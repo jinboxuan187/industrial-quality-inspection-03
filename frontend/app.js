@@ -66,7 +66,7 @@ function tile(k,c){
    rows=[['规定范围',`${num(m.lower_mm,3)} – ${num(m.upper_mm,3)} mm`],['不确定度',`±${num(m.uncertainty_mm,3)} mm`],['标定来源',q.source.kind==='synthetic'?'数值测试靶':q.source.station]];
  }else{
    main=num(r.anomaly_score);caption='文件异常分';art=signal(q);const peak=q.peak_segment;
-   rows=[['文件阈值（虚线）',num(r.threshold)],['峰值时段',`${peak.start_s} – ${peak.end_s} s`],['峰值段主频',`${num(peak.dominant_hz,1)} Hz`]];
+   rows=[['文件阈值（虚线）',num(r.threshold)],['分类置信度',pct(r.confidence)],['峰值时段',`${peak.start_s} – ${peak.end_s} s`],['峰值段主频',`${num(peak.dominant_hz,1)} Hz`]];
  }
  return start+`<div class="metric">${esc(main)}${unit?`<i>${unit}</i>`:''}<small>${esc(caption)}</small></div><div class="viz">${art}</div>${lines(rows)}<div class="inspect"><span class="mono">${esc(q.model_version)}</span>${btn('detail','查看证据','','quiet',k)}</div></article>`;
 }
@@ -106,7 +106,7 @@ function metrics(){return pageHead('BENCHMARK  /  03','模型实测','对照工�
 function sourceCard(c){return `<div class="panel"><div class="spread"><span class="pulse">${esc(c.id)}</span><span class="flag">${esc(c.location)}</span></div><h3>${esc(c.title)}</h3><p class="sub">${esc(c.body)}</p><div class="tagsline">${(c.tags||[]).slice(0,5).map(v=>`<span class="flag">${esc(v)}</span>`).join('')}</div><div class="spread" style="margin-top:auto"><span class="tiny muted">${esc(c.document)}</span>${btn('source','查看出处','arrow','quiet slim',c.id)}</div></div>`}
 function knowledge(){const result=searchResult||data.kb;return pageHead('KNOWLEDGE  /  03','质量知识库',`${data.kb.length} 条可追溯资料　·　${health?.local_resources.bge?'本机关键词与向量混合检索':'离线关键词匹配'}　·　教学参考，未经客户签核`)+`<div class="stack"><section class="panel pad stack"><form class="search" id="knowledge"><label>检索质检依据<input type="search" name="q" maxlength="240" minlength="2" placeholder="输入质量问题、检测工位或条目编号" value="${esc(query)}"></label><button class="primary">${icon('search')}检索</button>${btn('clear','全部条目')}</form><div class="actions"><span class="sub">常见问题</span>${['模态冲突','泵声异常','孔径公差','缺少必检项'].map(v=>btn('query',v,'','slim',v)).join('')}</div></section>${result.length?`<div class="spread"><h3>${query?'检索结果':'全部依据'}</h3><span class="sub">${result.length} 条记录</span></div><div class="kb">${result.map(sourceCard).join('')}</div>`:notice('当前资料无法支持该问题，请提供适用于本产品的已批准规范或补充采集证据。',true)}</div>`}
 function localSearch(text){
- if(/\b(?:iso|gb(?:\/t)?|astm|din|asme|api\s*\d+|iec)\s*[-\d]|客户.{0,6}(标准|公差|图纸)|正式.{0,5}(公差|标准|图纸)|国家标准|行业标准/i.test(text))return [];
+ if(/(?:iso|gb(?:\s*\/\s*t)?|astm|din|asme|api|iec|jb\/t|en)\s*[-a-z]*\s*\d|客户.{0,8}(标准|公差|图纸)|正式.{0,5}(公差|标准|图纸)|国标|国家标准|行业标准|企业标准|国际标准/i.test(text))return [];
  const query=text.toLowerCase(),words=new Set((query.match(/[a-z0-9.-]+|[\u4e00-\u9fff]+/g)||[]).flatMap(w=>/[a-z0-9]/.test(w)?[w]:Array.from({length:w.length-1},(_,i)=>w.slice(i,i+2))));
  return data.kb.map(row=>{const title=[row.id,row.title,...row.tags].join(' ').toLowerCase(),body=(row.body+' '+row.suggestion).toLowerCase();let score=title.includes(query)?20:0;for(const word of words)score+=title.includes(word)?3:body.includes(word)?1:0;return {row,score}}).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,8).map(v=>v.row);
 }
@@ -127,7 +127,7 @@ function showDetail(k){const c=item(),q=c.diagnosis[k+'_findings'][0],pics=c.ima
 function gallery(pics){return Object.entries(pics||{}).map(([k,url])=>`<div><h4>${esc(pictures[k]||k)}</h4>${image(url,pictures[k]||k)}</div>`).join('')}
 function rules(){const d=item().diagnosis,f=d.fusion_result,head=f.feature_model;
  modal('判定依据与复核规则',`<div class="spread"><b>${esc(f.policy_version)}</b>${tag(d.quality_level)}</div>${notice(f.reasons.join('。'))}${lines([['规则结果',labels[f.quality_status]],['触发的规则',f.rules.join(' / ')],['外观与声音冲突',f.conflict_detected?'是':'否'],['证据加权分',pct(d.confidence_score)],['模拟特征模型',head?`${labels[head.status]} · 异常分 ${num(head.ng_score)}`:'未参与'],['是否要求人工复核',d.review_required?'是':'否']])}<p>外观与声音的分类置信度分别占 ${pct(data.policy.visual_weight,0)} 和 ${pct(data.policy.audio_weight,0)}。加权分只说明两个分类器各自的把握程度，不能解释为整机合格概率。</p><p>关键尺寸明确超差，或外观不合格且置信度达到 ${pct(data.policy.confirmed_visual_ng,0)} 时，保留拒收。模态缺失、判定冲突、置信度不足和未核实的工况会触发复核。</p>${d.review_reasons.length?notice(d.review_reasons.join('。'),true):''}${citations(d.evidence_sources)}<details><summary>关联与融合 JSON</summary>${pretty(f)}</details>`)}
-const upload=(name,text,required=false)=>`<label>${esc(text)}<input type="file" name="${name}" ${required?'required':''} accept="${name==='audio'?'.wav,audio/wav':'.jpg,.jpeg,.png,.bmp,.tif,.tiff'}"></label>`;
+const upload=(name,text,required=false)=>`<label>${esc(text)}<input type="file" name="${name}" ${required?'required':''} accept="${name==='audio'?'.wav,audio/wav':'.jpg,.jpeg,.png,.bmp,.webp'}"></label>`;
 const config=()=>`<label class="wide">标定、图纸与测量区域 JSON<textarea name="parameters" spellcheck="false" placeholder="请粘贴与本次工位一致的标定与公差参数"></textarea></label><div class="wide actions">${btn('example','填入模拟示例','','slim')}${btn('config','下载配置模板','export','slim')}<small>示例仅用于 1024 × 768 数值测试靶。</small></div>`;
 function intake(){
  const heading=pageHead('INFERENCE  /  03','接入检测','运行模型需要本机安装对应资源。未验证工况仅供工程复核。',health?'<a href="/docs" class="btn" target="_blank" rel="noopener">API 文档</a>':btn('config','下载测量模板','export'));

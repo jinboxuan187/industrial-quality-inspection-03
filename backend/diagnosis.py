@@ -83,6 +83,7 @@ def health():
     available={k:all(p.is_file() for p in v) for k,v in paths.items()};example=False
     try:
         from algorithms.common import rows
-        ds=rows(RUNS/'D03/predictions.jsonl');au=rows(RUNS/'D04c/predictions.jsonl');example=all((data_root('D03')/d['input']).is_file() for d in [ds[0],ds[-1]]) and all((ROOT/r['input']).is_file() for r in au if r['snr_db']==6)
+        ds=rows(RUNS/'D03/predictions.jsonl');au=rows(RUNS/'D04c/predictions.jsonl');chosen=[next((r for r in au if r['snr_db']==6 and r['label']==a==r['prediction'] and r['confidence']>.97),None) for a in [0,1]]
+        example=all((data_root('D03')/d['input']).is_file() for d in [ds[0],ds[-1]]) and all(r and (ROOT/r['input']).is_file() for r in chosen)
     except (FileNotFoundError,ValueError,IndexError,KeyError):pass
     return dict(version='2.0.0-rc.1',utc=utc(),local_resources=available,demo_inputs=example,live_demo=example and all(available[k] for k in ['casting','pump','fusion','bge','vlm']),equipment_release=False,scope='verification')

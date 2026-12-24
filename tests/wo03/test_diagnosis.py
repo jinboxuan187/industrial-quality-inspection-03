@@ -28,6 +28,37 @@ class DiagnosisChecks(unittest.TestCase):
             data=run(task({'id':'RAG-UNAVAILABLE'}));self.assertEqual(data['diagnosis']['quality_level'],'REVIEW');self.assertEqual(data['audit'][6]['exception'],'FileNotFoundError')
     def test_template_escape(self):
         payload=run(task({'id':'TXT'}));payload['review_history']=[dict(n=1,operator='Operator',note='1 < 2 & 3 > 1',action='HOLD',created='test')];self.assertIn('1 &lt; 2 &amp; 3 &gt; 1',render(payload))
+    def test_unknown_standard_code(self):
+        for q in ['请按GB/T 99999查泵孔径公差','ISO 12345 水泵公差是多少','按企业标准确认合格吗','请按国标判断声学异常']:
+            with self.subTest(q=q):self.assertEqual(answer(q,'keyword')['status'],'insufficient')
+    def test_measurement_interval(self):
+        d=run(task({'id':'MEASURE'}))['diagnosis'];d['measurement_findings'][0]['inspection_result']['measurements'][0]['measured_mm']=22.
+        self.assertRaises(ValueError,Diagnosis.model_validate,d)
+    def test_fictitious_error(self):
+        d=run(task({'id':'REF'}))['diagnosis'];d['measurement_findings'][0]['inspection_result']['measurements'][0]['absolute_error_mm']=0
+        self.assertRaises(ValueError,Diagnosis.model_validate,d)
+    def test_invalid_source_text(self):
+        p=run(task({'id':'CITE'}));p['diagnosis']['evidence_sources'][0]['suggestion']='错误的处置建议';self.assertRaises(ValueError,render,p)
+    def test_ledger_mismatch(self):
+        p=run(task({'id':'LEDGER'}));p['fusion_result']['confidence_score']=.9
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertRaises(ValueError,Ledger(tmp).save,p)
+        self.assertRaises(ValueError,render,p)
+    def test_threshold_consistency(self):
+        d=run(task({'id':'THRESHOLD'}))['diagnosis'];d['audio_findings'][0]['prediction']['threshold']=.97
+        self.assertRaises(ValueError,Diagnosis.model_validate,d)
+    def test_no_foreign_source(self):
+        d=run(task({'id':'MISSING','a':None}))['diagnosis'];d['source_ids']['audio']='f'*64
+        self.assertRaises(ValueError,Diagnosis.model_validate,d)
+    def test_replay_measurement_and_score(self):
+        d=json.loads((ROOT/'frontend/evidence.js').read_text('utf-8-sig').strip().split('=',1)[1][:-1])['cases']['normal']['diagnosis']
+        for key in ('visual','audio','measurement'):
+            with self.subTest(modality=key):
+                rec=json.loads(json.dumps(d));entry=rec[key+'_findings'][0]
+                if key=='visual':entry['inspection_result']['ng_probability']=.8
+                elif key=='measurement':entry['inspection_result']['measurements'][0]['geometry'][0]['radius_mm']+=.1
+                else:entry['segments'][0]['anomaly_score']+=.3
+                self.assertRaises(ValueError,Diagnosis.model_validate,rec)
     def test_mismatched_record(self):
         item=run(task({'id':'G12A'}))['diagnosis'];item['audio_findings'][0]['prediction']['anomaly_score']=5.;self.assertRaises(ValueError,Diagnosis.model_validate,item)
     def test_kb_link(self):

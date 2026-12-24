@@ -35,7 +35,7 @@ class AudioGolden(unittest.TestCase):
     def test_a03_length(self):
         x,_=load(ROOT/self.sample(0)['input']);z=[featurize(x[:n])[0].shape[1:] for n in (16000,42000,120000)];self.assertEqual(len(set(z)),1);self.assertEqual(split(x[:45000])[-1][1],45000)
     def test_a04_resample(self):
-        x,_=load(ROOT/self.sample(1)['input']);x=resample_poly(x,3,2);b=io.BytesIO();wavfile.write(b,24000,np.column_stack([x,x]));res=call(b.getvalue());self.assertEqual(res.status_code,200);f=res.json()['features'];self.assertEqual((f['original_sample_rate'],f['sample_rate'],f['original_channels']),(24000,16000,2))
+        x,_=load(ROOT/self.sample(1)['input']);x=resample_poly(x,3,2);b=io.BytesIO();wavfile.write(b,24000,np.column_stack([x,x]));res=call(b.getvalue());self.assertEqual(res.status_code,200);f=res.json()['features'];self.assertTrue(res.json()['review_required']);self.assertEqual((f['original_sample_rate'],f['sample_rate'],f['original_channels']),(24000,16000,2))
     def test_a05_intermediate(self):self.assertEqual(self.runfile(self.sample(1,0))['prediction']['status'],'abnormal')
     def test_a06_stress(self):
         self.runfile(self.sample(0,-6));self.assertEqual(sum(r['error']=='FP' and r['snr_db']==-6 for r in self.items),10)

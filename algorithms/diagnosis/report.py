@@ -19,6 +19,9 @@ def media(url,alt):
 
 def render(payload):
     d=Diagnosis.model_validate(payload['diagnosis']);info=d.product_info;f=d.fusion_result;level=d.quality_level;images=payload.get('images',{});css=Path(__file__).with_name('report.css').read_text('utf-8-sig');history=payload.get('review_history',[])
+    if payload.get('fusion_result') is not None and payload['fusion_result']!=f.model_dump(mode='json'):raise ValueError('事件和报告的融合证据不一致')
+    from .rag import grounded
+    if any(not grounded(source.model_dump()) for source in d.evidence_sources):raise ValueError('引用来源已变化，须核对原始版本')
     out=[f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(d.inspection_id)} · 水泵质量检测报告</title><style>{css}</style></head><body><main>']
     def put(s):out.append(s)
     pairing='模拟配对 · 仅限验证' if info.pairing_type=='synthetic' else '现场关联 · 待正式验收'
@@ -32,12 +35,12 @@ def render(payload):
         if not items:put(f'<h3>{title}</h3><strong>暂缺</strong><p>未取得有效输入，需要补检。</p></section>');continue
         x=items[0];r=x.get('inspection_result') or x.get('prediction');status={'normal':'OK','abnormal':'NG'}.get(r['status'],r['status']);pics=images.get(key,{});put(f'<div class="split"><h3>{title}</h3>{tag(status)}</div>')
         if key=='visual':
-            primary=pct(r.get('confidence'));caption='分类置信度';art=media(pics.get('original'),'铸件原图')+media(pics.get('overlay'),'模型关注区域');cls='pair' if pics.get('original') else '';text=['原图与 Grad-CAM 关注图' if pics.get('original') else 'Grad-CAM 模型关注图','关注区域不能用作真实缺陷边界。']
+            primary=pct(r.get('confidence'));caption='分类置信度';art=media(pics.get('original'),'铸件原图')+media(pics.get('overlay'),'模型关注区域');cls='pair' if pics.get('original') else '';text=['原图与 Grad-CAM 关注图' if pics.get('original') else '模型输出为图级分类','关注区域不能用作真实缺陷边界。']
         elif key=='measurement':
             m=r['measurements'][0];primary=f"{m['measured_mm']:.4f} mm";caption=m['item']+' · '+('数值测试靶' if x['source']['kind']=='synthetic' else '现场测量');art=media(pics.get('overlay'),'亚像素边缘拟合');cls='';text=[f"公差 {m['lower_mm']:.3f} – {m['upper_mm']:.3f} mm",f"不确定度 ±{m['uncertainty_mm']:.3f} mm",f"区间 {m['interval_mm'][0]:.4f} – {m['interval_mm'][1]:.4f} mm",'依据 '+m['document_id'],'标定 '+x['source']['calibration_id']]
-            if m.get('reference_mm') is not None:text+= [f"标准件 {m['reference_mm']:.4f} mm，绝对误差 {m['absolute_error_mm']:.4f} mm"]
+            if m.get('reference_mm') is not None:text+= [f"标准件 {m['reference_mm']:.4f} mm，绝对误差 {m['absolute_error_mm']:.4f} mm，相对误差 {100*m['relative_error']:.4f}%"]
         else:
-            primary=f"{r['anomaly_score']:.4f}";caption='异常分数 · 阈值 '+f"{r['threshold']:.4f}";art=media(pics.get('waveform'),'运行声音波形')+media(pics.get('mel'),'Mel 频谱');cls='acoust';peak=x['peak_segment'];text=[f"{x['features']['duration_seconds']:g} 秒波形和 Mel 频谱",'分类置信度 '+pct(r.get('confidence')),f"峰值段 {peak['start_s']:g} – {peak['end_s']:g} 秒",f"该段主频 {peak['dominant_hz']:.1f} Hz"]
+            primary=f"{r['anomaly_score']:.4f}";caption='异常分数 · 阈值 '+f"{r['threshold']:.4f}";art=media(pics.get('waveform'),'运行声音波形')+media(pics.get('mel'),'Mel 频谱');cls='acoust';peak=x['peak_segment'];text=[f"录音时长 {x['features']['duration_seconds']:g} 秒",'分类置信度 '+pct(r.get('confidence')),f"峰值段 {peak['start_s']:g} – {peak['end_s']:g} 秒",f"该段主频 {peak['dominant_hz']:.1f} Hz"]
         put(f'<strong>{esc(primary)}</strong><small>{esc(caption)}</small>')
         if art:put(f'<div class="media {cls}">{art}</div>')
         else:put('<p class="weak">本次导出未附原始媒体</p>')
@@ -52,7 +55,7 @@ def render(payload):
     put(f'<p><b>处置建议　</b>{esc(d.handling_suggestion)}</p></div>')
     put('<section class="section2"><h2><span>03</span>质量依据与出处</h2><div class="list">')
     for h in d.evidence_sources:
-        put(f'<article><div class="mono">{esc(h.id)}</div><h3>{esc(h.title)}</h3><p>{esc(h.body)}</p><div class="weak">{esc(h.document)} · {esc(h.location)} · {esc(h.version)}</div></article>')
+        put(f'<article><div class="mono">{esc(h.id)}</div><h3>{esc(h.title)}</h3><p>{esc(h.body)}</p><div class="weak">{esc(h.document)} · {esc(h.location)} · {esc(h.version)} · {esc(h.scope)}</div></article>')
     put('</div>' if d.evidence_sources else '<p>没有可核实的质量条款，须人工补齐。</p></div>')
     put('<h2><span>04</span>复核与留痕</h2>')
     if not history:put('<p>'+('等待质量人员复查，尚无人工复核意见。' if d.review_required else '本次未触发强制复核，尚无人工签署。')+'</p>')

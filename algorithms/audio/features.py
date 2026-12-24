@@ -29,11 +29,12 @@ def load(path):
     elif x.dtype.kind=='f':x=x.astype('f')
     else:raise ValueError('不支持的音频编码')
     if not np.isfinite(x).all() or np.max(abs(x))>1.001:raise ValueError('音频幅值无效')
+    clipped=float(np.mean(np.abs(x)>=.999))
     if sr!=SR:
         g=math.gcd(sr,SR);x=resample_poly(x,SR//g,sr//g).astype('f')
     x=x-x.mean();rms=float(np.sqrt(np.mean(x*x)))
     if rms<1e-5:raise ValueError('静音或有效泵声不足，需重新录制')
-    return x,dict(sample_rate=SR,original_sample_rate=sr,original_channels=channels,channel_used=1,duration_seconds=seconds,rms_dbfs=20*math.log10(rms),clipped_fraction=float(np.mean(np.abs(x)>=.999)),segment_seconds=CFG['segment_seconds'])
+    return x,dict(sample_rate=SR,original_sample_rate=sr,original_channels=channels,channel_used=1,duration_seconds=seconds,rms_dbfs=20*math.log10(rms),clipped_fraction=clipped,segment_seconds=CFG['segment_seconds'])
 
 def split(x):
     if len(x)<LENGTH:return [(0,len(x),np.pad(x,(0,LENGTH-len(x)),mode='reflect'))]

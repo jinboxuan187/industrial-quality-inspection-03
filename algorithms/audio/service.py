@@ -24,6 +24,13 @@ def views(x):
         images[k]=_jpeg(cv2.applyColorMap((pixels*255).astype('u1'),cv2.COLORMAP_VIRIDIS))
     return images
 
+@lru_cache(1)
+def known_sources():
+    known={d['processed_sha256'] for g in inventory() for d in g}
+    for name in ['zero_manifest','calibration_manifest','audit_manifest']:
+        known.update(d['processed_sha256'] for d in rows(OUT/(name+'.jsonl')))
+    return frozenset(known)
+
 def inspect_audio(path,domain='unverified',render=True):
     if domain not in ('D04','D05','unverified'):raise ValueError('工况无效')
     start=time.perf_counter();key=sha(path);x,meta=load(path);m,v,times=featurize(x);state,modules=pretrained();cfg=calibration();raw,f=score(state,m,v,modules);pred,s=classify(raw,cfg['params']);segments=[]
@@ -32,6 +39,8 @@ def inspect_audio(path,domain='unverified',render=True):
         segments.append(dict(start_s=a,end_s=b,anomaly_score=float(s[i]),above_file_threshold=bool(s[i]>=pred['threshold']),dominant_hz=float(freq[idx])))
     meta.update(stft_frame=NFFT,hop=HOP,mel_bins=CFG['mel_bins'],mfcc=CFG['mfcc'],segment_count=len(times),domain=domain)
     flags=[]
+    if domain=='D04':
+        if key not in known_sources():flags.append('未登记的声音来源，按未验证工况处理')
     if domain!='D04':flags.append('未通过该工况的现场验证')
     if meta['clipped_fraction']>.001 or meta['duration_seconds']<2:flags.append('录音削波或有效时长不足')
     if pred['confidence']<.8:flags.append('声学分类把握不足')

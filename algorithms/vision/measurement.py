@@ -86,6 +86,8 @@ def calibrate(files, plane, cols, rows, pitch, station, identifier):
     err, K, d, _, _ = cv2.calibrateCamera([obj] * len(files), uvs, size, None, None)
     uv = cv2.undistortPoints(corners(plane), K, d, P=K).reshape(-1, 2)
     H, _ = cv2.findHomography(uv, obj[:, :2])
+    if H is None or not np.isfinite(H).all() or np.linalg.cond(H)>1e10:
+        raise ValueError("平面映射不可逆，请检查角点分布和标定姿态")
     reproj = cv2.perspectiveTransform(obj[None, :, :2].copy(), np.linalg.inv(H))[0]
     rms = float(np.sqrt(np.mean(np.sum((uv - reproj) ** 2, axis=1))))
     if not np.isfinite([err, rms]).all() or rms > 0.5 or err > 0.5:
@@ -249,7 +251,7 @@ def measure(path, camera, spec, rois):
 
 def repeat(values, ref):
     x = np.asarray(values, float)
-    if len(x) < 2 or not np.isfinite(x).all() or not np.isfinite(ref) or ref <= 0:
+    if x.ndim!=1 or len(x) < 2 or (x<=0).any() or not np.isfinite(x).all() or not np.isfinite(ref) or ref <= 0:
         raise ValueError("重复性验证至少需要两次独立有效读数和计量真值")
     return dict(
         n=len(x),

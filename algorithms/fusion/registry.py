@@ -31,6 +31,7 @@ class RealRecord(Identity):
         captures=[self.visual,self.audio,self.measurement];ts=[self.timestamp]+[q.timestamp for q in captures]
         if any((x.product_id,x.inspection_id,x.batch_id)!=(self.product_id,self.inspection_id,self.batch_id) for x in captures):raise ValueError('采集对象不一致')
         if (max(ts)-min(ts)).total_seconds()>CFG['max_span_seconds']:raise ValueError('采集窗口不一致')
+        if len({c.sha256 for c in captures})!=3:raise ValueError('采集文件不能跨模态复用')
         if self.split and not self.ground_truth:raise ValueError('真实评测集必须提供人工真值')
         return self
 
@@ -52,15 +53,33 @@ def by_id(root,identifier):
     for k in ['visual','audio','measurement']:
         cap=getattr(r,k)
         if sha(resolve(root,cap.file))!=cap.sha256 or obj.get(k+'_sha256')!=cap.sha256:raise ValueError('原始证据与日志不符')
-    if r.audio.sha256 in benchmark_hashes() or r.visual.sha256 in benchmark_hashes():raise ValueError('公开基准样本不可登记为现场真实配对')
+    deny=benchmark_hashes()
+    if any(c.sha256 in deny for c in (r.visual,r.audio,r.measurement)):
+        raise ValueError('基准样本不可登记为现场真实配对')
+    # Repacked PNGs with identical gray pixels have a different encoded file digest.
+    if gray_digest(resolve(root,r.visual.file)) in deny:
+        raise ValueError('图像像素与公开基准样本一致，须核实来源')
     return r
+
+def gray_digest(path):
+    from PIL import Image
+    import cv2, numpy as np, hashlib
+    try:
+        with Image.open(path) as image:
+            if image.size != (300,300):return None
+    except (OSError,Image.DecompressionBombError):
+        return None
+    raw=cv2.imdecode(np.frombuffer(path.read_bytes(),np.uint8),cv2.IMREAD_GRAYSCALE)
+    return None if raw is None else hashlib.sha256(raw.tobytes()).hexdigest()
 
 @lru_cache(1)
 def benchmark_hashes():
-    keys=set()
+    catalog=read(RUNS/'D03/file-hashes.json')
+    if catalog['source']!=sha(RUNS/'D03/partitions.jsonl') or catalog['unique']!=len(set(catalog['file_sha256'])):
+        raise ValueError('基准图像清单版本不符')
+    keys=set(catalog['file_sha256'])
     for f in (ROOT/'datasets/D04_MIMII_Pump/manifest.jsonl',RUNS/'D04/zero_manifest.jsonl',RUNS/'D04/calibration_manifest.jsonl',RUNS/'D04/audit_manifest.jsonl',RUNS/'D05c/predictions.jsonl',RUNS/'D03/partitions.jsonl',ROOT/'datasets/synthetic_pairs/manifest.jsonl'):
-        if f.exists():
-            for item in rows(f):keys.update(item[k] for k in ['source_sha256','processed_sha256','sha256','image_sha256','audio_sha256'] if k in item)
+        for item in rows(f):keys.update(item[k] for k in ['source_sha256','processed_sha256','sha256','image_sha256','audio_sha256'] if k in item)
     return keys
 
 def verify(pair:Association,root=PRIVATE):
@@ -77,9 +96,16 @@ def catalog(root=PRIVATE):
         try:
             rec=by_id(root,f.stem)
             if rec.inspection_id in seen:raise ValueError('检测编号重复')
+            from backend.vision import MeasureRequest
+            cfg=resolve(root,'cases/'+rec.record_id+'/measurement.json')
+            if sha(cfg)!=rec.measurement_config_sha256:raise ValueError('标定文件摘要不一致')
+            params=MeasureRequest.model_validate_json(cfg.read_bytes())
+            if params.camera.kind!='calibrated' or params.camera.station!=rec.measurement.station_id:raise ValueError('标定和工位不匹配')
             seen.add(rec.inspection_id)
             if rec.split:
                 if products.setdefault(rec.product_id,rec.split)!=rec.split:raise ValueError('同产品跨集合')
+                pix=gray_digest(resolve(root,rec.visual.file))
+                if pix is not None and groups.setdefault(pix,rec.split)!=rec.split:raise ValueError('同一灰度图跨集合')
                 for cap in (rec.visual,rec.audio,rec.measurement):
                     if groups.setdefault(cap.sha256,rec.split)!=rec.split:raise ValueError('同源数据跨集合')
             records.append(rec)
