@@ -1,0 +1,74 @@
+{
+  "utc": "2026-12-24T07:02:06+00:00",
+  "command": "QC03_LOCAL=1 python -m unittest discover -s tests/wo03 -p test_audio.py -v",
+  "commit": "ded0dfde47749d9df8a7b226991dbd9ccb0e90f6",
+  "count": 16,
+  "elapsed_seconds": 0.863,
+  "result": "passed",
+  "tests": [
+    {
+      "name": "test_a01_normal",
+      "suite": "test_audio.AudioGolden"
+    },
+    {
+      "name": "test_a02_abnormal",
+      "suite": "test_audio.AudioGolden"
+    },
+    {
+      "name": "test_a03_length",
+      "suite": "test_audio.AudioGolden"
+    },
+    {
+      "name": "test_a04_resample",
+      "suite": "test_audio.AudioGolden"
+    },
+    {
+      "name": "test_a05_intermediate",
+      "suite": "test_audio.AudioGolden"
+    },
+    {
+      "name": "test_a06_stress",
+      "suite": "test_audio.AudioGolden"
+    },
+    {
+      "name": "test_a07_domain",
+      "suite": "test_audio.AudioGolden"
+    },
+    {
+      "name": "test_a10_repeat",
+      "suite": "test_audio.AudioGolden"
+    },
+    {
+      "name": "test_aggregate",
+      "suite": "test_audio.AudioGolden"
+    },
+    {
+      "name": "test_unknown_requires_review",
+      "suite": "test_audio.AudioGolden"
+    },
+    {
+      "name": "test_a08_empty",
+      "suite": "test_audio.AudioInputs"
+    },
+    {
+      "name": "test_a09_invalid",
+      "suite": "test_audio.AudioInputs"
+    },
+    {
+      "name": "test_confusion",
+      "suite": "test_audio.AudioInputs"
+    },
+    {
+      "name": "test_cost_and_threshold",
+      "suite": "test_audio.AudioInputs"
+    },
+    {
+      "name": "test_disjoint",
+      "suite": "test_audio.AudioInputs"
+    },
+    {
+      "name": "test_wrong_domain",
+      "suite": "test_audio.AudioInputs"
+    }
+  ]
+}
