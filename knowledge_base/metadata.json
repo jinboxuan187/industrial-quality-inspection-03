@@ -1,0 +1,11 @@
+{
+  "version": "kb-03.1",
+  "count": 29,
+  "chunks_sha256": "149dd01a886420a982d86d74aa0f55483a2f974ab6f08269400eb22c29a0061d",
+  "sources": {
+    "guide.json": "8c2fce0bf28e0e6920cfa24ab73c9e45ffb7976a695747f3e4d21558f77cdc0a",
+    "notes.json": "2973b2048b1e2a49208cce7d1f8e62634cca8679ecc077feb8b9cc1193d13627",
+    "wo01.json": "7435c83feb9d10692a30d6c6c82518408e314fc8958fb419f272999f440cd15f"
+  },
+  "scope": "教学公开版及本项目实测记录。无已签署的客户规范。"
+}
