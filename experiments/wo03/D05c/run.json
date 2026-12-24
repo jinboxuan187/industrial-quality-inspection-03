@@ -1,0 +1,202 @@
+{
+  "work_order": "03",
+  "subtask": "03-2",
+  "experiment_id": "D05c-wo03-v2",
+  "timestamp": "2026-12-24T07:00:04+00:00",
+  "git": "8add79f05833a8bc244f33bb4db12bda58491696",
+  "parameters": {
+    "model_version": "pump-cnn-kernel-v2.2",
+    "dataset": "MIMII DUE Pump 4740355",
+    "selected": {
+      "cnn_weight": 0.25,
+      "coef": 4.823740195341918,
+      "bias": 1.1068621567814076,
+      "threshold": -0.41836822032928467,
+      "cnn_cut": -0.020992550998926163,
+      "svc_cut": -0.061613116413354874,
+      "ae_cut": 0.5137947201728821
+    }
+  },
+  "splits": {
+    "source_test": 60,
+    "target_test": 60
+  },
+  "weights": {
+    "models/wo03/pump-cnn.pt": "64227e1b5f1fc2cc6e64570780dcbf9a682db30feffee43748db1307de85d91b",
+    "experiments/wo03/D04c/calibration.json": "32b82fd187676d4516a96ca48b4d9d48c8741520edbb12a210854be8be51de02"
+  },
+  "metrics": {
+    "n": 120,
+    "positive": 60,
+    "threshold": -0.41836822032928467,
+    "AUROC": 0.4958333333333334,
+    "AUPRC": 0.49206955905300437,
+    "F1": 0.6081081081081081,
+    "Recall": 0.75,
+    "Precision": 0.5113636363636364,
+    "FPR": 0.7166666666666667,
+    "FNR": 0.25,
+    "confusion_matrix_tn_fp_fn_tp": [
+      17,
+      43,
+      15,
+      45
+    ]
+  },
+  "python": "3.9.23",
+  "ai_log": "docs/wo03/AI记录.md",
+  "human_review": "pending",
+  "domains": {
+    "source": {
+      "n": 60,
+      "positive": 30,
+      "threshold": -0.41836822032928467,
+      "AUROC": 0.4788888888888888,
+      "AUPRC": 0.49640684492557235,
+      "F1": 0.6027397260273972,
+      "Recall": 0.7333333333333333,
+      "Precision": 0.5116279069767442,
+      "FPR": 0.7,
+      "FNR": 0.26666666666666666,
+      "confusion_matrix_tn_fp_fn_tp": [
+        9,
+        21,
+        8,
+        22
+      ]
+    },
+    "target": {
+      "n": 60,
+      "positive": 30,
+      "threshold": -0.41836822032928467,
+      "AUROC": 0.5066666666666666,
+      "AUPRC": 0.5051004158402166,
+      "F1": 0.6133333333333333,
+      "Recall": 0.7666666666666667,
+      "Precision": 0.5111111111111111,
+      "FPR": 0.7333333333333333,
+      "FNR": 0.23333333333333334,
+      "confusion_matrix_tn_fp_fn_tp": [
+        8,
+        22,
+        7,
+        23
+      ]
+    }
+  },
+  "by_section": {
+    "source": {
+      "00": {
+        "n": 20,
+        "positive": 10,
+        "threshold": -0.41836822032928467,
+        "AUROC": 0.61,
+        "AUPRC": 0.6847619047619047,
+        "F1": 0.6086956521739131,
+        "Recall": 0.7,
+        "Precision": 0.5384615384615384,
+        "FPR": 0.6,
+        "FNR": 0.3,
+        "confusion_matrix_tn_fp_fn_tp": [
+          4,
+          6,
+          3,
+          7
+        ]
+      },
+      "01": {
+        "n": 20,
+        "positive": 10,
+        "threshold": -0.41836822032928467,
+        "AUROC": 0.22000000000000003,
+        "AUPRC": 0.39959190018787544,
+        "F1": 0.6666666666666666,
+        "Recall": 1.0,
+        "Precision": 0.5,
+        "FPR": 1.0,
+        "FNR": 0.0,
+        "confusion_matrix_tn_fp_fn_tp": [
+          0,
+          10,
+          0,
+          10
+        ]
+      },
+      "02": {
+        "n": 20,
+        "positive": 10,
+        "threshold": -0.41836822032928467,
+        "AUROC": 0.48,
+        "AUPRC": 0.5624283559577676,
+        "F1": 0.5,
+        "Recall": 0.5,
+        "Precision": 0.5,
+        "FPR": 0.5,
+        "FNR": 0.5,
+        "confusion_matrix_tn_fp_fn_tp": [
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    },
+    "target": {
+      "00": {
+        "n": 20,
+        "positive": 10,
+        "threshold": -0.41836822032928467,
+        "AUROC": 0.57,
+        "AUPRC": 0.5840617664069676,
+        "F1": 0.5263157894736842,
+        "Recall": 0.5,
+        "Precision": 0.5555555555555556,
+        "FPR": 0.4,
+        "FNR": 0.5,
+        "confusion_matrix_tn_fp_fn_tp": [
+          6,
+          4,
+          5,
+          5
+        ]
+      },
+      "01": {
+        "n": 20,
+        "positive": 10,
+        "threshold": -0.41836822032928467,
+        "AUROC": 0.47,
+        "AUPRC": 0.4902216737510855,
+        "F1": 0.6666666666666666,
+        "Recall": 1.0,
+        "Precision": 0.5,
+        "FPR": 1.0,
+        "FNR": 0.0,
+        "confusion_matrix_tn_fp_fn_tp": [
+          0,
+          10,
+          0,
+          10
+        ]
+      },
+      "02": {
+        "n": 20,
+        "positive": 10,
+        "threshold": -0.41836822032928467,
+        "AUROC": 0.44999999999999996,
+        "AUPRC": 0.572874342719544,
+        "F1": 0.6153846153846154,
+        "Recall": 0.8,
+        "Precision": 0.5,
+        "FPR": 0.8,
+        "FNR": 0.2,
+        "confusion_matrix_tn_fp_fn_tp": [
+          2,
+          8,
+          2,
+          8
+        ]
+      }
+    }
+  },
+  "scope": "仅外测，禁止将 D05 用于阈值再选择。"
+}
