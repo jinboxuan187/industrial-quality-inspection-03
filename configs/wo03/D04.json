@@ -1,0 +1,11 @@
+{
+ "dataset":"MIMII Pump v1.1 | Zenodo 3384388",
+ "model_version":"pump-cnn-kernel-v2.1",
+ "seed": 31107, "sample_rate":16000, "frame":1024,"hop":256,"mel_bins":96,"mfcc":20,
+ "segment_seconds":2, "max_seconds":60, "min_seconds":0.5, "folds":4,
+ "channels":"first channel (same as WO02)","augmentation":"paired -6 dB training originals and SpecAugment masks",
+ "epochs":24,"learning_rate":0.002,"batch":48,"svm_C":8.0,"ae_epochs":60,"regularization":0.001,
+ "cnn_weights":[0.25,0.5,0.75,1.0], "false_negative_cost":2,
+ "feature_bank":"power spectrum + log-Mel mean, variance, temporal difference and MFCC statistics",
+ "threshold_rule":"cost on group-disjoint 4-fold validation predictions, midpoint between observed scores; no test data"
+}
