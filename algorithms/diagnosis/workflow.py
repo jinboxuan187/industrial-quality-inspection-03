@@ -45,6 +45,9 @@ def infer(state,k):
     if k=='visual':
         from algorithms.vision.service import inspect_image
         result,views,vec=inspect_image('D03',path,render=True,features=True);features[k]=vec;extra['overlay']=views['overlay'];images[k]={key:_jpeg(v) for key,v in views.items()}
+        from src.runner import _image
+        import cv2,numpy as np
+        image=_image(Path(path));image.thumbnail((900,900));images[k]['original']=_jpeg(cv2.cvtColor(np.asarray(image),cv2.COLOR_RGB2BGR))
     elif k=='audio':
         from algorithms.audio.service import inspect_audio
         result,views,vec=inspect_audio(path,task.get('domain','unverified'),render=True);images[k]=views;features[k]=vec
