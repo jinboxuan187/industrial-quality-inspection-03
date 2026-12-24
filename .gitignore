@@ -79,3 +79,6 @@ runs/
 calibration/private/
 datasets/real_pairs/private/
 experiments/wo03/**/maps/
+
+datasets/metrology/zeiss/
+
