@@ -1,0 +1,178 @@
+{
+  "$defs": {
+    "Capture": {
+      "additionalProperties": false,
+      "properties": {
+        "inspection_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Inspection Id",
+          "type": "string"
+        },
+        "product_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Product Id",
+          "type": "string"
+        },
+        "batch_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Batch Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "format": "date-time",
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "file": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "station_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Station Id",
+          "type": "string"
+        },
+        "device_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Device Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "inspection_id",
+        "product_id",
+        "batch_id",
+        "timestamp",
+        "file",
+        "sha256",
+        "station_id",
+        "device_id"
+      ],
+      "title": "Capture",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "inspection_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Inspection Id",
+      "type": "string"
+    },
+    "product_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Product Id",
+      "type": "string"
+    },
+    "batch_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Batch Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "record_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Record Id",
+      "type": "string"
+    },
+    "pairing_type": {
+      "const": "real",
+      "enum": [
+        "real"
+      ],
+      "title": "Pairing Type",
+      "type": "string"
+    },
+    "visual": {
+      "$ref": "#/$defs/Capture"
+    },
+    "audio": {
+      "$ref": "#/$defs/Capture"
+    },
+    "measurement": {
+      "$ref": "#/$defs/Capture"
+    },
+    "acquisition_log": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Acquisition Log",
+      "type": "string"
+    },
+    "acquisition_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Acquisition Sha256",
+      "type": "string"
+    },
+    "verified_by": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Verified By",
+      "type": "string"
+    },
+    "measurement_config_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Measurement Config Sha256",
+      "type": "string"
+    },
+    "split": {
+      "anyOf": [
+        {
+          "enum": [
+            "train",
+            "validation",
+            "test"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Split"
+    },
+    "ground_truth": {
+      "anyOf": [
+        {
+          "enum": [
+            "OK",
+            "NG"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ground Truth"
+    }
+  },
+  "required": [
+    "inspection_id",
+    "product_id",
+    "batch_id",
+    "timestamp",
+    "record_id",
+    "pairing_type",
+    "visual",
+    "audio",
+    "measurement",
+    "acquisition_log",
+    "acquisition_sha256",
+    "verified_by",
+    "measurement_config_sha256"
+  ],
+  "title": "RealRecord",
+  "type": "object"
+}
