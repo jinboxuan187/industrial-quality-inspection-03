@@ -22,7 +22,7 @@ def mistakes(items):
     return [dict(r,observation=('正常录音在本条件越过阈值，检查背景设备和主频重叠。' if r['prediction'] else '异常录音在本条件未越过阈值，对照峰值段与同源其他噪声版本。'),cause_status='unconfirmed') for r in items if r['error']]
 
 def evaluate():
-    _,_,test,stress=inventory();zero=rows(OUT/'zero_manifest.jsonl');assert [(r['source_path'],r['label']) for r in zero]==[(r['source_path'],r['label']) for r in test]
+    _,_,test,stress=inventory();zero=sorted(rows(OUT/'zero_manifest.jsonl'),key=lambda r:r['source_path']);assert [(r['source_path'],r['label']) for r in zero]==[(r['source_path'],r['label']) for r in test]
     fit=read(OUT/'fit.json');assert sha(WEIGHT)==fit['weight'];p=fit['params'];saved=read(ROOT/'reports/d04/experiments/d04-cnn-stftmel-1.0/metrics.json')
     allrows=[];stats={};machines={};traces={};cutoffs={};
     for tag,group in [('+6dB',test),('0dB',zero),('-6dB',stress)]:
@@ -35,3 +35,4 @@ def evaluate():
     write(OUT/'predictions.jsonl',allrows);write(OUT/'badcases.jsonl',mistakes(allrows));write(OUT/'curves.json',traces);write(OUT/'threshold_sensitivity.json',cutoffs)
     record('D04','03-2',dict(**CFG,selected=p),dict(train_originals=80,paired_augmentations=80,validation='grouped 4 folds on train',test_originals=128,conditions_db=[6,0,-6]),[WEIGHT,original.WEIGHTS],stats['+6dB']['anomaly_score'],dict(baseline=stats['+6dB']['baseline'],conditions=stats,by_machine=machines,baseline_reproduced=True,scope='仅同设备两台水泵的公开样本。同源三种噪声版本各 128 条，共 128 个独立原录音。使用原数据集已混合的背景噪声。'))
 if __name__=='__main__':evaluate()
+
