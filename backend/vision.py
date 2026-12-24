@@ -21,7 +21,7 @@ class Finding(BaseModel):
     measurements:list[dict]
     confidence:Optional[float]=Field(default=None,ge=0,le=1)
 class Visual(BaseModel):
-    model_config=ConfigDict(extra='allow')
+    model_config=ConfigDict(extra='allow',protected_namespaces=())
     sample_id:str
     dataset_id:Literal['D01','D02','D03','DIM']
     task_type:Literal['visual_inspection','dimensional_measurement']
@@ -50,3 +50,4 @@ def dimension(image:UploadFile=File(...),parameters:str=Form(...)):
         cfg=MeasureRequest.model_validate_json(parameters)
         data,view=measure(paths['image'],cfg.camera,cfg.spec,cfg.rois)
         return Visual(**data,images={'overlay':_jpeg(view)})
+
