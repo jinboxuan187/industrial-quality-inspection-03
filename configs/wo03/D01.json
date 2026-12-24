@@ -1,0 +1,5 @@
+{
+  "model_version":"pcb-yolov8n-ms-v2", "dataset":"DeepPCB-local-1500-v1",
+  "initial_weights":"models/D01/best.pt", "training":{"epochs":36,"batch":8,"imgsz":608,"multi_scale":0.16,"optimizer":"AdamW","lr0":0.00052,"lrf":0.06,"warmup_epochs":1.5,"cos_lr":true,"mosaic":0.15,"close_mosaic":8,"hsv_h":0.0,"hsv_s":0.0,"hsv_v":0.0,"scale":0.18,"flipud":0.5,"fliplr":0.5,"seed":321,"patience":13,"amp":false},
+  "inference":{"imgsz":608,"iou":0.7,"floor":0.001,"confidence":0.25,"match_iou":0.5,"size_area_px":1024,"flip_tta":true}
+}
