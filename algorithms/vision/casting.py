@@ -12,8 +12,8 @@ CFG=read(CONFIG/'D03.json')
 DEVICE='cuda' if torch.cuda.is_available() else 'cpu'
 
 def partition():
-    root=data_root('D03')
-    with (ROOT/'experiments/d03/manifest.csv').open(encoding='utf-8-sig') as f: source=list(csv.DictReader(f))
+    from algorithms.common import rows
+    source=rows(ROOT/'datasets/D03/splits.jsonl')
     test_keys={row['sha256'] for row in source if row['split']=='test'}
     split={'train':[],'validation':[],'test':[],'excluded':[]}
     for r in source:
