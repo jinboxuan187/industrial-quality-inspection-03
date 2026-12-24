@@ -10,7 +10,9 @@ from scipy.special import expit
 def predict_rows(samples):
     state,modules=pretrained();params=state['params'];base=original.load_model();result=[]
     for r in samples:
-        p=check_source(r);x,meta=load(p);m,v,spans=featurize(x);raw,_=score(state,m,v,modules);a,s=classify(raw,params);f=original.predict_one(p,base)['anomaly_score'];y=r['label']
+        p=check_source(r);x,meta=load(p);m,v,spans=featurize(x);raw,_=score(state,m,v,modules);a,s=classify(raw,params);y=r['label']
+        # Match the original Torch float32 sigmoid including upper-tail ties.
+        with original.torch.inference_mode():f=float(original.torch.sigmoid(base(original.torch.from_numpy(original.features(p))[None,None]))[0])
         pred=int(a['status']=='abnormal');peak=int(s.argmax());top_band=int(m[peak].mean(1).argmax())
         result.append(dict(case_id=r['case_id'],source=r['source_path'],input=r['input_path'],sha256=sha(p),label=int(y),prediction=pred,error=('FP' if pred else 'FN') if y!=pred else None,**a,baseline=f,cnn=float(raw[:,0].mean()),svm=float(raw[:,1].mean()),ae=float(raw[:,2].mean()),domain=r.get('domain'),section=r.get('section'),machine_id=r.get('machine_id'),snr_db=r.get('snr_db'),peak_time=spans[peak],peak_energy_mel_bin=top_band,segment_margins=s.tolist(),model_version=CFG['model_version']))
     return result
@@ -31,7 +33,7 @@ def evaluate():
         print(tag,stats[tag]['anomaly_score'],flush=True)
     for k,z in [('+6dB','metrics_test_6dB'),('-6dB','metrics_paired_noise_stress_minus6dB_on_independent_holdout')]:
         for metric in ('AUROC','AUPRC','F1','Recall'):
-            if abs(stats[k]['baseline'][metric]-saved[z][metric])>1e-6:raise ValueError('未复现基线 '+metric)
+            if abs(stats[k]['baseline'][metric]-saved[z][metric])>1e-6:raise ValueError(f'未复现基线 {k} {metric} {stats[k]["baseline"][metric]} {saved[z][metric]}')
     write(OUT/'predictions.jsonl',allrows);write(OUT/'badcases.jsonl',mistakes(allrows));write(OUT/'curves.json',traces);write(OUT/'threshold_sensitivity.json',cutoffs)
     record('D04','03-2',dict(**CFG,selected=p),dict(train_originals=80,paired_augmentations=80,validation='grouped 4 folds on train',test_originals=128,conditions_db=[6,0,-6]),[WEIGHT,original.WEIGHTS],stats['+6dB']['anomaly_score'],dict(baseline=stats['+6dB']['baseline'],conditions=stats,by_machine=machines,baseline_reproduced=True,scope='仅同设备两台水泵的公开样本。同源三种噪声版本各 128 条，共 128 个独立原录音。使用原数据集已混合的背景噪声。'))
 if __name__=='__main__':evaluate()
