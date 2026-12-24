@@ -1,0 +1,67 @@
+"""Offline work-order checks. Run with QC03_LOCAL=1 for model and camera verification."""
+import unittest,os,json,tempfile,math
+from pathlib import Path
+from fastapi.testclient import TestClient
+import numpy as np,cv2
+from algorithms.common import data_root,read,rows,RUNS,ROOT,sha
+from algorithms.vision.measurement import Camera,Specification,assess,repeat,locate,measure,calibrate
+from backend.main import app
+client=TestClient(app)
+LOCAL=os.environ.get('QC03_LOCAL')=='1'
+
+def spec(**kw):
+    data=dict(item='bore',nominal_mm=20.,lower_mm=19.95,upper_mm=20.05,uncertainty_mm=.01,document_id='DEMO-ONLY')
+    return Specification(**{**data,**kw})
+
+class Boundaries(unittest.TestCase):
+    def test_clear(self):self.assertEqual(assess(20.03,spec())['status'],'OK')
+    def test_boundary(self):self.assertEqual(assess(20.045,spec())['status'],'REVIEW')
+    def test_lower(self):self.assertEqual(assess(19.93,spec())['status'],'NG')
+    def test_invalid_limits(self):self.assertRaises(ValueError,spec,lower_mm=21.)
+    def test_error_needs_reference(self):self.assertIsNone(assess(20.01,spec())['absolute_error_mm'])
+    def test_repeat(self):self.assertAlmostEqual(repeat([20.,20.01,19.99],20.)['sd_mm'],.01)
+    def test_blank(self):self.assertRaises(ValueError,locate,np.zeros((400,400),'u1'),[200,200,110])
+    def test_repeat_insufficient(self):self.assertRaises(ValueError,repeat,[20],20)
+    def test_calibration_count(self):self.assertRaises(ValueError,calibrate,[],None,8,6,1,'demo','id')
+    def test_v12_corrupt(self):
+        r=client.post('/api/wo03/vision',data={'dataset':'D03'},files={'image':('bad.jpg',b'broken')});self.assertEqual(r.status_code,422);self.assertEqual(r.json()['detail']['code'],'INVALID_INPUT')
+    def test_forbid_other_dataset(self):self.assertEqual(client.post('/api/wo03/vision',data={'dataset':'D05'},files={'image':('bad.png',b'x')}).status_code,422)
+    def test_invalid_spec_upload(self):self.assertEqual(client.post('/api/wo03/measurement',data={'parameters':'{}'},files={'image':('f.png',b'x')}).status_code,422)
+
+@unittest.skipUnless(LOCAL,'Requires private weights and licensed local data')
+class VisionGolden(unittest.TestCase):
+    def infer(self,ds,row,control=False):
+        root=data_root(ds)/'screw' if ds=='D02' else data_root(ds);x=root/row['template' if control else 'input'];files={'image':(x.name,x.read_bytes())}
+        if ds=='D01':files['template']=('tmpl.jpg',(root/row['template']).read_bytes())
+        r=client.post('/api/wo03/vision',data={'dataset':ds},files=files);self.assertEqual(r.status_code,200,r.text[:200]);j=r.json();self.assertEqual(j['source']['sha256'],sha(x));self.assertTrue(j['images']['overlay'].startswith('data:image/jpeg'));return j
+    def pick(self,ds,y):return next(v for v in rows(RUNS/ds/'predictions.jsonl') if v['label']==v['prediction']==y)
+    def test_v01_pcb_classes(self):
+        from src.d01.recompute_metrics import iou
+        row=rows(RUNS/'D01/predictions.jsonl')[0];j=self.infer('D01',row);boxes=j['inspection_result']['defects'];self.assertTrue(boxes)
+        self.assertTrue(any(iou(b['bbox'],gt)>=.5 for b in boxes for gt in row['gt'].get(b['class_name'],[])))
+        self.assertEqual(len(set(k for r in rows(RUNS/'D01/predictions.jsonl') for k in r['gt'])),6)
+    def test_v02_small(self):
+        z=read(RUNS/'D01/run.json')['size_groups']['small'];self.assertEqual(z['optimized']['ground_truth'],646)
+        for m in ['recall','mAP50']:self.assertGreater(z['optimized'][m],z['baseline'][m])
+    def test_v03_self_control(self):
+        self.assertEqual(self.infer('D01',rows(RUNS/'D01/predictions.jsonl')[0],True)['inspection_result']['defects'],[])
+        controls=rows(RUNS/'D01/controls.jsonl');self.assertEqual((len(controls),sum(bool(r['defects']) for r in controls)),(332,0))
+    def test_v04_normal(self):
+        j=self.infer('D02',self.pick('D02',0));self.assertEqual(j['inspection_result']['status'],'OK')
+    def test_v05_defect(self):
+        j=self.infer('D02',self.pick('D02',1));self.assertIn('heatmap',j['images']);self.assertEqual(j['inspection_result']['status'],'NG')
+    def test_v06_ok(self):self.assertEqual(self.infer('D03',self.pick('D03',0))['inspection_result']['status'],'OK')
+    def test_v07_ng(self):
+        j=self.infer('D03',self.pick('D03',1));self.assertIn('attention',j['images']);self.assertEqual(j['inspection_result']['status'],'NG');self.assertFalse(j['inspection_result']['defects'])
+    def test_v08_plate(self):
+        plate=read(RUNS/'PLATE/run.json');self.assertLess(plate['metrics']['reprojection_rms_px'],.5);self.assertFalse(set(plate['splits']['fit_images'])&set(plate['splits']['test_images']))
+    def test_v09_independent(self):
+        seg=rows(RUNS/'CMM/segments.jsonl');self.assertEqual(len(seg),2646);self.assertLess(np.mean([abs(r['measured_mm']-r['cmm_reference_mm']) for r in seg]),.1);self.assertLess(read(RUNS/'PLATE/run.json')['metrics']['MAE_mm'],.1)
+    def test_v10_outside_demo_band(self):
+        r=read(RUNS/'PLATE/run.json')['measurements'][0];s=spec(nominal_mm=59,lower_mm=58.95,upper_mm=59.05,reference_mm=r['reference_mm']);self.assertEqual(assess(r['measured_mm'],s)['status'],'NG')
+    def test_v11_reject_missing_markers(self):
+        from algorithms.vision.plate import BASE,centers
+        g=cv2.imdecode(np.fromfile(BASE/'cam5_7.png',dtype=np.uint8),0);self.assertRaises(ValueError,centers,g)
+    def test_template_required(self):
+        p=data_root('D01')/rows(RUNS/'D01/predictions.jsonl')[0]['input'];r=client.post('/api/wo03/vision',data={'dataset':'D01'},files={'image':(p.name,p.read_bytes())});self.assertEqual(r.status_code,422)
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "Defect": {
+      "properties": {
+        "class_name": {
+          "title": "Class Name",
+          "type": "string"
+        },
+        "class_id": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Class Id",
+          "type": "integer"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "bbox": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Bbox",
+          "type": "array"
+        }
+      },
+      "required": [
+        "class_name",
+        "class_id",
+        "confidence",
+        "bbox"
+      ],
+      "title": "Defect",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": true,
+      "properties": {
+        "status": {
+          "enum": [
+            "OK",
+            "NG",
+            "REVIEW"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "defects": {
+          "items": {
+            "$ref": "#/$defs/Defect"
+          },
+          "title": "Defects",
+          "type": "array"
+        },
+        "anomaly_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Anomaly Score"
+        },
+        "measurements": {
+          "items": {
+            "type": "object"
+          },
+          "title": "Measurements",
+          "type": "array"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "status",
+        "defects",
+        "anomaly_score",
+        "measurements"
+      ],
+      "title": "Finding",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "sample_id": {
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "dataset_id": {
+      "enum": [
+        "D01",
+        "D02",
+        "D03",
+        "DIM"
+      ],
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "task_type": {
+      "enum": [
+        "visual_inspection",
+        "dimensional_measurement"
+      ],
+      "title": "Task Type",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "object"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "inspection_result": {
+      "$ref": "#/$defs/Finding"
+    },
+    "images": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Images",
+      "type": "object"
+    }
+  },
+  "required": [
+    "sample_id",
+    "dataset_id",
+    "task_type",
+    "model_version",
+    "source",
+    "created_at",
+    "inspection_result",
+    "images"
+  ],
+  "title": "Visual",
+  "type": "object"
+}

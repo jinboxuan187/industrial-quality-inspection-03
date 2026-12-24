@@ -1,0 +1,98 @@
+{
+  "work_order": "03",
+  "subtask": "03-1",
+  "experiment_id": "CMM-wo03-v2",
+  "timestamp": "2026-12-24T05:49:50+00:00",
+  "git": "23ddf7e465d8eaaeeb308e34211b780dcab0041c",
+  "parameters": {
+    "dataset": "Zeiss CMM / 10.17632/wf2gfcsxch.2",
+    "method": "DLT + Brown distortion + binocular triangulation + calibration residual grid",
+    "units": "mm"
+  },
+  "splits": {
+    "available_fit_positions": 10125,
+    "train_positions": 10124,
+    "verification_positions": 1029
+  },
+  "weights": {
+    "experiments/wo03/CMM/cameras.json": "8e33b83a305e62e23bd6f5fba9beffff73d87179afd1c90008c45f41ab31bf0b"
+  },
+  "metrics": {
+    "segment_count": 2646,
+    "mae_mm": 0.01135002546776635,
+    "max_abs_mm": 0.09820883258474566,
+    "p95_mm": 0.038159175636774734,
+    "between_setup_rms_sd_mm": 0.01674903451055323,
+    "max_reprojection_rms_px": 0.02413352839266483
+  },
+  "python": "3.9.23",
+  "ai_log": "docs/wo03/AI记录.md",
+  "human_review": "pending",
+  "datasets": {
+    "set1": {
+      "fit": "302a83c3881917a4b7d1532f7b58395411fcc4fe7d85074f183bc2ff8036bd9b",
+      "verification": "69b37c2ae7acc815af3515b9b272c5d54f1055b016bd1bb9b40bac2614258c4f"
+    },
+    "set2": {
+      "fit": "207a4255d72d77eef7b94f0d693bc31c911e4d90d82973f9b54578589a3e2596",
+      "verification": "393755c76c0d50163f01b6a9fc439db89cb331e73edb4212223e685e17907dc0"
+    },
+    "set3": {
+      "fit": "660f539e2645408b34022959a6b4f494447b45718159b946b0a342b4ec2b5528",
+      "verification": "b30097529887dc1cedd11f942dcd4f8a238921fb32ee21b7ccb57cc6827e5ba4"
+    }
+  },
+  "sets": [
+    {
+      "set": "set1",
+      "serials": [
+        "U502669",
+        "U502801"
+      ],
+      "fit_positions": 3375,
+      "excluded_fit_indices_zero_based": [],
+      "verification_positions": 343,
+      "segments": 882,
+      "raw_mae_mm": 0.01179021558416054,
+      "mae_mm": 0.011318206844552824,
+      "max_abs_mm": 0.09820883258474566,
+      "p95_abs_mm": 0.03734535737095398,
+      "point_3d_mae_mm": 0.037079594235779986
+    },
+    {
+      "set": "set2",
+      "serials": [
+        "U502669",
+        "U502801"
+      ],
+      "fit_positions": 3374,
+      "excluded_fit_indices_zero_based": [
+        116
+      ],
+      "verification_positions": 343,
+      "segments": 882,
+      "raw_mae_mm": 0.010442154300557484,
+      "mae_mm": 0.011569278842486243,
+      "max_abs_mm": 0.09274469919900241,
+      "p95_abs_mm": 0.04260592724382944,
+      "point_3d_mae_mm": 0.036593401429086896
+    },
+    {
+      "set": "set3",
+      "serials": [
+        "U503403",
+        "U503407"
+      ],
+      "fit_positions": 3375,
+      "excluded_fit_indices_zero_based": [],
+      "verification_positions": 343,
+      "segments": 882,
+      "raw_mae_mm": 0.010351525885384431,
+      "mae_mm": 0.011162590716259984,
+      "max_abs_mm": 0.09624949279449879,
+      "p95_abs_mm": 0.03567177758725534,
+      "point_3d_mae_mm": 0.03217007131454082
+    }
+  ],
+  "scope": "独立时段采集的双目亚像素观测与三坐标测量机对照。跨布置离散度不等同于同一工位的重复性。未验证用户水泵尺寸。"
+}

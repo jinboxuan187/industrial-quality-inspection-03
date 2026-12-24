@@ -65,3 +65,20 @@ reports/最终验证报告.html
 datasets/D02/inventory.jsonl
 experiments/D01/evidence/index.json
 
+# WO03 private artifacts, training caches and local calibration records
+*.local.json
+*.joblib
+*.safetensors
+*.bin
+*.gguf
+*.cache
+*.tmp
+*.sqlite3-*
+Ultralytics/
+runs/
+calibration/private/
+datasets/real_pairs/private/
+experiments/wo03/**/maps/
+
+datasets/metrology/zeiss/
+

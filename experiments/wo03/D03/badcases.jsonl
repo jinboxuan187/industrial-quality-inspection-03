@@ -1,0 +1,2 @@
+{"stage": "WO02", "case_id": "cast_def_0_150", "error": "FN", "label": 1, "ng_probability": 0.0917629823088646, "reason": "只有图级标签。核对边缘对比度、遮挡和局部纹理，需人工确认物理原因。"}
+{"stage": "WO02", "case_id": "cast_def_0_1591", "error": "FN", "label": 1, "ng_probability": 0.21487276256084442, "reason": "只有图级标签。核对边缘对比度、遮挡和局部纹理，需人工确认物理原因。"}

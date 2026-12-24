@@ -1,0 +1,6 @@
+{
+ "model_version":"screw-wrn50-local-320-v2", "dataset":"MVTec AD screw, WO02 official test",
+ "image_size":320, "map_size":224, "backbone":"wide_resnet50_2-95faca4d.pth", "layers":[2,3],
+ "seed":30591,"neighbors":1,"calibration_stride":8,"bank_per_image":110,"score_top_k":3,
+ "pool":3,"threshold_quantile":0.975,"sigma_pixels":3.2,"embedding_channels":384
+}

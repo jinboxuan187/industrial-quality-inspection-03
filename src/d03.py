@@ -19,9 +19,7 @@ from sklearn.metrics import (
 DATA = Path.home() / "Desktop/archive/casting_data/casting_data"
 local_config = Path(__file__).resolve().parents[1] / "configs/datasets.local.json"
 if local_config.exists():
-    DATA = Path(
-        json.loads(local_config.read_text(encoding="utf-8-sig")).get("D03", DATA)
-    ).expanduser()
+    DATA = Path(json.loads(local_config.read_text(encoding="utf-8-sig")).get("D03", DATA)).expanduser()
 ART = Path(__file__).resolve().parents[1]
 OUT = ART / "experiments/d03"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
@@ -32,7 +30,7 @@ random.seed(SEED)
 
 
 def label(p):
-    return 0 if p.parent.name == "ok_front" else 1
+    return {"ok_front": 0, "def_front": 1}[p.parent.name]
 
 
 def files(split):
@@ -98,11 +96,7 @@ def audit():
             h = (d[:8, :8] > np.median(d[1:8, 1:8])).ravel()
             dist = min(int(np.count_nonzero(h != q)) for q in testph.values()) if testph else 64
         else:
-            dist = (
-                min(int(cv2.norm(h, q, cv2.NORM_HAMMING)) for q in testph.values())
-                if testph
-                else 64
-            )
+            dist = min(int(cv2.norm(h, q, cv2.NORM_HAMMING)) for q in testph.values()) if testph else 64
         if dist <= 2:
             near.append(
                 {
@@ -122,9 +116,7 @@ def audit():
         for g in exact:
             for part, p, y in g:
                 w.writerow([digest(p)[0], part, p, y])
-    with (OUT / "near_duplicates_pending_review.csv").open(
-        "w", newline="", encoding="utf-8-sig"
-    ) as f:
+    with (OUT / "near_duplicates_pending_review.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=["train_path", "nearest_test_phash_distance", "action"])
         w.writeheader()
         w.writerows(near)
@@ -152,9 +144,7 @@ def audit():
         "label_mapping": {"ok_front": 0, "def_front": 1},
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
-    (OUT / "audit.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf8"
-    )
+    (OUT / "audit.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return removed
 
@@ -202,6 +192,7 @@ def model_load(pretrained=True):
 
 
 def train(epochs=8):
+    (ART / "models").mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     removed = audit()
     tr = [p for p in files("train") if p not in removed]
@@ -257,9 +248,7 @@ def train(epochs=8):
 
 
 def load_model(path=None):
-    ck = torch.load(
-        path or ART / "models/d03_resnet18_v1.pt", map_location=DEVICE, weights_only=False
-    )
+    ck = torch.load(path or ART / "models/d03_resnet18_v1.pt", map_location=DEVICE, weights_only=False)
     m = model_load(False)
     m.load_state_dict(ck["state_dict"])
     m.to(DEVICE).eval()
@@ -366,7 +355,9 @@ def save_eval(rows, y, p, s):
 def predict(image_path):
     path = Path(image_path)
     m, ck = load_model()
-    x, _, _ = Cast([path])[0]
+    from PIL import Image
+
+    x = Cast([]).tf(Image.open(path).convert("L"))
     z = m(x.unsqueeze(0).to(DEVICE))
     prob = float(z.softmax(1)[0, 1].cpu())
     pred = int(prob >= 0.5)

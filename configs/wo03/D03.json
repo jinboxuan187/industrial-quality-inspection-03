@@ -1,0 +1,8 @@
+{
+  "model_version":"casting-r18-r34-d4-v2", "dataset":"Casting v2 / official test 715",
+  "seed":8123,"val_modulo":10,"architectures":["resnet18","resnet34"],"sizes":[224,256],
+  "initial":["resnet18-f37072fd.pth","resnet34-b627a593.pth"],"epochs":12,"batch":32,
+  "lr":0.00024,"weight_decay":0.00015,"threshold":0.5,"tta":"8 rotations and reflections / mean logits",
+  "validation":"sha256(decoded grayscale) mod 10 == 0, chosen only inside the WO02 training pool",
+  "selection":"minimum binary validation log loss per backbone", "augmentation":["flips","quarter turns and low contrast jitter"]
+}
