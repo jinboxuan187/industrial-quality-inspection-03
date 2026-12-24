@@ -3,6 +3,7 @@
 from __future__ import annotations
 import math, cv2, numpy as np
 from pathlib import Path
+from typing import Optional
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from algorithms.common import sha, utc, write
 
@@ -14,7 +15,7 @@ class Specification(BaseModel):
     lower_mm: float = Field(ge=0)
     upper_mm: float = Field(gt=0)
     uncertainty_mm: float = Field(ge=0)
-    reference_mm: float | None = Field(default=None, gt=0)
+    reference_mm: Optional[float] = Field(default=None, gt=0)
     document_id: str = Field(min_length=1, max_length=120)
 
     @model_validator(mode="after")
@@ -278,3 +279,4 @@ if __name__ == "__main__":
     )
     write(args.out, cam.model_dump())
     print(cam.model_dump_json())
+
