@@ -1,0 +1,168 @@
+{
+  "run_id": "d04-paired-holdout-v1.1",
+  "command": "eval",
+  "model_version": "d04-cnn-stftmel-1.0",
+  "by_machine": {
+    "plus6dB": {
+      "00": {
+        "n": 64,
+        "positive": 32,
+        "threshold": 0.5,
+        "AUROC": 1.0,
+        "AUPRC": 1.0,
+        "F1": 0.8571428571428571,
+        "Recall": 0.75,
+        "Precision": 1.0,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          8,
+          24
+        ]
+      },
+      "02": {
+        "n": 64,
+        "positive": 32,
+        "threshold": 0.5,
+        "AUROC": 1.0,
+        "AUPRC": 1.0,
+        "F1": 1.0,
+        "Recall": 1.0,
+        "Precision": 1.0,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          0,
+          32
+        ]
+      }
+    },
+    "minus6dB": {
+      "00": {
+        "n": 64,
+        "positive": 32,
+        "threshold": 0.5,
+        "AUROC": 0.8984375,
+        "AUPRC": 0.9212378279453252,
+        "F1": 0.6808510638297872,
+        "Recall": 1.0,
+        "Precision": 0.5161290322580645,
+        "confusion_matrix_tn_fp_fn_tp": [
+          2,
+          30,
+          0,
+          32
+        ]
+      },
+      "02": {
+        "n": 64,
+        "positive": 32,
+        "threshold": 0.5,
+        "AUROC": 0.953125,
+        "AUPRC": 0.9489431782969373,
+        "F1": 0.6808510638297872,
+        "Recall": 1.0,
+        "Precision": 0.5161290322580645,
+        "confusion_matrix_tn_fp_fn_tp": [
+          2,
+          30,
+          0,
+          32
+        ]
+      }
+    }
+  },
+  "experiment_id": "d04-cnn-stftmel-1.0",
+  "dataset_id": "D04",
+  "dataset_version": "v1.1-paired-128",
+  "source_doi": "10.5281/zenodo.3384388",
+  "model": "compact 2D CNN over fixed log-Mel/STFT features",
+  "parameters": {
+    "seed": 20261223,
+    "device": "CPU",
+    "sample_rate_hz": 16000,
+    "input_channels": "first of source 8 channels",
+    "n_fft": 1024,
+    "hop_length": 256,
+    "n_mels": 64,
+    "input_shape": [
+      1,
+      64,
+      64
+    ],
+    "train_count": 80,
+    "test_count": 128,
+    "paired_noise_test_count": 128,
+    "snr_test": "6 dB",
+    "stress_test_snr": "-6 dB paired mixture of the same 128 held-out originals; model has not trained on these originals",
+    "epochs": 35,
+    "batch_size": 16,
+    "threshold": 0.5,
+    "optimiser": "AdamW lr=.002 weight_decay=.001"
+  },
+  "started_at_utc": "2026-12-24T00:23:29.159261+00:00",
+  "completed_at_utc": "2026-12-24T00:23:34.792668+00:00",
+  "metrics_test_6dB": {
+    "n": 128,
+    "positive": 64,
+    "threshold": 0.5,
+    "AUROC": 0.991943359375,
+    "AUPRC": 0.9929361543890289,
+    "F1": 0.9333333333333333,
+    "Recall": 0.875,
+    "Precision": 1.0,
+    "confusion_matrix_tn_fp_fn_tp": [
+      64,
+      0,
+      8,
+      56
+    ]
+  },
+  "metrics_paired_noise_stress_minus6dB_on_independent_holdout": {
+    "n": 128,
+    "positive": 64,
+    "threshold": 0.5,
+    "AUROC": 0.927734375,
+    "AUPRC": 0.937049229791892,
+    "F1": 0.6808510638297872,
+    "Recall": 1.0,
+    "Precision": 0.5161290322580645,
+    "confusion_matrix_tn_fp_fn_tp": [
+      4,
+      60,
+      0,
+      64
+    ]
+  },
+  "metrics_all_paired_stress_descriptive_includes_train_source_pairs_NOT_independent": {
+    "n": 208,
+    "positive": 104,
+    "threshold": 0.5,
+    "AUROC": 0.9355584319526626,
+    "AUPRC": 0.9391940264755709,
+    "F1": 0.6819672131147541,
+    "Recall": 1.0,
+    "Precision": 0.5174129353233831,
+    "confusion_matrix_tn_fp_fn_tp": [
+      7,
+      97,
+      0,
+      104
+    ]
+  },
+  "weights_sha256": "f2a2dab600bcda2f5fd7f161381175ae3e6375c2191bfbee9596db7000f8d70d",
+  "prediction_files": [
+    "predictions_train.csv",
+    "predictions_test.csv",
+    "predictions_noise_stress_test.csv",
+    "predictions_noise_stress_diagnostic_train_pairs.csv"
+  ],
+  "recalculation": "python src/d04/recalculate.py reports/d04/experiments/d04-cnn-stftmel-1.0/predictions_test.csv",
+  "caveats": [
+    "controlled course baseline with a stratified subset of two source machine IDs (00,02), 80 train and 128 holdout.",
+    "Ground truth is the official folder label and remains pending independent human review.",
+    "The 128 -6 dB headline stress samples pair with the 128 held-out +6 dB test recordings. Training-source noise pairs are reported separately as a diagnostic and excluded from the test headline.",
+    "128 held-out original recording IDs. Paired SNR views count as one source.",
+    "This experiment does not establish factory performance or generalisation to all machine IDs."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "dataset": "D03 Casting v2",
+  "source_integrity": "read-only; original data unchanged",
+  "counts": {
+    "train_raw": 6633,
+    "train_after_exact_cross_split_exclusion": 6569,
+    "test": 715,
+    "train_label_counts": {
+      "1": 3758,
+      "0": 2811
+    },
+    "test_label_counts": {
+      "1": 453,
+      "0": 262
+    }
+  },
+  "decode_errors": [],
+  "exact_duplicate_groups": 64,
+  "cross_split_exact_groups": 64,
+  "train_exact_duplicates_excluded": 64,
+  "near_duplicate_candidates_phash_hamming_le_2": 410,
+  "near_duplicates": "candidates listed, not excluded until human visual review; perceptual hashing is a triage heuristic",
+  "split_policy": "official train/test; only byte-identical decoded grayscale train copies of held-out test removed",
+  "test_manifest_sha256": "0eed3838c23b0e8e928dc4464f4476e500b7039051537fdacdd9eaa761f29a5c",
+  "label_mapping": {
+    "ok_front": 0,
+    "def_front": 1
+  },
+  "timestamp": "2026-12-23T19:23:09+0800"
+}

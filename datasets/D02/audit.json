@@ -1,0 +1,10 @@
+{
+  "dataset": "MVTec AD v1.0",
+  "category": "screw",
+  "train_good": 320,
+  "test_total": 160,
+  "test_good": 41,
+  "test_anomaly": 119,
+  "mask_checks": "all anomalous test masks present; dimensions checked during evaluation",
+  "raw_data_retained_in_original_location": true
+}

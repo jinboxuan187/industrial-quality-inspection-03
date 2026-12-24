@@ -1,0 +1,33 @@
+{
+  "dataset_id": "D05",
+  "dataset_version": "MIMII-DUE-4740355-dev-pump-v1",
+  "source_doi": "10.5281/zenodo.4740355",
+  "n": 120,
+  "verified_against_zip_crc_and_manifest_sha256": 120,
+  "strata": {
+    "source/00/anomaly": 10,
+    "source/00/normal": 10,
+    "source/01/anomaly": 10,
+    "source/01/normal": 10,
+    "source/02/anomaly": 10,
+    "source/02/normal": 10,
+    "target/00/anomaly": 10,
+    "target/00/normal": 10,
+    "target/01/anomaly": 10,
+    "target/01/normal": 10,
+    "target/02/anomaly": 10,
+    "target/02/normal": 10
+  },
+  "repeated_pcm": 0,
+  "d04_train_pcm_reference_n": 80,
+  "d04_train_exact_pcm_match": 0,
+  "labels_unmatched": 0,
+  "sample_rate_hz": 16000,
+  "duration_seconds": 10,
+  "sample_width_bits": 16,
+  "channels": 1,
+  "independent_human_review": "pending",
+  "source": "Hitachi, Ltd. MIMII DUE dev_data_pump.zip",
+  "license": "CC BY-NC-SA 4.0",
+  "inspected_at_utc": "2026-12-24T00:30:08.541305+00:00"
+}

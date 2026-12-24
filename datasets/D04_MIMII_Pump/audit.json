@@ -1,0 +1,32 @@
+{
+  "dataset_id": "D04",
+  "version": "v1.1-paired-128",
+  "audited_at_utc": "2026-12-24T00:22:24.302369+00:00",
+  "source": "Zenodo 3384388",
+  "source_folder_root": "MIMII ZIP range cache",
+  "manifest_records": 416,
+  "distinct_original_recordings": 208,
+  "audio_snr_views": {
+    "6 dB": 208,
+    "-6 dB paired": 208
+  },
+  "split": {
+    "train_originals_6dB": 80,
+    "held_out_6dB_test_originals": 128,
+    "held_out_minus6dB_paired_noise_views": 128,
+    "training_source_minus6dB_diagnostic_views": 80
+  },
+  "classes_held_out_test_6dB": {
+    "0": 64,
+    "1": 64
+  },
+  "decoded_and_channel_reduction_checked": 416,
+  "all_source_zip_crcs_verified": true,
+  "all_source_and_submitted_sha256_verified": true,
+  "mono_equal_to_original_channel_1": true,
+  "all_wavs_16000_hz_10_seconds_8ch_to_1ch": true,
+  "duplicate_source_audio_bytes": 0,
+  "split_overlap_source_recordings": 0,
+  "human_acoustic_review": "pending",
+  "official_folder_label_mapping": "verified against source paths"
+}

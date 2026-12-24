@@ -1,0 +1,101 @@
+{
+  "dataset": "MVTec AD",
+  "categories": 15,
+  "categories_detail": {
+    "bottle": {
+      "train_good": 209,
+      "test_good": 20,
+      "test_anomaly": 63,
+      "masks_missing_or_bad": 0
+    },
+    "cable": {
+      "train_good": 224,
+      "test_good": 58,
+      "test_anomaly": 92,
+      "masks_missing_or_bad": 0
+    },
+    "capsule": {
+      "train_good": 219,
+      "test_good": 23,
+      "test_anomaly": 109,
+      "masks_missing_or_bad": 0
+    },
+    "carpet": {
+      "train_good": 280,
+      "test_good": 28,
+      "test_anomaly": 89,
+      "masks_missing_or_bad": 0
+    },
+    "grid": {
+      "train_good": 264,
+      "test_good": 21,
+      "test_anomaly": 57,
+      "masks_missing_or_bad": 0
+    },
+    "hazelnut": {
+      "train_good": 391,
+      "test_good": 40,
+      "test_anomaly": 70,
+      "masks_missing_or_bad": 0
+    },
+    "leather": {
+      "train_good": 245,
+      "test_good": 32,
+      "test_anomaly": 92,
+      "masks_missing_or_bad": 0
+    },
+    "metal_nut": {
+      "train_good": 220,
+      "test_good": 22,
+      "test_anomaly": 93,
+      "masks_missing_or_bad": 0
+    },
+    "pill": {
+      "train_good": 267,
+      "test_good": 26,
+      "test_anomaly": 141,
+      "masks_missing_or_bad": 0
+    },
+    "screw": {
+      "train_good": 320,
+      "test_good": 41,
+      "test_anomaly": 119,
+      "masks_missing_or_bad": 0
+    },
+    "tile": {
+      "train_good": 230,
+      "test_good": 33,
+      "test_anomaly": 84,
+      "masks_missing_or_bad": 0
+    },
+    "toothbrush": {
+      "train_good": 60,
+      "test_good": 12,
+      "test_anomaly": 30,
+      "masks_missing_or_bad": 0
+    },
+    "transistor": {
+      "train_good": 213,
+      "test_good": 60,
+      "test_anomaly": 40,
+      "masks_missing_or_bad": 0
+    },
+    "wood": {
+      "train_good": 247,
+      "test_good": 19,
+      "test_anomaly": 60,
+      "masks_missing_or_bad": 0
+    },
+    "zipper": {
+      "train_good": 240,
+      "test_good": 32,
+      "test_anomaly": 119,
+      "masks_missing_or_bad": 0
+    }
+  },
+  "images": 5354,
+  "errors": [],
+  "rule": "official train/good vs official test/*; anomaly ground truth masks paired by stem",
+  "sha256_manifest": "dc22a84af4e1e501f6f0071d8c190bd1db4f72d1920403cde688a0ef9b2c1f5d",
+  "cross_split_duplicate_images": 0
+}

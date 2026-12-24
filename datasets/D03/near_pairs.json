@@ -1,0 +1,2872 @@
+[
+  {
+    "train": "train/def_front/cast_def_0_1004.jpeg",
+    "test": "test/def_front/cast_def_0_5297.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1004"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1007.jpeg",
+    "test": "test/def_front/cast_def_0_732.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1007"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1095.jpeg",
+    "test": "test/def_front/cast_def_0_1556.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1095"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1154.jpeg",
+    "test": "test/def_front/cast_def_0_1634.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1154"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1197.jpeg",
+    "test": "test/def_front/cast_def_0_1634.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1197"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1694.jpeg",
+    "test": "test/def_front/cast_def_0_85.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1694"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1697.jpeg",
+    "test": "test/def_front/cast_def_0_65.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1697"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1706.jpeg",
+    "test": "test/def_front/cast_def_0_2211.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1706"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1763.jpeg",
+    "test": "test/def_front/cast_def_0_1569.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1763"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1800.jpeg",
+    "test": "test/def_front/cast_def_0_1233.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1800"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1832.jpeg",
+    "test": "test/def_front/cast_def_0_2420.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1832"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1886.jpeg",
+    "test": "test/def_front/cast_def_0_1134.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1886"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1892.jpeg",
+    "test": "test/def_front/cast_def_0_138.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1892"
+  },
+  {
+    "train": "train/def_front/cast_def_0_194.jpeg",
+    "test": "test/def_front/cast_def_0_283.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_194"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1953.jpeg",
+    "test": "test/def_front/cast_def_0_514.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1953"
+  },
+  {
+    "train": "train/def_front/cast_def_0_1966.jpeg",
+    "test": "test/def_front/cast_def_0_468.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_1966"
+  },
+  {
+    "train": "train/def_front/cast_def_0_2059.jpeg",
+    "test": "test/def_front/cast_def_0_2179.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_2059"
+  },
+  {
+    "train": "train/def_front/cast_def_0_2491.jpeg",
+    "test": "test/def_front/cast_def_0_1231.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_2491"
+  },
+  {
+    "train": "train/def_front/cast_def_0_2624.jpeg",
+    "test": "test/def_front/cast_def_0_197.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_2624"
+  },
+  {
+    "train": "train/def_front/cast_def_0_2652.jpeg",
+    "test": "test/def_front/cast_def_0_9747.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_2652"
+  },
+  {
+    "train": "train/def_front/cast_def_0_2706.jpeg",
+    "test": "test/def_front/cast_def_0_1467.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_2706"
+  },
+  {
+    "train": "train/def_front/cast_def_0_2710.jpeg",
+    "test": "test/def_front/cast_def_0_1172.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_2710"
+  },
+  {
+    "train": "train/def_front/cast_def_0_2798.jpeg",
+    "test": "test/def_front/cast_def_0_160.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_2798"
+  },
+  {
+    "train": "train/def_front/cast_def_0_2933.jpeg",
+    "test": "test/def_front/cast_def_0_468.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_2933"
+  },
+  {
+    "train": "train/def_front/cast_def_0_2985.jpeg",
+    "test": "test/def_front/cast_def_0_2376.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_2985"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3045.jpeg",
+    "test": "test/def_front/cast_def_0_496.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3045"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3084.jpeg",
+    "test": "test/def_front/cast_def_0_1388.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3084"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3087.jpeg",
+    "test": "test/def_front/cast_def_0_496.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3087"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3166.jpeg",
+    "test": "test/def_front/cast_def_0_1238.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3166"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3182.jpeg",
+    "test": "test/def_front/cast_def_0_2510.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3182"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3461.jpeg",
+    "test": "test/def_front/cast_def_0_591.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3461"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3469.jpeg",
+    "test": "test/def_front/cast_def_0_1612.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3469"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3492.jpeg",
+    "test": "test/def_front/cast_def_0_588.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3492"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3587.jpeg",
+    "test": "test/def_front/cast_def_0_4137.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3587"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3674.jpeg",
+    "test": "test/def_front/cast_def_0_538.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3674"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3727.jpeg",
+    "test": "test/def_front/cast_def_0_1172.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3727"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3729.jpeg",
+    "test": "test/def_front/cast_def_0_491.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3729"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3993.jpeg",
+    "test": "test/def_front/cast_def_0_190.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3993"
+  },
+  {
+    "train": "train/def_front/cast_def_0_3997.jpeg",
+    "test": "test/def_front/cast_def_0_3503.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_3997"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4038.jpeg",
+    "test": "test/def_front/cast_def_0_1418.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4038"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4046.jpeg",
+    "test": "test/def_front/cast_def_0_485.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4046"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4136.jpeg",
+    "test": "test/ok_front/cast_ok_0_1385.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4136"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4262.jpeg",
+    "test": "test/def_front/cast_def_0_1376.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4262"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4297.jpeg",
+    "test": "test/def_front/cast_def_0_1477.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4297"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4311.jpeg",
+    "test": "test/def_front/cast_def_0_468.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4311"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4412.jpeg",
+    "test": "test/def_front/cast_def_0_1172.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4412"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4422.jpeg",
+    "test": "test/def_front/cast_def_0_496.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4422"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4427.jpeg",
+    "test": "test/def_front/cast_def_0_1511.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4427"
+  },
+  {
+    "train": "train/def_front/cast_def_0_447.jpeg",
+    "test": "test/def_front/cast_def_0_1172.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_447"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4473.jpeg",
+    "test": "test/def_front/cast_def_0_257.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4473"
+  },
+  {
+    "train": "train/def_front/cast_def_0_452.jpeg",
+    "test": "test/def_front/cast_def_0_2514.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_452"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4616.jpeg",
+    "test": "test/def_front/cast_def_0_496.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4616"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4669.jpeg",
+    "test": "test/ok_front/cast_ok_0_7839.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4669"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4677.jpeg",
+    "test": "test/def_front/cast_def_0_499.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4677"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4718.jpeg",
+    "test": "test/def_front/cast_def_0_1497.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4718"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4744.jpeg",
+    "test": "test/def_front/new__0_3299.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4744"
+  },
+  {
+    "train": "train/def_front/cast_def_0_4968.jpeg",
+    "test": "test/def_front/cast_def_0_506.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_4968"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5026.jpeg",
+    "test": "test/def_front/cast_def_0_247.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5026"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5234.jpeg",
+    "test": "test/ok_front/cast_ok_0_6365.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5234"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5248.jpeg",
+    "test": "test/def_front/cast_def_0_2420.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5248"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5251.jpeg",
+    "test": "test/def_front/cast_def_0_2211.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5251"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5389.jpeg",
+    "test": "test/def_front/cast_def_0_1400.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5389"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5394.jpeg",
+    "test": "test/def_front/cast_def_0_4186.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5394"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5430.jpeg",
+    "test": "test/def_front/cast_def_0_2451.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5430"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5443.jpeg",
+    "test": "test/def_front/cast_def_0_193.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5443"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5482.jpeg",
+    "test": "test/def_front/cast_def_0_1507.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5482"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5596.jpeg",
+    "test": "test/def_front/cast_def_0_1388.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5596"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5640.jpeg",
+    "test": "test/def_front/cast_def_0_363.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5640"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5814.jpeg",
+    "test": "test/def_front/cast_def_0_1569.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5814"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5887.jpeg",
+    "test": "test/def_front/new__0_4505.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5887"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5935.jpeg",
+    "test": "test/def_front/cast_def_0_2422.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5935"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5980.jpeg",
+    "test": "test/def_front/cast_def_0_1571.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5980"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5982.jpeg",
+    "test": "test/def_front/cast_def_0_1620.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5982"
+  },
+  {
+    "train": "train/def_front/cast_def_0_5997.jpeg",
+    "test": "test/def_front/cast_def_0_439.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_5997"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6007.jpeg",
+    "test": "test/def_front/cast_def_0_1411.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6007"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6056.jpeg",
+    "test": "test/def_front/cast_def_0_2421.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6056"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6141.jpeg",
+    "test": "test/def_front/new__0_1339.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6141"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6143.jpeg",
+    "test": "test/def_front/cast_def_0_504.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6143"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6153.jpeg",
+    "test": "test/def_front/cast_def_0_1351.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6153"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6154.jpeg",
+    "test": "test/def_front/cast_def_0_1677.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6154"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6169.jpeg",
+    "test": "test/def_front/cast_def_0_235.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6169"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6213.jpeg",
+    "test": "test/def_front/cast_def_0_118.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6213"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6356.jpeg",
+    "test": "test/def_front/cast_def_0_1571.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6356"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6547.jpeg",
+    "test": "test/def_front/cast_def_0_2136.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6547"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6671.jpeg",
+    "test": "test/def_front/cast_def_0_1570.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6671"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6676.jpeg",
+    "test": "test/def_front/cast_def_0_485.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6676"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6761.jpeg",
+    "test": "test/def_front/cast_def_0_514.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6761"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6776.jpeg",
+    "test": "test/def_front/cast_def_0_485.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6776"
+  },
+  {
+    "train": "train/def_front/cast_def_0_68.jpeg",
+    "test": "test/def_front/cast_def_0_1412.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_68"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6804.jpeg",
+    "test": "test/def_front/cast_def_0_2376.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6804"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6865.jpeg",
+    "test": "test/def_front/cast_def_0_2451.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6865"
+  },
+  {
+    "train": "train/def_front/cast_def_0_687.jpeg",
+    "test": "test/def_front/cast_def_0_1682.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_687"
+  },
+  {
+    "train": "train/def_front/cast_def_0_6929.jpeg",
+    "test": "test/def_front/cast_def_0_496.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_6929"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7206.jpeg",
+    "test": "test/def_front/cast_def_0_118.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7206"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7221.jpeg",
+    "test": "test/def_front/cast_def_0_1612.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7221"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7392.jpeg",
+    "test": "test/def_front/cast_def_0_1507.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7392"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7394.jpeg",
+    "test": "test/def_front/cast_def_0_7271.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7394"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7411.jpeg",
+    "test": "test/def_front/cast_def_0_1686.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7411"
+  },
+  {
+    "train": "train/def_front/cast_def_0_753.jpeg",
+    "test": "test/def_front/cast_def_0_2420.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_753"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7541.jpeg",
+    "test": "test/def_front/cast_def_0_65.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7541"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7638.jpeg",
+    "test": "test/def_front/cast_def_0_1269.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7638"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7644.jpeg",
+    "test": "test/def_front/new__0_3299.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7644"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7743.jpeg",
+    "test": "test/def_front/cast_def_0_147.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7743"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7820.jpeg",
+    "test": "test/def_front/cast_def_0_506.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7820"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7859.jpeg",
+    "test": "test/def_front/cast_def_0_1661.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7859"
+  },
+  {
+    "train": "train/def_front/cast_def_0_7873.jpeg",
+    "test": "test/def_front/cast_def_0_620.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_7873"
+  },
+  {
+    "train": "train/def_front/cast_def_0_8452.jpeg",
+    "test": "test/def_front/cast_def_0_1203.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_8452"
+  },
+  {
+    "train": "train/def_front/cast_def_0_8755.jpeg",
+    "test": "test/def_front/cast_def_0_2247.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_8755"
+  },
+  {
+    "train": "train/def_front/cast_def_0_8856.jpeg",
+    "test": "test/def_front/cast_def_0_669.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_8856"
+  },
+  {
+    "train": "train/def_front/cast_def_0_8884.jpeg",
+    "test": "test/def_front/cast_def_0_67.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_8884"
+  },
+  {
+    "train": "train/def_front/cast_def_0_893.jpeg",
+    "test": "test/def_front/cast_def_0_1666.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_893"
+  },
+  {
+    "train": "train/def_front/cast_def_0_8952.jpeg",
+    "test": "test/def_front/cast_def_0_1661.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_8952"
+  },
+  {
+    "train": "train/def_front/cast_def_0_8959.jpeg",
+    "test": "test/def_front/cast_def_0_1660.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_8959"
+  },
+  {
+    "train": "train/def_front/cast_def_0_907.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_907"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9098.jpeg",
+    "test": "test/def_front/cast_def_0_1568.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9098"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9254.jpeg",
+    "test": "test/def_front/cast_def_0_485.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9254"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9354.jpeg",
+    "test": "test/def_front/cast_def_0_2305.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9354"
+  },
+  {
+    "train": "train/def_front/cast_def_0_936.jpeg",
+    "test": "test/def_front/cast_def_0_1569.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_936"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9455.jpeg",
+    "test": "test/def_front/cast_def_0_1467.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9455"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9802.jpeg",
+    "test": "test/def_front/cast_def_0_1134.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9802"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9826.jpeg",
+    "test": "test/def_front/cast_def_0_450.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9826"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9842.jpeg",
+    "test": "test/def_front/cast_def_0_2422.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9842"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9851.jpeg",
+    "test": "test/def_front/cast_def_0_7454.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9851"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9854.jpeg",
+    "test": "test/def_front/cast_def_0_181.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9854"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9855.jpeg",
+    "test": "test/def_front/cast_def_0_9925.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9855"
+  },
+  {
+    "train": "train/def_front/cast_def_0_9986.jpeg",
+    "test": "test/def_front/cast_def_0_1677.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_def_0_9986"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_101.jpeg",
+    "test": "test/ok_front/cast_ok_0_5530.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_101"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_104.jpeg",
+    "test": "test/ok_front/cast_ok_0_9967.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_104"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_118.jpeg",
+    "test": "test/ok_front/cast_ok_0_2803.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_118"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1260.jpeg",
+    "test": "test/ok_front/cast_ok_0_239.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1260"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1444.jpeg",
+    "test": "test/ok_front/cast_ok_0_989.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1444"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1452.jpeg",
+    "test": "test/ok_front/cast_ok_0_932.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1452"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1459.jpeg",
+    "test": "test/ok_front/cast_ok_0_1088.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1459"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1462.jpeg",
+    "test": "test/def_front/cast_def_0_9747.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1462"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_147.jpeg",
+    "test": "test/ok_front/cast_ok_0_1200.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_147"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1493.jpeg",
+    "test": "test/ok_front/cast_ok_0_2758.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1493"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1549.jpeg",
+    "test": "test/ok_front/cast_ok_0_1145.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1549"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1601.jpeg",
+    "test": "test/ok_front/cast_ok_0_9925.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1601"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1609.jpeg",
+    "test": "test/ok_front/cast_ok_0_9988.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1609"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1693.jpeg",
+    "test": "test/ok_front/cast_ok_0_7624.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1693"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1723.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1723"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1745.jpeg",
+    "test": "test/def_front/cast_def_0_5297.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1745"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1785.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1785"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1791.jpeg",
+    "test": "test/ok_front/cast_ok_0_2708.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1791"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1805.jpeg",
+    "test": "test/ok_front/cast_ok_0_2868.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1805"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_182.jpeg",
+    "test": "test/ok_front/cast_ok_0_1172.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_182"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1835.jpeg",
+    "test": "test/ok_front/cast_ok_0_864.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1835"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1869.jpeg",
+    "test": "test/ok_front/cast_ok_0_7936.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1869"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1900.jpeg",
+    "test": "test/ok_front/cast_ok_0_2786.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1900"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1978.jpeg",
+    "test": "test/def_front/cast_def_0_5297.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1978"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1986.jpeg",
+    "test": "test/ok_front/cast_ok_0_7901.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1986"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_1992.jpeg",
+    "test": "test/ok_front/cast_ok_0_5809.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_1992"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2022.jpeg",
+    "test": "test/ok_front/cast_ok_0_2730.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2022"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2026.jpeg",
+    "test": "test/ok_front/cast_ok_0_2730.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2026"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2033.jpeg",
+    "test": "test/ok_front/cast_ok_0_8644.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2033"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2045.jpeg",
+    "test": "test/ok_front/cast_ok_0_2758.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2045"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2062.jpeg",
+    "test": "test/ok_front/cast_ok_0_8172.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2062"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2077.jpeg",
+    "test": "test/ok_front/cast_ok_0_1200.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2077"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2084.jpeg",
+    "test": "test/ok_front/cast_ok_0_2311.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2084"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2094.jpeg",
+    "test": "test/ok_front/cast_ok_0_8611.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2094"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2129.jpeg",
+    "test": "test/ok_front/cast_ok_0_1176.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2129"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_213.jpeg",
+    "test": "test/ok_front/cast_ok_0_5590.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_213"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2159.jpeg",
+    "test": "test/ok_front/cast_ok_0_8611.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2159"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2170.jpeg",
+    "test": "test/ok_front/cast_ok_0_2841.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2170"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2182.jpeg",
+    "test": "test/ok_front/cast_ok_0_1174.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2182"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2218.jpeg",
+    "test": "test/ok_front/cast_ok_0_2273.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2218"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2233.jpeg",
+    "test": "test/ok_front/cast_ok_0_1203.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2233"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2237.jpeg",
+    "test": "test/ok_front/cast_ok_0_1323.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2237"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2258.jpeg",
+    "test": "test/ok_front/cast_ok_0_238.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2258"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2266.jpeg",
+    "test": "test/ok_front/cast_ok_0_3278.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2266"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2278.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2278"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2323.jpeg",
+    "test": "test/ok_front/cast_ok_0_6388.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2323"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2384.jpeg",
+    "test": "test/ok_front/cast_ok_0_1318.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2384"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2392.jpeg",
+    "test": "test/ok_front/cast_ok_0_2850.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2392"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2467.jpeg",
+    "test": "test/ok_front/cast_ok_0_9988.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2467"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_248.jpeg",
+    "test": "test/ok_front/cast_ok_0_2833.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_248"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2521.jpeg",
+    "test": "test/ok_front/cast_ok_0_7611.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2521"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2523.jpeg",
+    "test": "test/ok_front/cast_ok_0_2273.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2523"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2524.jpeg",
+    "test": "test/ok_front/cast_ok_0_1315.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2524"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2608.jpeg",
+    "test": "test/ok_front/cast_ok_0_1171.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2608"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2614.jpeg",
+    "test": "test/ok_front/cast_ok_0_942.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2614"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2665.jpeg",
+    "test": "test/ok_front/cast_ok_0_504.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2665"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2719.jpeg",
+    "test": "test/ok_front/cast_ok_0_2900.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2719"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2749.jpeg",
+    "test": "test/ok_front/cast_ok_0_2798.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2749"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2773.jpeg",
+    "test": "test/ok_front/cast_ok_0_2935.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2773"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2813.jpeg",
+    "test": "test/ok_front/cast_ok_0_7560.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2813"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2910.jpeg",
+    "test": "test/ok_front/cast_ok_0_932.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2910"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2944.jpeg",
+    "test": "test/ok_front/cast_ok_0_1958.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2944"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2971.jpeg",
+    "test": "test/ok_front/cast_ok_0_45.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2971"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_2999.jpeg",
+    "test": "test/ok_front/cast_ok_0_1431.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_2999"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3016.jpeg",
+    "test": "test/ok_front/cast_ok_0_5009.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3016"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3048.jpeg",
+    "test": "test/ok_front/cast_ok_0_246.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3048"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3080.jpeg",
+    "test": "test/ok_front/cast_ok_0_2786.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3080"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3145.jpeg",
+    "test": "test/def_front/cast_def_0_5297.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3145"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3153.jpeg",
+    "test": "test/ok_front/cast_ok_0_9993.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3153"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3170.jpeg",
+    "test": "test/ok_front/cast_ok_0_1200.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3170"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3181.jpeg",
+    "test": "test/ok_front/cast_ok_0_2340.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3181"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3255.jpeg",
+    "test": "test/ok_front/cast_ok_0_8189.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3255"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3278.jpeg",
+    "test": "test/ok_front/cast_ok_0_1382.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3278"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3279.jpeg",
+    "test": "test/ok_front/cast_ok_0_1318.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3279"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3293.jpeg",
+    "test": "test/ok_front/cast_ok_0_1172.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3293"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3463.jpeg",
+    "test": "test/ok_front/cast_ok_0_5815.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3463"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3544.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3544"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_360.jpeg",
+    "test": "test/ok_front/cast_ok_0_973.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_360"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3616.jpeg",
+    "test": "test/ok_front/cast_ok_0_5567.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3616"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3626.jpeg",
+    "test": "test/ok_front/cast_ok_0_1140.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3626"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3639.jpeg",
+    "test": "test/ok_front/cast_ok_0_1096.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3639"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3651.jpeg",
+    "test": "test/ok_front/cast_ok_0_2291.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3651"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3655.jpeg",
+    "test": "test/ok_front/cast_ok_0_1376.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3655"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3691.jpeg",
+    "test": "test/ok_front/cast_ok_0_5560.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3691"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3742.jpeg",
+    "test": "test/ok_front/cast_ok_0_8612.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3742"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_381.jpeg",
+    "test": "test/ok_front/cast_ok_0_1001.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_381"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3819.jpeg",
+    "test": "test/ok_front/cast_ok_0_897.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3819"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3840.jpeg",
+    "test": "test/ok_front/cast_ok_0_9988.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3840"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3842.jpeg",
+    "test": "test/ok_front/cast_ok_0_9961.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3842"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3859.jpeg",
+    "test": "test/ok_front/cast_ok_0_9961.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3859"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3861.jpeg",
+    "test": "test/ok_front/cast_ok_0_2286.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3861"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3889.jpeg",
+    "test": "test/ok_front/cast_ok_0_2807.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3889"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3916.jpeg",
+    "test": "test/ok_front/cast_ok_0_9955.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3916"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3960.jpeg",
+    "test": "test/ok_front/cast_ok_0_4992.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3960"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_3987.jpeg",
+    "test": "test/ok_front/cast_ok_0_2829.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_3987"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4010.jpeg",
+    "test": "test/ok_front/cast_ok_0_5009.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4010"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4074.jpeg",
+    "test": "test/ok_front/cast_ok_0_2807.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4074"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4091.jpeg",
+    "test": "test/def_front/cast_def_0_5297.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4091"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4130.jpeg",
+    "test": "test/ok_front/cast_ok_0_9975.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4130"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4149.jpeg",
+    "test": "test/ok_front/cast_ok_0_2833.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4149"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4151.jpeg",
+    "test": "test/ok_front/cast_ok_0_5815.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4151"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4169.jpeg",
+    "test": "test/ok_front/cast_ok_0_1001.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4169"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4172.jpeg",
+    "test": "test/ok_front/cast_ok_0_1376.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4172"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4192.jpeg",
+    "test": "test/ok_front/cast_ok_0_1095.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4192"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4235.jpeg",
+    "test": "test/ok_front/cast_ok_0_1144.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4235"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_425.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_425"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4371.jpeg",
+    "test": "test/ok_front/cast_ok_0_6365.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4371"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4401.jpeg",
+    "test": "test/ok_front/cast_ok_0_9925.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4401"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4405.jpeg",
+    "test": "test/ok_front/cast_ok_0_7900.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4405"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4418.jpeg",
+    "test": "test/ok_front/cast_ok_0_9925.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4418"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4454.jpeg",
+    "test": "test/ok_front/cast_ok_0_1209.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4454"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4461.jpeg",
+    "test": "test/ok_front/cast_ok_0_246.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4461"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_452.jpeg",
+    "test": "test/ok_front/cast_ok_0_4992.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_452"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4563.jpeg",
+    "test": "test/ok_front/cast_ok_0_1170.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4563"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4570.jpeg",
+    "test": "test/ok_front/cast_ok_0_1096.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4570"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4642.jpeg",
+    "test": "test/ok_front/cast_ok_0_5541.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4642"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_466.jpeg",
+    "test": "test/ok_front/cast_ok_0_1096.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_466"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_474.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_474"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4748.jpeg",
+    "test": "test/ok_front/cast_ok_0_7820.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4748"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4752.jpeg",
+    "test": "test/ok_front/cast_ok_0_1002.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4752"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4769.jpeg",
+    "test": "test/ok_front/cast_ok_0_2286.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4769"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4798.jpeg",
+    "test": "test/ok_front/cast_ok_0_2833.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4798"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4866.jpeg",
+    "test": "test/ok_front/cast_ok_0_1096.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4866"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4892.jpeg",
+    "test": "test/ok_front/cast_ok_0_1093.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4892"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4896.jpeg",
+    "test": "test/ok_front/cast_ok_0_1145.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4896"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_491.jpeg",
+    "test": "test/ok_front/cast_ok_0_1318.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_491"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4912.jpeg",
+    "test": "test/ok_front/cast_ok_0_5567.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4912"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4938.jpeg",
+    "test": "test/ok_front/cast_ok_0_5541.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4938"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4954.jpeg",
+    "test": "test/ok_front/cast_ok_0_4992.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4954"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_4974.jpeg",
+    "test": "test/ok_front/cast_ok_0_1020.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_4974"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5023.jpeg",
+    "test": "test/ok_front/cast_ok_0_2917.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5023"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_510.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_510"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5208.jpeg",
+    "test": "test/ok_front/cast_ok_0_7588.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5208"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5260.jpeg",
+    "test": "test/ok_front/cast_ok_0_7997.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5260"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5263.jpeg",
+    "test": "test/ok_front/cast_ok_0_7900.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5263"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5314.jpeg",
+    "test": "test/ok_front/cast_ok_0_1925.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5314"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5376.jpeg",
+    "test": "test/ok_front/cast_ok_0_49.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5376"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5407.jpeg",
+    "test": "test/ok_front/cast_ok_0_1376.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5407"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5457.jpeg",
+    "test": "test/ok_front/cast_ok_0_1333.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5457"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5470.jpeg",
+    "test": "test/ok_front/cast_ok_0_8189.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5470"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5480.jpeg",
+    "test": "test/ok_front/cast_ok_0_246.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5480"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5501.jpeg",
+    "test": "test/ok_front/cast_ok_0_1333.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5501"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5515.jpeg",
+    "test": "test/ok_front/cast_ok_0_1176.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5515"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_553.jpeg",
+    "test": "test/ok_front/cast_ok_0_1431.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_553"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5556.jpeg",
+    "test": "test/ok_front/cast_ok_0_1093.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5556"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5600.jpeg",
+    "test": "test/ok_front/cast_ok_0_942.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5600"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5612.jpeg",
+    "test": "test/ok_front/cast_ok_0_1351.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5612"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_565.jpeg",
+    "test": "test/ok_front/cast_ok_0_1077.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_565"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5731.jpeg",
+    "test": "test/ok_front/cast_ok_0_1213.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5731"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5768.jpeg",
+    "test": "test/ok_front/cast_ok_0_1382.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5768"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5793.jpeg",
+    "test": "test/ok_front/cast_ok_0_7823.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5793"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5830.jpeg",
+    "test": "test/ok_front/cast_ok_0_64.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5830"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5837.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5837"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5857.jpeg",
+    "test": "test/ok_front/cast_ok_0_7900.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5857"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_586.jpeg",
+    "test": "test/ok_front/cast_ok_0_9920.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_586"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5907.jpeg",
+    "test": "test/ok_front/cast_ok_0_2754.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5907"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_5949.jpeg",
+    "test": "test/ok_front/cast_ok_0_1002.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_5949"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_598.jpeg",
+    "test": "test/ok_front/cast_ok_0_235.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_598"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6005.jpeg",
+    "test": "test/ok_front/cast_ok_0_2722.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6005"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6010.jpeg",
+    "test": "test/ok_front/cast_ok_0_1096.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6010"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6015.jpeg",
+    "test": "test/ok_front/cast_ok_0_31.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6015"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6020.jpeg",
+    "test": "test/ok_front/cast_ok_0_973.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6020"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6063.jpeg",
+    "test": "test/ok_front/cast_ok_0_7901.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6063"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6080.jpeg",
+    "test": "test/ok_front/cast_ok_0_8644.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6080"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6083.jpeg",
+    "test": "test/ok_front/cast_ok_0_2786.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6083"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6088.jpeg",
+    "test": "test/ok_front/cast_ok_0_8612.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6088"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6156.jpeg",
+    "test": "test/ok_front/cast_ok_0_1381.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6156"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6171.jpeg",
+    "test": "test/ok_front/cast_ok_0_3278.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6171"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6208.jpeg",
+    "test": "test/ok_front/cast_ok_0_6365.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6208"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6234.jpeg",
+    "test": "test/ok_front/cast_ok_0_1096.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6234"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6315.jpeg",
+    "test": "test/ok_front/cast_ok_0_6682.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6315"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6353.jpeg",
+    "test": "test/ok_front/cast_ok_0_5560.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6353"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6368.jpeg",
+    "test": "test/ok_front/cast_ok_0_2311.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6368"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6381.jpeg",
+    "test": "test/ok_front/cast_ok_0_1331.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6381"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6406.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6406"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6429.jpeg",
+    "test": "test/ok_front/cast_ok_0_1176.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6429"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_643.jpeg",
+    "test": "test/def_front/cast_def_0_491.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_643"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6472.jpeg",
+    "test": "test/ok_front/cast_ok_0_1088.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6472"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6479.jpeg",
+    "test": "test/ok_front/cast_ok_0_6714.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6479"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6523.jpeg",
+    "test": "test/ok_front/cast_ok_0_5809.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6523"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6576.jpeg",
+    "test": "test/ok_front/cast_ok_0_2311.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6576"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6599.jpeg",
+    "test": "test/ok_front/cast_ok_0_6714.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6599"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6610.jpeg",
+    "test": "test/ok_front/cast_ok_0_1376.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6610"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6684.jpeg",
+    "test": "test/ok_front/cast_ok_0_1431.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6684"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_669.jpeg",
+    "test": "test/ok_front/cast_ok_0_952.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_669"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6704.jpeg",
+    "test": "test/ok_front/cast_ok_0_7997.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6704"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6729.jpeg",
+    "test": "test/ok_front/cast_ok_0_45.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6729"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6752.jpeg",
+    "test": "test/ok_front/cast_ok_0_1207.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6752"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6769.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6769"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6876.jpeg",
+    "test": "test/ok_front/cast_ok_0_2722.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6876"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6908.jpeg",
+    "test": "test/ok_front/cast_ok_0_2012.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6908"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6973.jpeg",
+    "test": "test/ok_front/cast_ok_0_6388.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6973"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_6985.jpeg",
+    "test": "test/ok_front/cast_ok_0_1134.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_6985"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7016.jpeg",
+    "test": "test/ok_front/cast_ok_0_1207.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7016"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7087.jpeg",
+    "test": "test/ok_front/cast_ok_0_2841.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7087"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7092.jpeg",
+    "test": "test/ok_front/cast_ok_0_1020.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7092"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7136.jpeg",
+    "test": "test/ok_front/cast_ok_0_1318.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7136"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7187.jpeg",
+    "test": "test/ok_front/cast_ok_0_7611.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7187"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7198.jpeg",
+    "test": "test/ok_front/cast_ok_0_4992.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7198"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7224.jpeg",
+    "test": "test/ok_front/cast_ok_0_2687.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7224"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7279.jpeg",
+    "test": "test/ok_front/cast_ok_0_1120.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7279"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7319.jpeg",
+    "test": "test/ok_front/cast_ok_0_1376.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7319"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7389.jpeg",
+    "test": "test/ok_front/cast_ok_0_2765.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7389"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7400.jpeg",
+    "test": "test/ok_front/cast_ok_0_1318.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7400"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7442.jpeg",
+    "test": "test/ok_front/cast_ok_0_235.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7442"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7469.jpeg",
+    "test": "test/ok_front/cast_ok_0_2833.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7469"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7493.jpeg",
+    "test": "test/ok_front/cast_ok_0_7936.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7493"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7543.jpeg",
+    "test": "test/ok_front/cast_ok_0_246.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7543"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7548.jpeg",
+    "test": "test/ok_front/cast_ok_0_1172.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7548"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7587.jpeg",
+    "test": "test/ok_front/cast_ok_0_5533.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7587"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7591.jpeg",
+    "test": "test/ok_front/cast_ok_0_1169.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7591"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7597.jpeg",
+    "test": "test/ok_front/cast_ok_0_2833.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7597"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7685.jpeg",
+    "test": "test/ok_front/cast_ok_0_62.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7685"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7701.jpeg",
+    "test": "test/ok_front/cast_ok_0_1431.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7701"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_772.jpeg",
+    "test": "test/ok_front/cast_ok_0_1925.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_772"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7722.jpeg",
+    "test": "test/ok_front/cast_ok_0_7089.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7722"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7727.jpeg",
+    "test": "test/def_front/cast_def_0_5297.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7727"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7760.jpeg",
+    "test": "test/ok_front/cast_ok_0_2798.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7760"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7786.jpeg",
+    "test": "test/ok_front/cast_ok_0_1171.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7786"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7843.jpeg",
+    "test": "test/ok_front/cast_ok_0_927.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7843"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7864.jpeg",
+    "test": "test/ok_front/cast_ok_0_1334.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7864"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7890.jpeg",
+    "test": "test/ok_front/cast_ok_0_2708.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7890"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7929.jpeg",
+    "test": "test/ok_front/cast_ok_0_952.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7929"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_7938.jpeg",
+    "test": "test/ok_front/cast_ok_0_1376.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_7938"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8062.jpeg",
+    "test": "test/ok_front/cast_ok_0_2012.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8062"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8089.jpeg",
+    "test": "test/ok_front/cast_ok_0_1165.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8089"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_809.jpeg",
+    "test": "test/ok_front/cast_ok_0_903.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_809"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8109.jpeg",
+    "test": "test/ok_front/cast_ok_0_2729.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8109"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8126.jpeg",
+    "test": "test/ok_front/cast_ok_0_8644.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8126"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8142.jpeg",
+    "test": "test/ok_front/cast_ok_0_2935.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8142"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8144.jpeg",
+    "test": "test/ok_front/cast_ok_0_1200.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8144"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8178.jpeg",
+    "test": "test/ok_front/cast_ok_0_1096.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8178"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8192.jpeg",
+    "test": "test/ok_front/cast_ok_0_9996.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8192"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8221.jpeg",
+    "test": "test/ok_front/cast_ok_0_2708.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8221"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8260.jpeg",
+    "test": "test/ok_front/cast_ok_0_4992.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8260"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8269.jpeg",
+    "test": "test/ok_front/cast_ok_0_1145.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8269"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8271.jpeg",
+    "test": "test/ok_front/cast_ok_0_2926.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8271"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8412.jpeg",
+    "test": "test/ok_front/cast_ok_0_1003.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8412"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8465.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8465"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8476.jpeg",
+    "test": "test/ok_front/cast_ok_0_2833.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8476"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8535.jpeg",
+    "test": "test/ok_front/cast_ok_0_9955.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8535"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8578.jpeg",
+    "test": "test/ok_front/cast_ok_0_989.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8578"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8593.jpeg",
+    "test": "test/ok_front/cast_ok_0_9961.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8593"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8594.jpeg",
+    "test": "test/ok_front/cast_ok_0_6365.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8594"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8639.jpeg",
+    "test": "test/ok_front/cast_ok_0_1209.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8639"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8643.jpeg",
+    "test": "test/ok_front/cast_ok_0_7900.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8643"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8650.jpeg",
+    "test": "test/ok_front/cast_ok_0_2273.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8650"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8661.jpeg",
+    "test": "test/ok_front/cast_ok_0_1385.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8661"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8724.jpeg",
+    "test": "test/def_front/cast_def_0_491.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8724"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8761.jpeg",
+    "test": "test/ok_front/cast_ok_0_935.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8761"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8764.jpeg",
+    "test": "test/ok_front/cast_ok_0_989.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8764"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8919.jpeg",
+    "test": "test/ok_front/cast_ok_0_1318.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8919"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8943.jpeg",
+    "test": "test/ok_front/cast_ok_0_6714.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8943"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_8966.jpeg",
+    "test": "test/ok_front/cast_ok_0_2798.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_8966"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9042.jpeg",
+    "test": "test/def_front/cast_def_0_491.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9042"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9089.jpeg",
+    "test": "test/ok_front/cast_ok_0_6682.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9089"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9140.jpeg",
+    "test": "test/ok_front/cast_ok_0_942.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9140"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9161.jpeg",
+    "test": "test/def_front/cast_def_0_5297.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9161"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9190.jpeg",
+    "test": "test/ok_front/cast_ok_0_2841.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9190"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9199.jpeg",
+    "test": "test/ok_front/cast_ok_0_2869.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9199"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9204.jpeg",
+    "test": "test/ok_front/cast_ok_0_3278.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9204"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9221.jpeg",
+    "test": "test/ok_front/cast_ok_0_2687.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9221"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9268.jpeg",
+    "test": "test/ok_front/cast_ok_0_2917.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9268"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9274.jpeg",
+    "test": "test/ok_front/cast_ok_0_1003.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9274"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9289.jpeg",
+    "test": "test/ok_front/cast_ok_0_2708.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9289"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9320.jpeg",
+    "test": "test/ok_front/cast_ok_0_1031.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9320"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9377.jpeg",
+    "test": "test/ok_front/cast_ok_0_8011.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9377"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9381.jpeg",
+    "test": "test/ok_front/cast_ok_0_5590.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9381"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9524.jpeg",
+    "test": "test/ok_front/cast_ok_0_5533.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9524"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9531.jpeg",
+    "test": "test/ok_front/cast_ok_0_5605.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9531"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9558.jpeg",
+    "test": "test/ok_front/cast_ok_0_2833.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9558"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9575.jpeg",
+    "test": "test/ok_front/cast_ok_0_2917.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9575"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9600.jpeg",
+    "test": "test/ok_front/cast_ok_0_2786.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9600"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9619.jpeg",
+    "test": "test/ok_front/cast_ok_0_2917.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9619"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9626.jpeg",
+    "test": "test/ok_front/cast_ok_0_2841.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9626"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9663.jpeg",
+    "test": "test/ok_front/cast_ok_0_1160.jpeg",
+    "distance": 1,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9663"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9670.jpeg",
+    "test": "test/ok_front/cast_ok_0_2758.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9670"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9685.jpeg",
+    "test": "test/ok_front/cast_ok_0_2694.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9685"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9764.jpeg",
+    "test": "test/ok_front/cast_ok_0_1326.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9764"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9805.jpeg",
+    "test": "test/def_front/cast_def_0_491.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9805"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9878.jpeg",
+    "test": "test/ok_front/cast_ok_0_2885.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9878"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9931.jpeg",
+    "test": "test/ok_front/cast_ok_0_1415.jpeg",
+    "distance": 0,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9931"
+  },
+  {
+    "train": "train/ok_front/cast_ok_0_9948.jpeg",
+    "test": "test/ok_front/cast_ok_0_246.jpeg",
+    "distance": 2,
+    "status": "pending",
+    "pair_id": "PH_cast_ok_0_9948"
+  }
+]

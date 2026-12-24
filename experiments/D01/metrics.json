@@ -1,0 +1,125 @@
+{
+  "dataset_version": "DeepPCB-local-1500-v1",
+  "model": "YOLOv8n fine-tuned",
+  "weights_sha256": "d7da2e198b71d44234aff7f56db7a076a2e1b26c1cc67e26f317baedd7e6c185",
+  "source_groups": [
+    "group12000",
+    "group12100",
+    "group12300",
+    "group90100"
+  ],
+  "test_images": 332,
+  "metrics": {
+    "open": {
+      "ground_truth_boxes": 447,
+      "predictions": 433,
+      "precision": 0.9330254041570438,
+      "recall": 0.9038031319910514,
+      "f1": 0.9181818181818181,
+      "AP50": 0.9431076444767333,
+      "AP50_95": 0.6094544414018228,
+      "TP": 404,
+      "FP": 29,
+      "FN": 43
+    },
+    "short": {
+      "ground_truth_boxes": 318,
+      "predictions": 318,
+      "precision": 0.9150943396226415,
+      "recall": 0.9150943396226415,
+      "f1": 0.9150943396226415,
+      "AP50": 0.9448218044197672,
+      "AP50_95": 0.5867732386740372,
+      "TP": 291,
+      "FP": 27,
+      "FN": 27
+    },
+    "mousebite": {
+      "ground_truth_boxes": 376,
+      "predictions": 452,
+      "precision": 0.8230088495575221,
+      "recall": 0.9893617021276596,
+      "f1": 0.8985507246376812,
+      "AP50": 0.9830601464048643,
+      "AP50_95": 0.7148527612243092,
+      "TP": 372,
+      "FP": 80,
+      "FN": 4
+    },
+    "spur": {
+      "ground_truth_boxes": 313,
+      "predictions": 341,
+      "precision": 0.8973607038123167,
+      "recall": 0.9776357827476039,
+      "f1": 0.9357798165137614,
+      "AP50": 0.9783904914369999,
+      "AP50_95": 0.6941547310195145,
+      "TP": 306,
+      "FP": 35,
+      "FN": 7
+    },
+    "copper": {
+      "ground_truth_boxes": 316,
+      "predictions": 326,
+      "precision": 0.9693251533742331,
+      "recall": 1.0,
+      "f1": 0.9844236760124611,
+      "AP50": 0.9990387415740333,
+      "AP50_95": 0.8771637389234794,
+      "TP": 316,
+      "FP": 10,
+      "FN": 0
+    },
+    "pin-hole": {
+      "ground_truth_boxes": 325,
+      "predictions": 355,
+      "precision": 0.9154929577464789,
+      "recall": 1.0,
+      "f1": 0.9558823529411764,
+      "AP50": 0.9995108813565174,
+      "AP50_95": 0.8407458377386373,
+      "TP": 325,
+      "FP": 30,
+      "FN": 0
+    },
+    "overall": {
+      "mAP50": 0.9746549516114859,
+      "mAP50_95": 0.7205241248303002,
+      "precision": 0.9051685393258427,
+      "recall": 0.9613365155131265,
+      "F1": 0.9324074074074075
+    }
+  },
+  "thresholds": {
+    "confidence": 0.25,
+    "iou_nms": 0.7,
+    "match_iou": 0.5
+  },
+  "test_device": 0,
+  "training": {
+    "start": "2026-12-23T19:07:08+0800",
+    "end": "2026-12-23T19:08:45+0800",
+    "weights_sha256": "d7da2e198b71d44234aff7f56db7a076a2e1b26c1cc67e26f317baedd7e6c185",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.3.0+cu121",
+    "training": {
+      "epochs": 12,
+      "imgsz": 448,
+      "batch": 12,
+      "seed": 2026,
+      "optimizer": "AdamW",
+      "lr0": 0.001,
+      "warmup_epochs": 1.0,
+      "hsv_h": 0.0,
+      "hsv_s": 0.0,
+      "hsv_v": 0.0,
+      "flipud": 0.5,
+      "mosaic": 0.0,
+      "scale": 0.2,
+      "close_mosaic": 0
+    },
+    "pretrained_sha256": "31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95"
+  },
+  "start": "2026-12-23T20:03:36+0800",
+  "end": "2026-12-23T20:05:08+0800"
+}

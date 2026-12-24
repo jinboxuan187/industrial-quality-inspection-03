@@ -1,0 +1,96 @@
+{
+  "pairs": 1500,
+  "shape": [
+    640,
+    640
+  ],
+  "splits": {
+    "train": {
+      "groups": [
+        "group00041",
+        "group13000",
+        "group20085",
+        "group44000",
+        "group50600",
+        "group92000"
+      ],
+      "pairs": 900,
+      "boxes": {
+        "mousebite": 1280,
+        "spur": 1061,
+        "copper": 927,
+        "pin-hole": 925,
+        "open": 1198,
+        "short": 957
+      }
+    },
+    "val": {
+      "groups": [
+        "group77000"
+      ],
+      "pairs": 100,
+      "boxes": {
+        "open": 85,
+        "short": 71,
+        "mousebite": 99,
+        "spur": 81,
+        "pin-hole": 106,
+        "copper": 83
+      }
+    },
+    "quarantine": {
+      "groups": [
+        "group00041",
+        "group13000",
+        "group20085",
+        "group44000",
+        "group50600",
+        "group77000",
+        "group92000"
+      ],
+      "pairs": 168,
+      "boxes": {
+        "open": 212,
+        "short": 160,
+        "mousebite": 210,
+        "spur": 170,
+        "copper": 148,
+        "pin-hole": 145
+      }
+    },
+    "test": {
+      "groups": [
+        "group12000",
+        "group12100",
+        "group12300",
+        "group90100"
+      ],
+      "pairs": 332,
+      "boxes": {
+        "open": 447,
+        "mousebite": 376,
+        "pin-hole": 325,
+        "copper": 316,
+        "spur": 313,
+        "short": 318
+      }
+    }
+  },
+  "checked_images": 3000,
+  "checked_labels": 1500,
+  "invalid": 0,
+  "checks": {
+    "test_sha256": {
+      "duplicates": 0,
+      "cross_split": 0
+    },
+    "template_sha256": {
+      "duplicates": 2,
+      "cross_split": 0
+    },
+    "group": {
+      "duplicates": 1489,
+      "cross_split": 0
+    }
+  }
+}

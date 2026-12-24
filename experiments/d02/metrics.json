@@ -1,0 +1,33 @@
+{
+  "dataset": "D02 MVTec AD / screw",
+  "n_test": 160,
+  "normal_test": 41,
+  "anomaly_test": 119,
+  "image_AUROC": 0.5699938511990161,
+  "image_AUPRC": 0.8030176335228104,
+  "image_threshold": 0.7458299010992049,
+  "threshold_source": "99.5th percentile of official screw train/good image max anomaly score; no test labels used",
+  "image_precision_anomaly": 0.8333333333333334,
+  "image_recall_anomaly": 0.04201680672268908,
+  "image_f1_anomaly": 0.08,
+  "image_accuracy": 0.28125,
+  "image_confusion_matrix_true_normal_anomaly": [
+    [
+      40,
+      1
+    ],
+    [
+      114,
+      5
+    ]
+  ],
+  "pixel_AUROC": 0.9544719226221239,
+  "pixel_AUPRC": 0.07170423887009839,
+  "AUPRO@FPR0.3": 0.7751000283801506,
+  "architecture": "frozen ImageNet-pretrained ResNet18 layers 2+3, random 3000-patch memory bank (seeded), nearest neighbor distances",
+  "patch_memory": 3000,
+  "test_split": "official screw/test all categories",
+  "model_version": "d02-patchcore-screw-v1",
+  "device": "cuda",
+  "limitations": "small public-domain teaching baseline; threshold calibrated on train/good image scores; pixel threshold not independently calibrated; not production certified"
+}

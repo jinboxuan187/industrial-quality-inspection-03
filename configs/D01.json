@@ -1,0 +1,76 @@
+{
+  "dataset_id": "D01",
+  "name": "DeepPCB",
+  "dataset_version": "DeepPCB-local-1500-v1",
+  "source_default": "~/Desktop/DeepPCB-master/PCBData",
+  "source_is_read_only": true,
+  "pair_components": [
+    "{id}_test.jpg",
+    "{id}_temp.jpg",
+    "{id}.txt"
+  ],
+  "image_size": [
+    640,
+    640
+  ],
+  "coordinate_format": "x1 y1 x2 y2 class_id, zero-based pixels with exclusive max edge",
+  "classes_by_id": {
+    "0": "open",
+    "1": "short",
+    "2": "mousebite",
+    "3": "spur",
+    "4": "copper",
+    "5": "pin-hole"
+  },
+  "train_groups": [
+    "group00041",
+    "group13000",
+    "group20085",
+    "group44000",
+    "group50600",
+    "group92000"
+  ],
+  "validation_groups": [
+    "group77000"
+  ],
+  "quarantine_policy": "Exclude any official test sample whose group occurs in trainval",
+  "scored_test_groups": [
+    "group12000",
+    "group12100",
+    "group12300",
+    "group90100"
+  ],
+  "golden_version": "v1.0",
+  "model": "YOLOv8n",
+  "initial_weights": "models/D01/initial-yolov8n.pt",
+  "final_weights": "models/D01/best.pt",
+  "training": {
+    "epochs": 12,
+    "image_size": 448,
+    "batch": 12,
+    "seed": 2026,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "confidence": 0.25,
+    "nms_iou": 0.7,
+    "match_iou": 0.5
+  },
+  "preprocessing": "Threshold aligned tested and reference gray images at 128. Encode tested binary image, ref-white/test-black difference, and test-white/ref-black difference into BGR channels.",
+  "pretrained_sha256": "31e20dde3def09e2cf938c7be6fe23d9150bbbe503982af13345706515f2ef95",
+  "train_kwargs": {
+    "epochs": 12,
+    "imgsz": 448,
+    "batch": 12,
+    "seed": 2026,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "warmup_epochs": 1.0,
+    "hsv_h": 0.0,
+    "hsv_s": 0.0,
+    "hsv_v": 0.0,
+    "flipud": 0.5,
+    "mosaic": 0.0,
+    "scale": 0.2,
+    "close_mosaic": 0
+  }
+}
