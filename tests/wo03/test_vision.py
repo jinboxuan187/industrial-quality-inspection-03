@@ -56,6 +56,23 @@ class VisionGolden(unittest.TestCase):
         j=self.infer('D02',self.pick('D02',0));self.assertEqual(j['inspection_result']['status'],'OK')
     def test_v05_defect(self):
         j=self.infer('D02',self.pick('D02',1));self.assertIn('heatmap',j['images']);self.assertEqual(j['inspection_result']['status'],'NG')
+    def test_vlm_and_cv_consistency(self):
+        for ds in ('D01','D02'):
+            case=read(RUNS/'VLM'/(ds+'.json'))
+            q=next(r for r in rows(RUNS/ds/'predictions.jsonl') if r['case_id']==case['case'])
+            folder=data_root(ds) if ds=='D01' else data_root(ds)/'screw'
+            files={'image':('inspect.png',(folder/q['input']).read_bytes())}
+            if ds=='D01':files['template']=('template.png',(folder/q['template']).read_bytes())
+            resp=client.post('/api/wo03/vision',data={'dataset':ds,'product_model':'BENCH-'+ds,'with_description':'true'},files=files)
+            self.assertEqual(resp.status_code,200,resp.text[:120]);data=resp.json()
+            self.assertEqual(data['inspection_result']['status'],case['model_status'])
+            self.assertEqual(data['vlm_observation']['consistency'],case['vlm']['consistency'])
+            self.assertTrue(data['review_required'])
+    def test_shadow_training(self):
+        q=read(RUNS/'D03q/run.json');self.assertEqual(q['metrics']['n'],715)
+        src=rows(RUNS/'D03/partitions.jsonl');retrained=rows(RUNS/'D03q/training/D03/partitions.jsonl');pairs=read(ROOT/'datasets/D03/near_pairs.json')
+        self.assertEqual([v for v in src if v['split']=='test'],[v for v in retrained if v['split']=='test'])
+        self.assertFalse({r['train'] for r in pairs} & {q['input'] for q in retrained if q['split']!='excluded'})
     def test_v06_ok(self):self.assertEqual(self.infer('D03',self.pick('D03',0))['inspection_result']['status'],'OK')
     def test_v07_ng(self):
         j=self.infer('D03',self.pick('D03',1));self.assertIn('attention',j['images']);self.assertEqual(j['inspection_result']['status'],'NG');self.assertFalse(j['inspection_result']['defects'])

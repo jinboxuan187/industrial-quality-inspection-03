@@ -1,0 +1,28 @@
+{
+  "work_order": "03-4",
+  "case": "screw_test_manipulated_front_000",
+  "dataset": "D02",
+  "git": "613a14cde063ccf5f39afb402fa4a3f905206c3b",
+  "run": "2026-12-24T10:21:20+00:00",
+  "model_status": "NG",
+  "vlm": {
+    "mode": "live",
+    "model": "Qwen3-VL-2B-Instruct",
+    "device": "cuda:0",
+    "generated_at": "2026-12-24T10:21:20+00:00",
+    "generated_tokens": 51,
+    "source_sha256": "e9bdcdd0ef90d82b13a97a0b6b2ab0e0bf0c894408a9bc4dbb8c4b6503186eab",
+    "overlay_sha256": "c84f6cb7bd5e60e55e832aca45047febac18e512c5c5cd308ebf5ddb337132f5",
+    "evidence_key": "4f1be24a0e2cc6f31c230461bec236d42aa94760199bfbfee463361cd67dee93",
+    "prompt_sha256": "137168198945e230a88e8030c4832014bff7bbf2f40e48ddda3c740480bddb49",
+    "observation": {
+      "visible": "clear",
+      "location": "螺钉的头部和螺纹部分",
+      "description": "螺钉的头部和螺纹部分清晰可见，没有明显的异常或缺陷。"
+    },
+    "consistency": "conflict",
+    "role": "仅作视觉辅助，不参与尺寸和放行决策",
+    "product_model": "BENCH-D02"
+  },
+  "role": "辅助观察，不能替代检测或作为实物合格依据。"
+}

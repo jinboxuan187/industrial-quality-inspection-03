@@ -1,11 +1,12 @@
 """Vision routes provide boxes, attention, heatmap or geometry in separate fields."""
 from typing import Literal,Optional
-import json
+import subprocess
 from fastapi import APIRouter,File,Form,UploadFile
 from pydantic import BaseModel,Field,ConfigDict
 from algorithms.vision.measurement import Camera,Specification,measure
 from .shared import inputs,checked
 from src.runner import _jpeg
+from algorithms.fusion.schema import Identifier
 router=APIRouter(prefix='/api/wo03',tags=['03-1'])
 
 class Defect(BaseModel):
@@ -32,10 +33,21 @@ class Visual(BaseModel):
     images:dict[str,str]
 
 @router.post('/vision',response_model=Visual)
-def vision(dataset:Literal['D01','D02','D03']=Form(...),image:UploadFile=File(...),template:Optional[UploadFile]=File(None)):
+def vision(dataset:Literal['D01','D02','D03']=Form(...),image:UploadFile=File(...),template:Optional[UploadFile]=File(None),product_model:Optional[Identifier]=Form(None),with_description:bool=Form(False)):
     with checked('vision'),inputs(image=image,template=template) as paths:
         from algorithms.vision.service import inspect_image
         data,views,_=inspect_image(dataset,paths['image'],paths['template'])
+        if dataset=='D02' and data['inspection_result']['status']=='NG':
+            data.update(review_required=True,review_reasons=['未知异常须核对原图和热力图，不自动归为已知缺陷。'])
+        if with_description:
+            from algorithms.diagnosis.vlm import observe
+            try:
+                obs=observe(paths['image'],data,views.get('overlay'),product_model=product_model)
+            except (ValueError, FileNotFoundError, OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
+                obs={'mode':'unavailable','consistency':'insufficient','error':type(exc).__name__}
+            data['vlm_observation']=obs
+            data['review_required']=obs.get('consistency')!='consistent' or (dataset=='D02' and data['inspection_result']['status']=='NG')
+            data['review_reasons']=['视觉理解与分类有分歧、证据不足或发现未知异常，须人工核查'] if data['review_required'] else []
         return Visual(**data,images={k:_jpeg(v) for k,v in views.items()})
 
 class MeasureRequest(BaseModel):

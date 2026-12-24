@@ -16,7 +16,7 @@ def build():
         for v in case['diagnosis']['visual_findings']:v['source'].pop('input_name',None)
         out[key]=case
     aggregates={}
-    for key in ['D01','D02','D03','D04','D04c','D05c','CMM','PLATE','FUSION','RAG','AGENT']:
+    for key in ['D01','D02','D03','D03q','D04','D04c','D05c','CMM','PLATE','FUSION','RAG','AGENT']:
         r=read(RUNS/key/'run.json');aggregates[key]={k:r[k] for k in ['metrics','baseline','size_groups','conditions','domains','fresh_audit','by_class','scope','experiment_id','timestamp','splits','by_section','by_machine'] if k in r}
     tests={k:read(RUNS/'tests'/(k+'.json'))['count'] for k in ['vision','audio','fusion','diagnosis']}
     data=dict(cases=out,runs=aggregates,tests=tests,kb=rows(ROOT/'knowledge_base/chunks.jsonl'),policy=read(CONFIG/'fusion.json'),example=read(CONFIG/'measurement.example.json'),reportCSS=(ROOT/'algorithms/diagnosis/report.css').read_text('utf-8-sig'))

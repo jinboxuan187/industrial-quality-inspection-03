@@ -1,6 +1,7 @@
 """Typed, evidence-bound output. No algorithm estimate can authorize production release."""
 from __future__ import annotations
 from typing import Optional,Literal
+from algorithms.fusion.schema import CFG as FUSION_CFG
 import math
 from pydantic import Field,model_validator,AwareDatetime
 from algorithms.fusion.schema import Model,Identifier,Score,Digest,FusionOutput
@@ -86,7 +87,7 @@ class Diagnosis(Model):
         if self.confidence_score!=f.confidence_score:raise ValueError('综合分必须来自融合输出')
         if self.quality_level=='OK' and (f.quality_status!='OK' or self.review_required or not self.evidence_sources or not all([self.audio_findings,self.visual_findings,self.measurement_findings])):raise ValueError('证据不足，不允许 OK')
         if f.quality_status=='NG' and self.quality_level!='NG':raise ValueError('不能清除规则拒收')
-        if (f.conflict_detected or f.review_required or self.quality_level=='REVIEW' or self.confidence_score is None or self.confidence_score<.8 or not self.evidence_sources) and not self.review_required:raise ValueError('应触发复核')
+        if (f.conflict_detected or f.review_required or self.quality_level=='REVIEW' or self.confidence_score is None or self.confidence_score<FUSION_CFG['min_confidence'] or not self.evidence_sources) and not self.review_required:raise ValueError('应触发复核')
         if f.quality_status!='NG' and self.quality_level=='NG':raise ValueError('缺少确定性拒收依据')
         if self.review_required!=bool(self.review_reasons):raise ValueError('复核标记或原因缺失')
         if self.quality_level=='OK' and (p.pairing_type=='real' or self.vlm_observation.get('consistency')!='consistent'):raise ValueError('现场或视觉冲突须复核')

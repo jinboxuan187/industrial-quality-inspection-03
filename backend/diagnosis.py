@@ -45,13 +45,13 @@ def demo_run(scenario:Literal['conflict','normal','border','oversize','reject','
         return save(demo(scenario))
 
 @router.post('/inspect')
-def inspect(identity:str=Form(...),visual:Optional[UploadFile]=File(None),audio:Optional[UploadFile]=File(None),measurement:Optional[UploadFile]=File(None),parameters:Optional[str]=Form(None),note:str=Form('',max_length=800)):
+def inspect(identity:str=Form(...),visual:Optional[UploadFile]=File(None),audio:Optional[UploadFile]=File(None),measurement:Optional[UploadFile]=File(None),parameters:Optional[str]=Form(None),product_model:Optional[Identifier]=Form(None),note:str=Form('',max_length=800)):
     from algorithms.diagnosis.workflow import run
     with checked('inspect'),inputs(visual=visual,audio=audio,measurement=measurement) as paths:
         ident=Identity.model_validate_json(identity).model_dump(mode='json');ident.update(pairing_type='synthetic')
         if not any(paths.values()):raise ValueError('请至少提交一个可检测文件')
         cfg=MeasureRequest.model_validate_json(parameters) if parameters else None
-        return save(run(dict(identity=ident,**paths,measure_config=cfg,comment=note,domain='unverified')))
+        return save(run(dict(identity=ident,**paths,measure_config=cfg,product_model=product_model,comment=note,domain='unverified')))
 
 @router.post('/registered/{record_id}')
 def registered(record_id:Identifier):

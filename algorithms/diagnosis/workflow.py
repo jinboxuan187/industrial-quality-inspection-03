@@ -72,7 +72,7 @@ def describe(state):
     if t.get('fixture'):return dict(observation=t['fixture'].get('vlm',{'mode':'test','consistency':'insufficient'}))
     if not v or t.get('disable_vlm'):return dict(observation={'mode':'unavailable','consistency':'insufficient'})
     from .vlm import observe
-    return dict(observation=observe(t['visual'],v,state['overlay'],use_cache=not t.get('fresh',False)))
+    return dict(observation=observe(t['visual'],v,state['overlay'],use_cache=not t.get('fresh',False),product_model=t.get('product_model')))
 
 def reference(state):
     extras=['WO01-T6R5'] if state['observation'].get('consistency')!='consistent' else []

@@ -40,7 +40,8 @@ def topics(f):
 def retrieve(f,mode='hybrid',extra=None):
     results=[];missing=[]
     for scope in list(dict.fromkeys(topics(f)+(extra or []))):
-        candidates=search(TOPICS[scope],mode=mode);match=next((r for r in candidates if r['id']==scope),None)
+        candidates=search(TOPICS[scope],mode=mode)
+        match=next((r for r in candidates if r['id']==scope),None)
         if match is None:missing.append(scope);continue
         results.append(Source.model_validate({k:match[k] for k in Source.model_fields}))
     return results,missing
