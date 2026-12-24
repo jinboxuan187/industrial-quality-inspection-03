@@ -6,3 +6,5 @@ app.title='工业质检 · 多模态工作台'
 app.version='2.0.0-rc.1'
 from backend import audio
 app.include_router(audio.router)
+from backend import fusion
+app.include_router(fusion.router)

@@ -1,0 +1,106 @@
+{
+  "utc": "2026-12-24T07:17:14+00:00",
+  "command": "QC03_LOCAL=1 python -m unittest discover -s tests/wo03 -p test_fusion.py -v",
+  "commit": "9863be3ce51428cd04ccb509df00b07d8b936f08",
+  "count": 24,
+  "elapsed_seconds": 0.231,
+  "result": "passed",
+  "tests": [
+    {
+      "name": "test_contract_with_local_fixtures",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_feature_cannot_release",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_feature_disagrees",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_invented_score",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m01_record_required",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m02",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m03",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m04",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m05",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m06",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m07",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m08_identifiers",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m09_no_claim",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m10_repeated",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m11",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m12",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m13",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m14",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m15",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m16",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_m17",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_review_history",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_same_frozen_pairs",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_time_window",
+      "suite": "test_fusion.Rules"
+    }
+  ]
+}

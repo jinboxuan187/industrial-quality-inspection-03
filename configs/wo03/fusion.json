@@ -1,0 +1,8 @@
+{
+ "schema_version":"3.1.0", "policy_version":"pump-review-1.0", "feature_model":"paired-concat-1.0",
+ "max_span_seconds":120,"min_confidence":0.8, "confirmed_visual_ng":0.95,
+ "visual_weight":0.55,"audio_weight":0.45,"feature_threshold":0.5,
+ "seed":33314,"projection_size":24,"regularization":1.0,
+ "scope":"工单03联调规则，仅作验证。未接入产线放行设备。",
+ "references":["WO01 TC-04","WO01 TC-06","WO01 TC-11","WO01 TC-12","WO03-3 M02–M10"]
+}
