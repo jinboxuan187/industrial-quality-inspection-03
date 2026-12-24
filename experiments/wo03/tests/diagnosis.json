@@ -1,0 +1,150 @@
+{
+  "utc": "2026-12-24T07:54:13+00:00",
+  "command": "QC03_LOCAL=1 python -m unittest discover -s tests/wo03 -p test_diagnosis.py -v",
+  "commit": "a5e9f1daff5f90ce2edc00188dbd3a655bab32bb",
+  "count": 35,
+  "elapsed_seconds": 18.572,
+  "result": "passed",
+  "tests": [
+    {
+      "name": "test_dense_rag",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_e2e_and_reviewer",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_failure_no_promotion",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g01",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g02",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g03",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g04",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g05",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g06",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g07",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g08",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g09",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g10",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g11",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g12",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g13",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g14",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g15",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g16",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g17",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g18",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g19",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g20",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_isolated_comments",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_kb_http",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_kb_link",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_kb_missing",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_mismatched_record",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_template_escape",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_unknown_dataset",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_unknown_standard",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_unusable_vlm",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_vlm_inconsistent",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_vlm_invalid_report",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_vlm_no_authority",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    }
+  ]
+}
