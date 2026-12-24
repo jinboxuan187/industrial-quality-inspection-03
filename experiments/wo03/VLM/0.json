@@ -1,16 +1,17 @@
 {
   "case": "cast_def_0_1059",
+  "git": "327174a7bda0f1c38e4b3d12ca4697f3de16bc07",
   "model_status": "NG",
   "vlm": {
     "mode": "live",
     "model": "Qwen3-VL-2B-Instruct",
     "device": "cuda:0",
-    "generated_at": "2026-12-24T07:26:36+00:00",
+    "generated_at": "2026-12-24T10:41:11+00:00",
     "generated_tokens": 50,
     "source_sha256": "69fdc16f6b45c79b7ae8b42b3e9fcd32fbae95ae6a19b229f1790305d6d5c24a",
     "overlay_sha256": "1ba2b17a047bf1c44823d2358d21321d49a9e98d648feb3863e5b9fd73d02de0",
-    "evidence_key": "d4cf600dfad2094e8839edd7c03f8f65f3d375be774dc634098f80ee52543085",
-    "prompt_sha256": "c09ad6fbed878c3ffe7514629cdce65376caf4b53379704cdabdac9acd4d6489",
+    "evidence_key": "a0c32e19b341ecb28311b849f3a19af761c7370ecf839a0ab9592cf3fcfe1f07",
+    "prompt_sha256": "137168198945e230a88e8030c4832014bff7bbf2f40e48ddda3c740480bddb49",
     "observation": {
       "visible": "clear",
       "location": "水泵叶轮铸件的中心区域",

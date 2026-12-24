@@ -2,8 +2,8 @@
   "work_order": "03",
   "subtask": "03-4",
   "experiment_id": "AGENT-wo03-v2",
-  "timestamp": "2026-12-24T07:52:56+00:00",
-  "git": "7ce04702a877b5e0a6ea2d6560bf0e0f75cc3963",
+  "timestamp": "2026-12-24T10:41:49+00:00",
+  "git": "327174a7bda0f1c38e4b3d12ca4697f3de16bc07",
   "parameters": {
     "version": "wo03-diagnosis-1.0",
     "nodes": [
@@ -28,7 +28,7 @@
   },
   "weights": {
     "workflows/diagnosis-v1.json": "9de1587b3ccafd2f3715cace7459fcc123d5773307ed491e31f1732fe6e7bda4",
-    "prompts/quality-v1.txt": "c09ad6fbed878c3ffe7514629cdce65376caf4b53379704cdabdac9acd4d6489",
+    "prompts/quality-v1.txt": "137168198945e230a88e8030c4832014bff7bbf2f40e48ddda3c740480bddb49",
     "knowledge_base/metadata.json": "ae3389ed51192bd5c6b1e0d28b794b2cae0738dd4fa869bcba2784169e60741b"
   },
   "metrics": {

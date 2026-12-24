@@ -2,8 +2,8 @@
   "work_order": "03",
   "subtask": "03-4",
   "experiment_id": "RAG-wo03-v2",
-  "timestamp": "2026-12-24T07:24:50+00:00",
-  "git": "c0da47b09dd81543b38af066b6654844a19950ec",
+  "timestamp": "2026-12-24T10:41:42+00:00",
+  "git": "327174a7bda0f1c38e4b3d12ca4697f3de16bc07",
   "parameters": {
     "version": "wo03-diagnosis-1.0",
     "model": "bge-small-zh-v1.5",

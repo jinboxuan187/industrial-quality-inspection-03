@@ -13,47 +13,47 @@
     "trace": [
       {
         "node": "register",
-        "elapsed_ms": 0.11,
+        "elapsed_ms": 0.03,
         "error": null
       },
       {
         "node": "appearance",
-        "elapsed_ms": 366.84,
+        "elapsed_ms": 57.43,
         "error": null
       },
       {
         "node": "metrology",
-        "elapsed_ms": 113.3,
+        "elapsed_ms": 38.94,
         "error": null
       },
       {
         "node": "acoustic",
-        "elapsed_ms": 189.11,
+        "elapsed_ms": 43.65,
         "error": null
       },
       {
         "node": "decision",
-        "elapsed_ms": 1.18,
+        "elapsed_ms": 0.42,
         "error": null
       },
       {
         "node": "vision_language",
-        "elapsed_ms": 16.93,
+        "elapsed_ms": 5.14,
         "error": null
       },
       {
         "node": "references",
-        "elapsed_ms": 44.57,
+        "elapsed_ms": 9.49,
         "error": null
       },
       {
         "node": "review_gate",
-        "elapsed_ms": 2.03,
+        "elapsed_ms": 0.5,
         "error": null
       },
       {
         "node": "report",
-        "elapsed_ms": 1.31,
+        "elapsed_ms": 0.28,
         "error": null
       }
     ],
@@ -73,47 +73,47 @@
     "trace": [
       {
         "node": "register",
-        "elapsed_ms": 0.73,
+        "elapsed_ms": 0.15,
         "error": null
       },
       {
         "node": "appearance",
-        "elapsed_ms": 22538.43,
+        "elapsed_ms": 3938.9,
         "error": null
       },
       {
         "node": "metrology",
-        "elapsed_ms": 105.9,
+        "elapsed_ms": 42.68,
         "error": null
       },
       {
         "node": "acoustic",
-        "elapsed_ms": 5806.65,
+        "elapsed_ms": 2290.49,
         "error": null
       },
       {
         "node": "decision",
-        "elapsed_ms": 29.57,
+        "elapsed_ms": 7.46,
         "error": null
       },
       {
         "node": "vision_language",
-        "elapsed_ms": 35.0,
+        "elapsed_ms": 28.28,
         "error": null
       },
       {
         "node": "references",
-        "elapsed_ms": 6677.6,
+        "elapsed_ms": 2827.92,
         "error": null
       },
       {
         "node": "review_gate",
-        "elapsed_ms": 5.5,
+        "elapsed_ms": 1.41,
         "error": null
       },
       {
         "node": "report",
-        "elapsed_ms": 2.48,
+        "elapsed_ms": 0.94,
         "error": null
       }
     ],
@@ -133,47 +133,47 @@
     "trace": [
       {
         "node": "register",
-        "elapsed_ms": 0.13,
+        "elapsed_ms": 0.03,
         "error": null
       },
       {
         "node": "appearance",
-        "elapsed_ms": 317.09,
+        "elapsed_ms": 55.38,
         "error": null
       },
       {
         "node": "metrology",
-        "elapsed_ms": 94.75,
+        "elapsed_ms": 35.71,
         "error": null
       },
       {
         "node": "acoustic",
-        "elapsed_ms": 147.21,
+        "elapsed_ms": 42.41,
         "error": null
       },
       {
         "node": "decision",
-        "elapsed_ms": 1.03,
+        "elapsed_ms": 0.42,
         "error": null
       },
       {
         "node": "vision_language",
-        "elapsed_ms": 20.01,
+        "elapsed_ms": 4.94,
         "error": null
       },
       {
         "node": "references",
-        "elapsed_ms": 72.04,
+        "elapsed_ms": 16.59,
         "error": null
       },
       {
         "node": "review_gate",
-        "elapsed_ms": 3.42,
+        "elapsed_ms": 0.74,
         "error": null
       },
       {
         "node": "report",
-        "elapsed_ms": 0.53,
+        "elapsed_ms": 0.28,
         "error": null
       }
     ],
@@ -193,47 +193,47 @@
     "trace": [
       {
         "node": "register",
-        "elapsed_ms": 0.11,
+        "elapsed_ms": 0.03,
         "error": null
       },
       {
         "node": "appearance",
-        "elapsed_ms": 352.24,
+        "elapsed_ms": 63.95,
         "error": null
       },
       {
         "node": "metrology",
-        "elapsed_ms": 101.76,
+        "elapsed_ms": 33.2,
         "error": null
       },
       {
         "node": "acoustic",
-        "elapsed_ms": 200.98,
+        "elapsed_ms": 41.65,
         "error": null
       },
       {
         "node": "decision",
-        "elapsed_ms": 1.21,
+        "elapsed_ms": 0.33,
         "error": null
       },
       {
         "node": "vision_language",
-        "elapsed_ms": 20.38,
+        "elapsed_ms": 5.13,
         "error": null
       },
       {
         "node": "references",
-        "elapsed_ms": 52.34,
+        "elapsed_ms": 12.12,
         "error": null
       },
       {
         "node": "review_gate",
-        "elapsed_ms": 2.45,
+        "elapsed_ms": 0.54,
         "error": null
       },
       {
         "node": "report",
-        "elapsed_ms": 1.2,
+        "elapsed_ms": 0.28,
         "error": null
       }
     ],
@@ -253,47 +253,47 @@
     "trace": [
       {
         "node": "register",
-        "elapsed_ms": 0.07,
+        "elapsed_ms": 0.03,
         "error": null
       },
       {
         "node": "appearance",
-        "elapsed_ms": 275.12,
+        "elapsed_ms": 61.66,
         "error": null
       },
       {
         "node": "metrology",
-        "elapsed_ms": 102.85,
+        "elapsed_ms": 33.45,
         "error": null
       },
       {
         "node": "acoustic",
-        "elapsed_ms": 173.31,
+        "elapsed_ms": 42.15,
         "error": null
       },
       {
         "node": "decision",
-        "elapsed_ms": 1.05,
+        "elapsed_ms": 0.38,
         "error": null
       },
       {
         "node": "vision_language",
-        "elapsed_ms": 19.8,
+        "elapsed_ms": 21.02,
         "error": null
       },
       {
         "node": "references",
-        "elapsed_ms": 235.1,
+        "elapsed_ms": 37.87,
         "error": null
       },
       {
         "node": "review_gate",
-        "elapsed_ms": 9.2,
+        "elapsed_ms": 1.58,
         "error": null
       },
       {
         "node": "report",
-        "elapsed_ms": 1.14,
+        "elapsed_ms": 0.31,
         "error": null
       }
     ],
@@ -312,47 +312,47 @@
     "trace": [
       {
         "node": "register",
-        "elapsed_ms": 0.12,
+        "elapsed_ms": 0.03,
         "error": null
       },
       {
         "node": "appearance",
-        "elapsed_ms": 289.91,
+        "elapsed_ms": 63.39,
         "error": null
       },
       {
         "node": "metrology",
-        "elapsed_ms": 94.07,
+        "elapsed_ms": 36.35,
         "error": null
       },
       {
         "node": "acoustic",
-        "elapsed_ms": 0.02,
+        "elapsed_ms": 0.01,
         "error": null
       },
       {
         "node": "decision",
-        "elapsed_ms": 0.23,
+        "elapsed_ms": 0.1,
         "error": null
       },
       {
         "node": "vision_language",
-        "elapsed_ms": 12.76,
+        "elapsed_ms": 4.84,
         "error": null
       },
       {
         "node": "references",
-        "elapsed_ms": 95.63,
+        "elapsed_ms": 18.41,
         "error": null
       },
       {
         "node": "review_gate",
-        "elapsed_ms": 4.96,
+        "elapsed_ms": 1.08,
         "error": null
       },
       {
         "node": "report",
-        "elapsed_ms": 0.97,
+        "elapsed_ms": 0.24,
         "error": null
       }
     ],
