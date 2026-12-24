@@ -22,9 +22,7 @@ from scipy.ndimage import gaussian_filter, label as cc_label
 DATA = Path.home() / "Desktop/mvtec_anomaly_detection"
 local_config = Path(__file__).resolve().parents[1] / "configs/datasets.local.json"
 if local_config.exists():
-    DATA = Path(
-        json.loads(local_config.read_text(encoding="utf-8-sig")).get("D02", DATA)
-    ).expanduser()
+    DATA = Path(json.loads(local_config.read_text(encoding="utf-8-sig")).get("D02", DATA)).expanduser()
 ART = Path(__file__).resolve().parents[1]
 OUT = ART / "experiments/d02"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
@@ -217,6 +215,7 @@ def extract(net, paths, batch=12):
 
 @torch.inference_mode()
 def train(memory_size=3000):
+    (ART / "models").mkdir(parents=True, exist_ok=True)
     started = time.time()
     a = audit_all()
     cat = DATA / "screw"
@@ -245,7 +244,7 @@ def train(memory_size=3000):
 
 @torch.inference_mode()
 def load():
-    ck = torch.load(model_path(), map_location=DEVICE, weights_only=False)
+    ck = torch.load(model_path(), map_location=DEVICE, weights_only=True)
     net = FeatureNet().to(DEVICE).eval()
     return net, ck
 
@@ -304,9 +303,9 @@ def au_pro(maps, gts, steps=120, max_fpr=0.3):
             pp = m >= t
             fp += int((pp & ~g.astype(bool)).sum())
             if n:
-                hits = np.bincount(
-                    cc.ravel(), weights=pp.ravel().astype(np.float32), minlength=n + 1
-                )[1:]
+                hits = np.bincount(cc.ravel(), weights=pp.ravel().astype(np.float32), minlength=n + 1)[
+                    1:
+                ]
                 hits_total += float(np.sum(hits / np.maximum(areas, 1)))
         fprs.append(fp / max(neg, 1))
         pros.append(hits_total / max(nregs, 1))
@@ -346,7 +345,11 @@ def evaluate():
     pixel = np.concatenate([m.ravel() for m in maps])
     py = np.concatenate([g.ravel() for g in masks])
     # Derive image decision threshold only from train-good image maxima
-    train_paths = ck["train_paths"]
+    train_paths = [
+        cat / "train/good" / str(p).replace(chr(92), "/").split("/")[-1] for p in ck["train_paths"]
+    ]
+    if set(train_paths) != set((cat / "train/good").glob("*.png")):
+        raise ValueError("Normal calibration set differs from the training index")
     normal_maps, _ = score([Path(p) for p in train_paths], net, ck["bank"])
     threshold = float(np.quantile([m.max() for m in normal_maps], 0.995))
     ck["image_threshold"] = threshold
@@ -368,9 +371,7 @@ def evaluate():
         "image_recall_anomaly": re,
         "image_f1_anomaly": f1,
         "image_accuracy": accuracy_score(y, pred),
-        "image_confusion_matrix_true_normal_anomaly": confusion_matrix(
-            y, pred, labels=[0, 1]
-        ).tolist(),
+        "image_confusion_matrix_true_normal_anomaly": confusion_matrix(y, pred, labels=[0, 1]).tolist(),
         "pixel_AUROC": roc_auc_score(py, pixel),
         "pixel_AUPRC": average_precision_score(py, pixel),
         "AUPRO@FPR0.3": au_pro(maps, masks),
@@ -385,9 +386,7 @@ def evaluate():
     (OUT / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf8")
     with (OUT / "predictions.jsonl").open("w", encoding="utf8") as f:
         for r, y0, p0, pth in zip(rows, y, pred, paths):
-            gtpath = (
-                (cat / "ground_truth" / pth.parent.name / (pth.stem + "_mask.png")) if y0 else None
-            )
+            gtpath = (cat / "ground_truth" / pth.parent.name / (pth.stem + "_mask.png")) if y0 else None
             r.update(
                 {
                     "dataset_id": "D02",
