@@ -1,9 +1,9 @@
 {
-  "utc": "2026-12-24T07:17:14+00:00",
+  "utc": "2026-12-25T01:32:55+00:00",
   "command": "QC03_LOCAL=1 python -m unittest discover -s tests/wo03 -p test_fusion.py -v",
-  "commit": "9863be3ce51428cd04ccb509df00b07d8b936f08",
-  "count": 24,
-  "elapsed_seconds": 0.231,
+  "commit": "049845c74d8ef92c364f7b07ade25894604db71f",
+  "count": 26,
+  "elapsed_seconds": 16.02,
   "result": "passed",
   "tests": [
     {
@@ -16,6 +16,10 @@
     },
     {
       "name": "test_feature_disagrees",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_independent_hash_list",
       "suite": "test_fusion.Rules"
     },
     {
@@ -88,6 +92,10 @@
     },
     {
       "name": "test_m17",
+      "suite": "test_fusion.Rules"
+    },
+    {
+      "name": "test_reencoded_benchmark",
       "suite": "test_fusion.Rules"
     },
     {

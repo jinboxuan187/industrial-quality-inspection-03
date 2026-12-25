@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-25T01:39:30+00:00",
+  "git": "049845c74d8ef92c364f7b07ade25894604db71f",
+  "command": "python tests/wo03/browser.py --local --file <standalone.html>",
+  "browser": "Edge",
+  "viewport_widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "test_database": "temporary",
+  "result": "passed",
+  "log": [
+    "CASES | 6 verdicts, evidence dialogs, 12 exports OK",
+    "PAGES | metrics, sources, ledger and 5 viewport widths OK",
+    "LIVE | 9 stages, original media, review, report, ledger, measurement, partial input OK",
+    "CASES | 6 verdicts, evidence dialogs, 12 exports OK",
+    "PAGES | metrics, sources, ledger and 5 viewport widths OK"
+  ]
+}
