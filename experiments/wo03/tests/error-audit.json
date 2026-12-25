@@ -1,0 +1,217 @@
+{
+  "scope": "仅比较同一批已记录样本。噪声三个位置依次为 +6、0、−6 dB，1 代表预测异常。",
+  "sha256": {
+    "BASELINE/D02.jsonl": "68d293134af81b2c8d0b909939e0ba9453f3fc2ddccd973995c067cb465e0b90",
+    "D02/predictions.jsonl": "3465388cc7b8222c0d4642a39d5881bd570110792a3c50dad3b701c0018c7978",
+    "BASELINE/D03.jsonl": "3dd2b83946681c746a76a5dc2d5d7435d875a8e6b7ddd82d8c4383508d2eaa43",
+    "D03/predictions.jsonl": "a8fa8217fcf36dc055f42e9718aa782a6ae4af88f129425b1b4005f35b92ef93",
+    "D04c/predictions.jsonl": "4d3e9c3beb4159d8e2a47afa779ebf30d28a13132a60d35474b7336e33854815"
+  },
+  "paired": {
+    "D02": {
+      "n": 160,
+      "actual_ng": 119,
+      "actual_ok": 41,
+      "old_fn": 114,
+      "old_fp": 1,
+      "new_fn": 14,
+      "new_fp": 4,
+      "fixed": 101,
+      "introduced": 4,
+      "fixed_ids": [
+        "screw_test_good_035",
+        "screw_test_manipulated_front_000",
+        "screw_test_manipulated_front_001",
+        "screw_test_manipulated_front_002",
+        "screw_test_manipulated_front_003",
+        "screw_test_manipulated_front_004",
+        "screw_test_manipulated_front_005",
+        "screw_test_manipulated_front_006",
+        "screw_test_manipulated_front_007",
+        "screw_test_manipulated_front_008",
+        "screw_test_manipulated_front_009",
+        "screw_test_manipulated_front_010",
+        "screw_test_manipulated_front_011",
+        "screw_test_manipulated_front_014",
+        "screw_test_manipulated_front_015",
+        "screw_test_manipulated_front_016",
+        "screw_test_manipulated_front_018",
+        "screw_test_scratch_head_000",
+        "screw_test_scratch_head_001",
+        "screw_test_scratch_head_002",
+        "screw_test_scratch_head_003",
+        "screw_test_scratch_head_004",
+        "screw_test_scratch_head_005",
+        "screw_test_scratch_head_007",
+        "screw_test_scratch_head_008",
+        "screw_test_scratch_head_009",
+        "screw_test_scratch_head_010",
+        "screw_test_scratch_head_011",
+        "screw_test_scratch_head_012",
+        "screw_test_scratch_head_013",
+        "screw_test_scratch_head_014",
+        "screw_test_scratch_head_015",
+        "screw_test_scratch_head_016",
+        "screw_test_scratch_head_017",
+        "screw_test_scratch_head_018",
+        "screw_test_scratch_head_019",
+        "screw_test_scratch_head_020",
+        "screw_test_scratch_head_021",
+        "screw_test_scratch_head_023",
+        "screw_test_scratch_neck_000",
+        "screw_test_scratch_neck_001",
+        "screw_test_scratch_neck_002",
+        "screw_test_scratch_neck_003",
+        "screw_test_scratch_neck_004",
+        "screw_test_scratch_neck_005",
+        "screw_test_scratch_neck_006",
+        "screw_test_scratch_neck_009",
+        "screw_test_scratch_neck_010",
+        "screw_test_scratch_neck_011",
+        "screw_test_scratch_neck_012",
+        "screw_test_scratch_neck_013",
+        "screw_test_scratch_neck_014",
+        "screw_test_scratch_neck_015",
+        "screw_test_scratch_neck_016",
+        "screw_test_scratch_neck_017",
+        "screw_test_scratch_neck_018",
+        "screw_test_scratch_neck_019",
+        "screw_test_scratch_neck_020",
+        "screw_test_scratch_neck_021",
+        "screw_test_scratch_neck_022",
+        "screw_test_scratch_neck_023",
+        "screw_test_scratch_neck_024",
+        "screw_test_thread_side_000",
+        "screw_test_thread_side_001",
+        "screw_test_thread_side_002",
+        "screw_test_thread_side_003",
+        "screw_test_thread_side_005",
+        "screw_test_thread_side_006",
+        "screw_test_thread_side_007",
+        "screw_test_thread_side_008",
+        "screw_test_thread_side_009",
+        "screw_test_thread_side_010",
+        "screw_test_thread_side_011",
+        "screw_test_thread_side_012",
+        "screw_test_thread_side_013",
+        "screw_test_thread_side_014",
+        "screw_test_thread_side_016",
+        "screw_test_thread_side_018",
+        "screw_test_thread_side_021",
+        "screw_test_thread_side_022",
+        "screw_test_thread_top_000",
+        "screw_test_thread_top_001",
+        "screw_test_thread_top_002",
+        "screw_test_thread_top_003",
+        "screw_test_thread_top_004",
+        "screw_test_thread_top_005",
+        "screw_test_thread_top_006",
+        "screw_test_thread_top_007",
+        "screw_test_thread_top_008",
+        "screw_test_thread_top_009",
+        "screw_test_thread_top_010",
+        "screw_test_thread_top_011",
+        "screw_test_thread_top_012",
+        "screw_test_thread_top_013",
+        "screw_test_thread_top_014",
+        "screw_test_thread_top_017",
+        "screw_test_thread_top_018",
+        "screw_test_thread_top_019",
+        "screw_test_thread_top_020",
+        "screw_test_thread_top_021",
+        "screw_test_thread_top_022"
+      ],
+      "introduced_ids": [
+        "screw_test_good_004",
+        "screw_test_good_005",
+        "screw_test_good_014",
+        "screw_test_good_025"
+      ]
+    },
+    "D03": {
+      "n": 715,
+      "actual_ng": 453,
+      "actual_ok": 262,
+      "old_fn": 2,
+      "old_fp": 0,
+      "new_fn": 0,
+      "new_fp": 0,
+      "fixed": 2,
+      "introduced": 0,
+      "fixed_ids": [
+        "cast_def_0_150",
+        "cast_def_0_1591"
+      ],
+      "introduced_ids": []
+    },
+    "D04+6dB": {
+      "n": 128,
+      "actual_ng": 64,
+      "actual_ok": 64,
+      "old_fn": 8,
+      "old_fp": 0,
+      "new_fn": 7,
+      "new_fp": 0,
+      "fixed": 5,
+      "introduced": 4,
+      "fixed_ids": [
+        "D04_ID00_ABNORMAL_0072_+06DB",
+        "D04_ID00_ABNORMAL_0074_+06DB",
+        "D04_ID00_ABNORMAL_0075_+06DB",
+        "D04_ID00_ABNORMAL_0076_+06DB",
+        "D04_ID00_ABNORMAL_0077_+06DB"
+      ],
+      "introduced_ids": [
+        "D04_ID02_ABNORMAL_0072_+06DB",
+        "D04_ID02_ABNORMAL_0074_+06DB",
+        "D04_ID02_ABNORMAL_0075_+06DB",
+        "D04_ID02_ABNORMAL_0078_+06DB"
+      ]
+    }
+  },
+  "noise_patterns": {
+    "OK": {
+      "000": 54,
+      "001": 10
+    },
+    "NG": {
+      "001": 2,
+      "011": 5,
+      "101": 1,
+      "110": 1,
+      "111": 55
+    }
+  },
+  "screw": {
+    "good": {
+      "n": 41,
+      "errors": 4,
+      "peaks_in_mask": 0
+    },
+    "manipulated_front": {
+      "n": 24,
+      "errors": 8,
+      "peaks_in_mask": 12
+    },
+    "scratch_head": {
+      "n": 24,
+      "errors": 1,
+      "peaks_in_mask": 16
+    },
+    "scratch_neck": {
+      "n": 25,
+      "errors": 0,
+      "peaks_in_mask": 25
+    },
+    "thread_side": {
+      "n": 23,
+      "errors": 4,
+      "peaks_in_mask": 11
+    },
+    "thread_top": {
+      "n": 23,
+      "errors": 1,
+      "peaks_in_mask": 19
+    }
+  }
+}
