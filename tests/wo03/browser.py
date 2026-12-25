@@ -66,6 +66,12 @@ def dashboard(page,tmp,offline,live,save):
         click('section',k);assert page.locator('table').count()>=1;shot('metrics-'+k);width()
     click('page','kb');assert page.locator('.kb>.panel').count()==29;click('query','模态冲突');page.locator('#busy').wait_for(state='hidden',timeout=60000);assert 'WO01-TC-06' in page.locator('.kb').inner_text();shot('kb');click('source');click('close');page.fill('input[name=q]','客户正式图纸规定的孔径公差');page.locator('#knowledge button.primary').click();page.locator('#busy').wait_for(state='hidden');assert not page.locator('.kb').count();click('clear')
     click('page','ledger');click('list','bundle');click('filter','review');assert page.locator('tbody tr').count()==4;click('filter','conflict');assert page.locator('tbody tr').count()==1;click('case','conflict');
+    click('page','import')
+    if live:click('inputTab','measurement')
+    for value,status in [('20030','OK'),('20045','REVIEW'),('20070','NG')]:
+        click('preset',value);assert page.locator('#trialStatus .'+status).count()==1
+    page.locator('#trialUncertainty').focus();page.keyboard.press('End');assert page.locator('#trialStatus .REVIEW').count()==1
+    click('preset','20045');shot('trial');width()
     for w in (320,390,768,1024,1440):
         page.set_viewport_size({'width':w,'height':850})
         for tab in ('desk','kb','ledger','metrics','import'):
