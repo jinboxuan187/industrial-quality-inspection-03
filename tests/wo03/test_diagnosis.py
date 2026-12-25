@@ -7,7 +7,7 @@ from algorithms.diagnosis.vlm import parse,compare
 from algorithms.diagnosis.schema import Diagnosis
 from algorithms.diagnosis.report import render
 from algorithms.diagnosis.rag import answer,grounded
-from algorithms.common import read,ROOT,RUNS,TMP,write
+from algorithms.common import read,ROOT,RUNS,TMP,write,rows
 from backend.main import app
 from backend.ledger import Ledger
 client=TestClient(app)
@@ -16,6 +16,15 @@ def evaluate_case(self,r):
     result=case(r);self.assertEqual(result['nodes'],WORKFLOW['nodes']);self.assertTrue(result['success'] and result['report_complete'] and result['traceable'],r)
 
 class DiagnosisChecks(unittest.TestCase):
+    def test_validation_calibration(self):
+        from algorithms.diagnosis.calibrate_gate import calibrate
+        pairs,summary=calibrate()
+        self.assertEqual(set(q['pairing_type'] for q in pairs),{'synthetic'})
+        self.assertEqual(summary['groups'],dict(V0A0=32,V0A1=32,V1A0=32,V1A1=32))
+        self.assertEqual(summary['selected'],summary['configured'])
+        self.assertEqual(summary['candidate_results'][0]['below_forced_threshold'],0)
+        self.assertFalse({x['visual'] for x in pairs}&{v['input'] for v in rows(RUNS/'D03/predictions.jsonl')})
+
     def test_isolated_comments(self):
         result=security();self.assertGreaterEqual(len(result),5);self.assertTrue(all(k['passed'] for k in result))
     def test_unknown_standard(self):self.assertEqual(answer('客户正式图纸规定的孔径公差','keyword')['status'],'insufficient')

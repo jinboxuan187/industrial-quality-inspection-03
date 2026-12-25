@@ -174,6 +174,13 @@ def references(local):
         from algorithms.diagnosis.embed import validate
         validate(list(doc.values()))
 
+def gate_calibration(local):
+    from algorithms.diagnosis.calibrate_gate import calibrate
+    pairs,summary=calibrate()
+    compare('confidence calibration',read(RUNS/'GATE/summary.json'),summary)
+    require(pairs==get('GATE','validation'),'gate validation provenance')
+    require(summary['configured']==summary['selected'],'review gate must be revisited')
+
 def diagnosis(local):
     a=run('AGENT');data=get('AGENT','golden');unique(data,'id',20)
     expected={r['id']:r for r in read(ROOT/'tests/wo03/golden/diagnosis.json')}
@@ -210,7 +217,7 @@ def verify(local=False):
         f=CONFIG/(config+'.json')
         if f.is_file() and k!='D03q':compare('parameters '+k,r['parameters'],read(f))
     if not local:skipped.update(['D01 licensed bounding boxes','D02 pixel masks and anomaly maps','CMM and dot plate raw files','Fusion raw image and audio files','RAG vector index loading','Agent local media reports'])
-    for task in (detection,anomaly,casting,sound,dimensions,fusion,references,diagnosis):
+    for task in (detection,anomaly,casting,sound,dimensions,fusion,references,diagnosis,gate_calibration):
         task(local);passed.append(task.__name__);print('OK',task.__name__,flush=True)
     print('Verified',len(checked),'artifact digests. Local-only exclusions:',len(skipped))
     return dict(scope='local' if local else 'portable',utc=utc(),revision=revision(),groups=passed,verified_sha256=len(checked),excluded=sorted(skipped))

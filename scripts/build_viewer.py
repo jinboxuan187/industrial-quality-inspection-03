@@ -1,13 +1,14 @@
 """Package only derived numeric results and reviewed source excerpts for the standalone viewer."""
 from pathlib import Path
 import json,sys,re
-from algorithms.common import RUNS,ROOT,read,rows,TMP,CONFIG,write
-from algorithms.diagnosis.schema import Diagnosis
-from algorithms.diagnosis.report import render
-from algorithms.diagnosis.demo import SCENARIOS
+ROOT=Path(__file__).resolve().parents[1]
 FRONT=ROOT/'frontend';PUBLIC=FRONT/'evidence.js'
 
 def build():
+    from algorithms.common import RUNS,read,rows,TMP,CONFIG
+    from algorithms.diagnosis.schema import Diagnosis
+    from algorithms.diagnosis.report import render
+    from algorithms.diagnosis.demo import SCENARIOS
     out={}
     for key in SCENARIOS:
         d=read(TMP/'wo03/e2e'/(key+'.json'));q=Diagnosis.model_validate(d['diagnosis']);assert q.product_info.pairing_type=='synthetic'
