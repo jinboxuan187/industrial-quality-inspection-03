@@ -1,3 +1,4 @@
+from pathlib import Path
 import json,unittest,os,tempfile
 from unittest.mock import patch
 from fastapi.testclient import TestClient
@@ -76,6 +77,23 @@ class DiagnosisChecks(unittest.TestCase):
         r=client.post('/api/wo03/knowledge/search',json={'query':'模态冲突怎么办','mode':'keyword'});self.assertEqual(r.status_code,200);self.assertEqual(r.json()['citations'][0]['id'],'WO01-TC-06')
     def test_failure_no_promotion(self):
         d=run(task({'id':'UNKNOWN','m':'NG','confidence':.2}))['diagnosis'];self.assertEqual(d['quality_level'],'NG');self.assertTrue(d['review_required']);self.assertFalse(d['possible_causes'])
+    def test_reject_inconsistent_weighted_score(self):
+        d=run(task({'id':'SCORE'}))['diagnosis'];d['confidence_score']=d['fusion_result']['confidence_score']=.93
+        self.assertRaises(ValueError,Diagnosis.model_validate,d)
+    def test_reject_missing_conflict(self):
+        d=run(task({'id':'CONFLICT','a':'NG'}))['diagnosis'];d['fusion_result']['conflict_detected']=False
+        self.assertRaises(ValueError,Diagnosis.model_validate,d)
+    def test_reject_changed_pairing(self):
+        d=run(task({'id':'PAIR'}))['diagnosis'];d['fusion_result']['pairing_type']='real'
+        self.assertRaises(ValueError,Diagnosis.model_validate,d)
+    def test_reference_version_guard(self):
+        from algorithms import resources
+        with tempfile.TemporaryDirectory() as temp:
+            p=Path(temp);file=p/'artifact.txt';file.write_text('first');manifest=p/'metadata.json'
+            from algorithms.common import sha
+            write(manifest,{'groups':{'test':{file.name:{'bytes':5,'sha256':sha(file)}}}})
+            with patch.object(resources,'ROOT',p),patch.object(resources,'MANIFEST',manifest):
+                resources.require('test');file.write_text('moved');resources.fingerprint.cache_clear();self.assertRaises(ValueError,resources.require,'test')
     def test_vlm_invalid_report(self):
         d=run(task({'id':'G13B','vlm':'conflict'}))['diagnosis'];self.assertTrue(d['review_required'])
     def test_unknown_dataset(self):self.assertFalse(client.get('/api/wo03/health').json()['equipment_release'])

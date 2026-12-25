@@ -1,0 +1,191 @@
+{
+  "version": "qc03-rc.1",
+  "groups": {
+    "pcb": {
+      "configs/wo03/D01.json": {
+        "sha256": "4d66b0e4815b2545beedecce41a6ecbb7eaf12cfd55092c0031ee3c1ce3e2688",
+        "bytes": 531
+      },
+      "experiments/wo03/D01/selection.json": {
+        "sha256": "33d89dfc71d535a36c2b2d068422e7debc2aaf426e95dee94b35b8b0e77167aa",
+        "bytes": 1659
+      },
+      "models/D01/best.pt": {
+        "sha256": "d7da2e198b71d44234aff7f56db7a076a2e1b26c1cc67e26f317baedd7e6c185",
+        "bytes": 6221411
+      },
+      "models/wo03/pcb.pt": {
+        "sha256": "1a4dd6842932b4a1a804c388ed5843eaf89a0cd811b3e7ac22aea9b40b330bda",
+        "bytes": 6245155
+      }
+    },
+    "screw": {
+      "configs/wo03/D02.json": {
+        "sha256": "41111211982bdf149b8938a6a3d0b772f8fff81a5563bba6faf885fe9c156c9f",
+        "bytes": 361
+      },
+      "models/wo03/screw-bank.pt": {
+        "sha256": "cefabf7a7dd916bce9b89c930855cf9738f58f7f7ecacd2c0c4a30deaf528d4d",
+        "bytes": 23655659
+      },
+      "models/wo03/wide_resnet50_2-95faca4d.pth": {
+        "sha256": "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8",
+        "bytes": 138223492
+      }
+    },
+    "casting": {
+      "configs/wo03/D03.json": {
+        "sha256": "476b25c74014c943e14247ab99d410a3e16ece3562a0e9b6afd4f8eba3e1da43",
+        "bytes": 600
+      },
+      "experiments/wo03/D03/selection.json": {
+        "sha256": "def7bc63348392b6e7eb3204ab201823980b1c8066304b43dee734545205ddc1",
+        "bytes": 3234
+      },
+      "models/wo03/resnet18-casting.pt": {
+        "sha256": "1d12464df27bd1090e0afdb191c1d4a35b9acf30a6f87728fd8b048ec53aafd7",
+        "bytes": 44790188
+      },
+      "models/wo03/resnet34-casting.pt": {
+        "sha256": "afa53d148305dca76e0176abe5a660e5e2d95ad916542cdde4512b14d5f17c71",
+        "bytes": 85284940
+      }
+    },
+    "pump": {
+      "configs/wo03/D04.json": {
+        "sha256": "5767b73bc77a8626a4b358e1597a4a62a30cc6a3ea3a2a03e476c38f3c7e7cbd",
+        "bytes": 742
+      },
+      "experiments/wo03/D04c/calibration.json": {
+        "sha256": "32b82fd187676d4516a96ca48b4d9d48c8741520edbb12a210854be8be51de02",
+        "bytes": 902
+      },
+      "models/wo03/pump-cnn.pt": {
+        "sha256": "64227e1b5f1fc2cc6e64570780dcbf9a682db30feffee43748db1307de85d91b",
+        "bytes": 2399566
+      }
+    },
+    "fusion": {
+      "configs/wo03/fusion.json": {
+        "sha256": "a550dad9ea97251a715fbdadca5f10291f9ebfc2c71c5f2999528c469a970191",
+        "bytes": 471
+      },
+      "datasets/synthetic_pairs/manifest.jsonl": {
+        "sha256": "c8cbf2108ccb5758edca06fe71e4e9d6980332683813c2e32852e462485c2e5e",
+        "bytes": 143248
+      },
+      "models/wo03/feature-fusion.npz": {
+        "sha256": "e87bd3b238b5ed6cfb3cc01ade987a92f2f9727d2ea6c5b8ac98419dd746b338",
+        "bytes": 107248
+      }
+    },
+    "bge": {
+      "configs/wo03/diagnosis.json": {
+        "sha256": "14323f9698caa192e2effe8e1f8e87333cc07b95ce64d00b13170232a43ccc5d",
+        "bytes": 485
+      },
+      "experiments/wo03/RAG/index.json": {
+        "sha256": "018811fdda979a54de1b35a32e8cc5d081ae8cad9de8797127747966719958da",
+        "bytes": 561
+      },
+      "knowledge_base/chunks.jsonl": {
+        "sha256": "149dd01a886420a982d86d74aa0f55483a2f974ab6f08269400eb22c29a0061d",
+        "bytes": 20173
+      },
+      "knowledge_base/metadata.json": {
+        "sha256": "ae3389ed51192bd5c6b1e0d28b794b2cae0738dd4fa869bcba2784169e60741b",
+        "bytes": 503
+      },
+      "models/wo03/bge-small-zh-v1.5/config.json": {
+        "sha256": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+        "bytes": 776
+      },
+      "models/wo03/bge-small-zh-v1.5/config_sentence_transformers.json": {
+        "sha256": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56",
+        "bytes": 124
+      },
+      "models/wo03/bge-small-zh-v1.5/model.safetensors": {
+        "sha256": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+        "bytes": 95827648
+      },
+      "models/wo03/bge-small-zh-v1.5/modules.json": {
+        "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+        "bytes": 349
+      },
+      "models/wo03/bge-small-zh-v1.5/sentence_bert_config.json": {
+        "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf",
+        "bytes": 52
+      },
+      "models/wo03/bge-small-zh-v1.5/special_tokens_map.json": {
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "bytes": 125
+      },
+      "models/wo03/bge-small-zh-v1.5/tokenizer.json": {
+        "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "bytes": 439125
+      },
+      "models/wo03/bge-small-zh-v1.5/tokenizer_config.json": {
+        "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a",
+        "bytes": 367
+      },
+      "models/wo03/bge-small-zh-v1.5/vocab.txt": {
+        "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c",
+        "bytes": 109540
+      },
+      "models/wo03/bge-zh-kb03-v1.npz": {
+        "sha256": "927dcb7d8ac067e1a4c94f384a120c24ec7327612820b8c23065425c7104cf39",
+        "bytes": 55672
+      }
+    },
+    "vlm": {
+      "configs/wo03/diagnosis.json": {
+        "sha256": "14323f9698caa192e2effe8e1f8e87333cc07b95ce64d00b13170232a43ccc5d",
+        "bytes": 485
+      },
+      "models/wo03/Qwen3-VL-2B-Instruct/chat_template.json": {
+        "sha256": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+        "bytes": 5502
+      },
+      "models/wo03/Qwen3-VL-2B-Instruct/config.json": {
+        "sha256": "bec4b3d446efa05807365c9e1cec03ac590836879d02f3a6da879971154bdd3b",
+        "bytes": 1505
+      },
+      "models/wo03/Qwen3-VL-2B-Instruct/generation_config.json": {
+        "sha256": "1e241830b48b397cb0900101421df5450baddc7adf01e5fc86b5615865f3bae4",
+        "bytes": 269
+      },
+      "models/wo03/Qwen3-VL-2B-Instruct/merges.txt": {
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "bytes": 1671839
+      },
+      "models/wo03/Qwen3-VL-2B-Instruct/model.safetensors": {
+        "sha256": "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0",
+        "bytes": 4255140312
+      },
+      "models/wo03/Qwen3-VL-2B-Instruct/preprocessor_config.json": {
+        "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "bytes": 390
+      },
+      "models/wo03/Qwen3-VL-2B-Instruct/tokenizer.json": {
+        "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+        "bytes": 7032403
+      },
+      "models/wo03/Qwen3-VL-2B-Instruct/tokenizer_config.json": {
+        "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+        "bytes": 10868
+      },
+      "models/wo03/Qwen3-VL-2B-Instruct/video_preprocessor_config.json": {
+        "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "bytes": 385
+      },
+      "models/wo03/Qwen3-VL-2B-Instruct/vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      },
+      "prompts/quality-v1.txt": {
+        "sha256": "137168198945e230a88e8030c4832014bff7bbf2f40e48ddda3c740480bddb49",
+        "bytes": 537
+      }
+    }
+  }
+}

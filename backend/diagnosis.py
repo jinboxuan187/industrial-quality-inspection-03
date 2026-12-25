@@ -59,7 +59,10 @@ def registered(record_id:Identifier):
     with checked('registered'):
         rec=by_id(PRIVATE,record_id);p=resolve(PRIVATE,'cases/'+record_id+'/measurement.json')
         if sha(p)!=rec.measurement_config_sha256:raise ValueError('工位配置摘要校验失败')
-        cfg=MeasureRequest.model_validate_json(p.read_bytes());fields={'inspection_id','product_id','batch_id','timestamp','record_id','pairing_type'}
+        cfg=MeasureRequest.model_validate_json(p.read_bytes())
+        if cfg.camera.kind!='calibrated' or cfg.camera.station!=rec.measurement.station_id:
+            raise ValueError('须使用经过标定的同一测量工位')
+        fields={'inspection_id','product_id','batch_id','timestamp','record_id','pairing_type'}
         paths={k:resolve(PRIVATE,getattr(rec,k).file) for k in ('visual','measurement','audio')}
         return save(run(dict(identity=rec.model_dump(include=fields,mode='json'),record=rec,measure_config=cfg,**paths,domain='unverified')))
 
@@ -78,12 +81,12 @@ def export(key:str):
 
 @router.get('/health')
 def health():
-    paths={'pcb':[WEIGHTS/'pcb.pt',ROOT/'models/D01/best.pt'],'screw':[WEIGHTS/'screw-bank.pt',WEIGHTS/'wide_resnet50_2-95faca4d.pth'],'casting':[WEIGHTS/'resnet18-casting.pt',WEIGHTS/'resnet34-casting.pt'],'pump':[WEIGHTS/'pump-cnn.pt',RUNS/'D04c/calibration.json'],'fusion':[WEIGHTS/'feature-fusion.npz'],'bge':[WEIGHTS/'bge-zh-kb03-v1.npz',WEIGHTS/'bge-small-zh-v1.5/model.safetensors'],'vlm':[WEIGHTS/'Qwen3-VL-2B-Instruct/model.safetensors']}
+    from algorithms.resources import status
     from algorithms.common import data_root
-    available={k:all(p.is_file() for p in v) for k,v in paths.items()};example=False
+    available={k:info['ready'] for k,info in status().items()};example=False
     try:
         from algorithms.common import rows
         ds=rows(RUNS/'D03/predictions.jsonl');au=rows(RUNS/'D04c/predictions.jsonl');chosen=[next((r for r in au if r['snr_db']==6 and r['label']==a==r['prediction'] and r['confidence']>.97),None) for a in [0,1]]
         example=all((data_root('D03')/d['input']).is_file() for d in [ds[0],ds[-1]]) and all(r and (ROOT/r['input']).is_file() for r in chosen)
     except (FileNotFoundError,ValueError,IndexError,KeyError):pass
-    return dict(version='2.0.0-rc.1',utc=utc(),local_resources=available,demo_inputs=example,live_demo=example and all(available[k] for k in ['casting','pump','fusion','bge','vlm']),equipment_release=False,scope='verification')
+    return dict(version='2.0.0-rc.1',utc=utc(),local_resources=available,resource_check='file-presence-and-size',demo_inputs=example,live_demo=example and all(available[k] for k in ['casting','pump','fusion','bge','vlm']),equipment_release=False,scope='verification')

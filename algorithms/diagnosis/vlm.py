@@ -40,7 +40,8 @@ def observe(path,visual,overlay=None,use_cache=True,product_model=None):
     if use_cache and cached.exists():
         data=read(cached);obj=Observation.model_validate(data['observation']);parse(obj.model_dump_json())
         if data.get('evidence_key')==key and data.get('source_sha256')==img_hash and data.get('overlay_sha256')==overlay_hash and data.get('model')==CFG['vlm'] and data.get('prompt_sha256')==sha(prompt):return dict(data,mode='cached',consistency=compare(obj,cv))
-    if not model.is_file():raise FileNotFoundError('Qwen3-VL')
+    from algorithms.resources import require
+    require('vlm')
     with tempfile.TemporaryDirectory(dir=TMP) as f:
         tmp=Path(f);files=[str(Path(path).resolve())]
         if packed:

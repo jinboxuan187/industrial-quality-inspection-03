@@ -84,6 +84,14 @@ class Diagnosis(Model):
     def check(self):
         f=self.fusion_result;p=f.association
         if (self.inspection_id,self.product_info.product_id,self.product_info.batch_id,self.product_info.pairing_type,self.timestamp)!=(p.inspection_id,p.product_id,p.batch_id,p.pairing_type,p.timestamp):raise ValueError('报告身份与检测不一致')
+        if f.pairing_type!=p.pairing_type:raise ValueError('融合与原始记录的配对来源不一致')
+        if p.visual and p.audio and p.visual.confidence is not None and p.audio.confidence is not None:
+            expected_score=round(FUSION_CFG['visual_weight']*p.visual.confidence+FUSION_CFG['audio_weight']*p.audio.confidence,8)
+            if not same(f.confidence_score,expected_score):raise ValueError('综合分与原始分类置信度不一致')
+        elif f.confidence_score is not None:raise ValueError('缺失模态或置信度时不能推断综合分')
+        conflict=bool(p.visual and p.audio and {p.visual.status,p.audio.status}=={'OK','NG'})
+        if f.conflict_detected!=conflict:raise ValueError('融合冲突标记不一致')
+        if (p.measurement and p.measurement.status=='NG') and f.quality_status!='NG':raise ValueError('尺寸超差未保留拒收')
         if self.confidence_score!=f.confidence_score:raise ValueError('综合分必须来自融合输出')
         if self.quality_level=='OK' and (f.quality_status!='OK' or self.review_required or not self.evidence_sources or not all([self.audio_findings,self.visual_findings,self.measurement_findings])):raise ValueError('证据不足，不允许 OK')
         if f.quality_status=='NG' and self.quality_level!='NG':raise ValueError('不能清除规则拒收')

@@ -11,6 +11,8 @@ def inspect_image(ds,path,template=None,render=True,features=False):
     start=time.perf_counter();p=Path(path);key=sha(p);cfg=read(CONFIG/(ds+'.json')) if ds in {'D01','D02','D03'} else None
     if not cfg:raise ValueError('视觉任务仅支持 D01、D02、D03')
     raw=_image(p,pcb=ds=='D01');images={};vec=None
+    from algorithms.resources import require
+    require({'D01':'pcb','D02':'screw','D03':'casting'}[ds])
     result={'status':None,'confidence':None,'defects':[],'anomaly_score':None,'measurements':[]}
     source={'sha256':key,'input_name':p.name};meta={}
     if ds=='D01':

@@ -205,6 +205,11 @@ def diagnosis(local):
         require(vlm['mode']=='live' and vlm['prompt_sha256']==sha(ROOT/'prompts/quality-v1.txt'),'VLM source '+name)
 
 def verify(local=False):
+    from algorithms.resources import status
+    for key,r in status(True).items():
+        if not local:
+            require(all(x.startswith('models/') for x in r['missing']), 'public reference files for '+key)
+        require(not r['mismatch'] and (not local or r['ready']), 'inference version mismatch for '+key)
     skipped=set();checked=set();passed=[]
     for k in ['D01','D02','D03','D03q','D04','D04c','D05','D05c','CMM','PLATE','FUSION','RAG','AGENT']:
         r=run(k)

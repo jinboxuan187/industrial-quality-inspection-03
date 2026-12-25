@@ -27,7 +27,10 @@ def sparse(query):
     return scores
 
 @lru_cache(1)
-def vectors():return validate(corpus()[0])
+def vectors():
+    from algorithms.resources import require
+    require('bge')
+    return validate(corpus()[0])
 
 @lru_cache(256)
 def dense(query):return vectors()@embed([query],True)[0]

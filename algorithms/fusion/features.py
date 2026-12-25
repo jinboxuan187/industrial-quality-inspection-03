@@ -37,6 +37,8 @@ def weights():
     with np.load(MODEL,allow_pickle=False) as z:return dict(z)
 
 def infer(v,a):
+    from algorithms.resources import require
+    require('fusion')
     scores=margins(v[None],a[None],weights());prob=float(scores['joint'][0]);cut=CFG['feature_threshold']
     return dict(model_version=CFG['feature_model'],training_pairs='synthetic',ng_score=prob,threshold=cut,status='NG' if prob>=cut else 'OK',usage='仅模拟联调。可增加复核，不能推翻不合格或审核要求。')
 

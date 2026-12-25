@@ -33,7 +33,10 @@ def known_sources():
 
 def inspect_audio(path,domain='unverified',render=True):
     if domain not in ('D04','D05','unverified'):raise ValueError('工况无效')
-    start=time.perf_counter();key=sha(path);x,meta=load(path);m,v,times=featurize(x);state,modules=pretrained();cfg=calibration();raw,f=score(state,m,v,modules);pred,s=classify(raw,cfg['params']);segments=[]
+    start=time.perf_counter();key=sha(path);x,meta=load(path)
+    from algorithms.resources import require
+    require('pump')
+    m,v,times=featurize(x);state,modules=pretrained();cfg=calibration();raw,f=score(state,m,v,modules);pred,s=classify(raw,cfg['params']);segments=[]
     for i,(a,b) in enumerate(times):
         freq=np.fft.rfftfreq(NFFT,1/SR);peak_db=np.mean(v[i,:len(freq)].reshape(-1,1),1);idx=int(peak_db[1:].argmax())+1
         segments.append(dict(start_s=a,end_s=b,anomaly_score=float(s[i]),above_file_threshold=bool(s[i]>=pred['threshold']),dominant_hz=float(freq[idx])))
