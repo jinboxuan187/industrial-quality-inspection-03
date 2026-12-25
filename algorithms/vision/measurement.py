@@ -20,10 +20,7 @@ class Specification(BaseModel):
 
     @model_validator(mode="after")
     def limits(self):
-        if (
-            not self.lower_mm <= self.nominal_mm <= self.upper_mm
-            or self.upper_mm <= self.lower_mm
-        ):
+        if not self.lower_mm <= self.nominal_mm <= self.upper_mm or self.upper_mm <= self.lower_mm:
             raise ValueError("标称尺寸及公差带无效")
         return self
 
@@ -86,7 +83,7 @@ def calibrate(files, plane, cols, rows, pitch, station, identifier):
     err, K, d, _, _ = cv2.calibrateCamera([obj] * len(files), uvs, size, None, None)
     uv = cv2.undistortPoints(corners(plane), K, d, P=K).reshape(-1, 2)
     H, _ = cv2.findHomography(uv, obj[:, :2])
-    if H is None or not np.isfinite(H).all() or np.linalg.cond(H)>1e10:
+    if H is None or not np.isfinite(H).all() or np.linalg.cond(H) > 1e10:
         raise ValueError("平面映射不可逆，请检查角点分布和标定姿态")
     reproj = cv2.perspectiveTransform(obj[None, :, :2].copy(), np.linalg.inv(H))[0]
     rms = float(np.sqrt(np.mean(np.sum((uv - reproj) ** 2, axis=1))))
@@ -138,11 +135,7 @@ def locate(g, seed):
     # Seed is an approximate center and radius on the rectified plane. Find the actual edge.
     x, y, r = map(float, seed)
     height, width = g.shape
-    if (
-        not np.isfinite(seed).all()
-        or r < 8
-        or r * 1.28 + 2 > min(x, y, width - x, height - y)
-    ):
+    if not np.isfinite(seed).all() or r < 8 or r * 1.28 + 2 > min(x, y, width - x, height - y):
         raise ValueError("圆形 ROI 超界或太小")
     th = np.arange(360) * np.pi / 180
     directions = np.stack([np.cos(th), np.sin(th)], 1)
@@ -165,9 +158,9 @@ def locate(g, seed):
 
 
 def circle(uv, camera):
-    xy = cv2.perspectiveTransform(uv[None].copy(), np.asarray(camera.rectified_to_mm))[
-        0
-    ].astype(float)
+    xy = cv2.perspectiveTransform(uv[None].copy(), np.asarray(camera.rectified_to_mm))[0].astype(
+        float
+    )
 
     def fit(q):
         a = np.column_stack([2 * q, np.ones(len(q))])
@@ -218,9 +211,7 @@ def measure(path, camera, spec, rois):
         else float(np.linalg.norm(np.subtract(*[c["center_mm"] for c in info])))
     )
     row = assess(value, spec)
-    row.update(
-        method="diameter" if len(info) == 1 else "center_distance", geometry=info
-    )
+    row.update(method="diameter" if len(info) == 1 else "center_distance", geometry=info)
     if max(c["residual_rms_mm"] for c in info) > spec.uncertainty_mm:
         row.update(status="REVIEW", warning="拟合残差超过申报不确定度")
     src = sha(path)
@@ -251,7 +242,14 @@ def measure(path, camera, spec, rois):
 
 def repeat(values, ref):
     x = np.asarray(values, float)
-    if x.ndim!=1 or len(x) < 2 or (x<=0).any() or not np.isfinite(x).all() or not np.isfinite(ref) or ref <= 0:
+    if (
+        x.ndim != 1
+        or len(x) < 2
+        or (x <= 0).any()
+        or not np.isfinite(x).all()
+        or not np.isfinite(ref)
+        or ref <= 0
+    ):
         raise ValueError("重复性验证至少需要两次独立有效读数和计量真值")
     return dict(
         n=len(x),
@@ -265,9 +263,7 @@ def repeat(values, ref):
 if __name__ == "__main__":
     import argparse
 
-    ap = argparse.ArgumentParser(
-        description="棋盘格内参及固定测量平面标定，格距使用 mm"
-    )
+    ap = argparse.ArgumentParser(description="棋盘格内参及固定测量平面标定，格距使用 mm")
     ap.add_argument("--images", nargs="+", required=True)
     ap.add_argument("--plane", required=True)
     ap.add_argument("--grid", nargs=2, type=int, required=True)
@@ -276,9 +272,6 @@ if __name__ == "__main__":
     ap.add_argument("--id", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    cam = calibrate(
-        args.images, args.plane, *args.grid, args.pitch, args.station, args.id
-    )
+    cam = calibrate(args.images, args.plane, *args.grid, args.pitch, args.station, args.id)
     write(args.out, cam.model_dump())
     print(cam.model_dump_json())
-

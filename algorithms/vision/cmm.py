@@ -23,14 +23,10 @@ def read_points(p, n):
     by_cam = []
     ids = []
     for cam in serials:
-        part = sorted(
-            [r for r in raw if r["CameraSerial"] == cam], key=lambda r: int(r["Lp"])
-        )
+        part = sorted([r for r in raw if r["CameraSerial"] == cam], key=lambda r: int(r["Lp"]))
         ids.append([int(r["Lp"]) for r in part])
         by_cam.append(
-            np.array(
-                [[float(r[k]) for k in ["X", "Y", "Z", "u", "v"]] for r in part], float
-            )
+            np.array([[float(r[k]) for k in ["X", "Y", "Z", "u", "v"]] for r in part], float)
         )
     a, b = by_cam
     if (
@@ -82,9 +78,7 @@ def reconstruct(cameras, observed):
         .T.copy()
         for cam, uv in zip(cameras, observed)
     ]
-    hom = cv2.triangulatePoints(
-        *(np.array(cam["extrinsic"]) for cam in cameras), *undist
-    )
+    hom = cv2.triangulatePoints(*(np.array(cam["extrinsic"]) for cam in cameras), *undist)
     if np.any(np.abs(hom[3]) < 1e-12):
         raise ValueError("双目视差不足")
     return (hom[:3] / hom[3]).T
@@ -92,9 +86,7 @@ def reconstruct(cameras, observed):
 
 def grid_index(xyz, k):
     axes = [np.linspace(col.min(), col.max(), k) for col in xyz.T]
-    indices = tuple(
-        abs(col[:, None] - a[None]).argmin(1) for col, a in zip(xyz.T, axes)
-    )
+    indices = tuple(abs(col[:, None] - a[None]).argmin(1) for col, a in zip(xyz.T, axes))
     idx = np.zeros((k,) * 3, int)
     idx[indices] = np.arange(len(xyz))
     if len(np.unique(idx)) != k**3:
@@ -104,10 +96,7 @@ def grid_index(xyz, k):
 
 def valid_pairs(pix):
     return np.logical_and.reduce(
-        [
-            np.isfinite(p).all(1) & (p > 0).all(1) & (p < [2560, 2048]).all(1)
-            for p in pix
-        ]
+        [np.isfinite(p).all(1) & (p > 0).all(1) & (p < [2560, 2048]).all(1) for p in pix]
     )
 
 

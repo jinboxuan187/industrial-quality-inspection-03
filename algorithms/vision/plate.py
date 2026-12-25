@@ -13,20 +13,14 @@ OUT = RUNS / "PLATE"
 def centers(g):
     if g is None or g.ndim != 2:
         raise ValueError("需要灰度标定照片")
-    bw = cv2.adaptiveThreshold(
-        g, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY_INV, 41, 35
-    )
+    bw = cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY_INV, 41, 35)
     pts = []
     for c in cv2.findContours(bw, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)[0]:
         area = cv2.contourArea(c)
         if len(c) < 8 or not 14 < area < 1200:
             continue
         (x, y), (a, b), angle = cv2.fitEllipse(c)
-        if (
-            min(a, b) <= 0
-            or a / b < 0.48
-            or not 0.76 < area / (np.pi / 4 * a * b) < 1.2
-        ):
+        if min(a, b) <= 0 or a / b < 0.48 or not 0.76 < area / (np.pi / 4 * a * b) < 1.2:
             continue
         # Subpixel centroid from original intensities inside an isolated local support.
         k = int(np.ceil(b * 0.68))
@@ -35,9 +29,7 @@ def centers(g):
         if t.shape != (2 * k + 1, 2 * k + 1):
             continue
         y0, x0 = np.mgrid[-k : k + 1, -k : k + 1]
-        dark = np.maximum(
-            0, np.median(t[x0 * x0 + y0 * y0 >= k * k]) - t.astype(float) - 3
-        )
+        dark = np.maximum(0, np.median(t[x0 * x0 + y0 * y0 >= k * k]) - t.astype(float) - 3)
         dark[x0 * x0 + y0 * y0 > k * k] = 0
         if dark.sum() > 0:
             pts.append(
@@ -59,14 +51,10 @@ def centers(g):
     if len(q) != 1225:
         raise ValueError(f"完整点阵需要 1225 个点，本次识别 {len(q)} 个")
     hull = cv2.convexHull(q[:, :2].copy().astype("f"))
-    quad = cv2.approxPolyDP(hull, cv2.arcLength(hull, True) * 0.009, True).reshape(
-        -1, 2
-    )
+    quad = cv2.approxPolyDP(hull, cv2.arcLength(hull, True) * 0.009, True).reshape(-1, 2)
     if len(quad) != 4:
         raise ValueError("外轮廓不闭合")
-    H = cv2.getPerspectiveTransform(
-        quad, np.float32([[0, 0], [34, 0], [34, 34], [0, 34]])
-    )
+    H = cv2.getPerspectiveTransform(quad, np.float32([[0, 0], [34, 0], [34, 34], [0, 34]]))
     uv = cv2.perspectiveTransform(q[None, :, :2].copy(), H)[0]
     j = np.rint(uv).astype(int)
     if j.min() < 0 or j.max() > 34 or len(np.unique(j, axis=0)) != 1225:
@@ -97,9 +85,7 @@ def evaluate():
         key = int(f.stem.split("_")[-1])
         sources[f.name] = sha(f)
         try:
-            frames[key] = centers(
-                cv2.imdecode(np.fromfile(f, dtype=np.uint8), 0)
-            ).astype("f")
+            frames[key] = centers(cv2.imdecode(np.fromfile(f, dtype=np.uint8), 0)).astype("f")
         except ValueError as e:
             rejected[f.name] = str(e)
     fit = [k for k in frames if k <= 5]
