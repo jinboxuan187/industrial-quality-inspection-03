@@ -1,0 +1,12 @@
+{
+  "product_id": "",
+  "inspection_id": "",
+  "batch_id": "",
+  "timestamp": "",
+  "visual_sha256": "",
+  "measurement_sha256": "",
+  "audio_sha256": "",
+  "visual": {"timestamp": "", "station_id": "", "device_id": ""},
+  "measurement": {"timestamp": "", "station_id": "", "device_id": ""},
+  "audio": {"timestamp": "", "station_id": "", "device_id": ""}
+}

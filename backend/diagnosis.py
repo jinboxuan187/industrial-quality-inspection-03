@@ -107,8 +107,7 @@ def registered(record_id: Identifier):
         if sha(p) != rec.measurement_config_sha256:
             raise ValueError("工位配置摘要校验失败")
         cfg = MeasureRequest.model_validate_json(p.read_bytes())
-        if cfg.camera.kind != "calibrated" or cfg.camera.station != rec.measurement.station_id:
-            raise ValueError("须使用经过标定的同一测量工位")
+        cfg.require_station(rec.measurement.station_id)
         fields = {
             "inspection_id",
             "product_id",

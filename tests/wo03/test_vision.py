@@ -254,7 +254,8 @@ class StandardSeries(unittest.TestCase):
         self.base = Path(self.tmp.name)
         self.files = build(self.base)
         self.cfg = read(self.base / "measurement.example.json")
-        self.cfg["camera"]["kind"] = "calibrated"
+        self.cfg["camera"].update(kind="calibrated", calibration_id="AUTOMATED-TEST-ONLY")
+        self.cfg["spec"]["document_id"] = "AUTOMATED-TEST-ONLY"
         self.cfg["spec"]["reference_mm"] = 20.03
         (self.base / "verification.txt").write_text("TEST-ONLY: simulated instrument fixture")
         (self.base / "specification.txt").write_text("TEST-ONLY: synthetic specification")
@@ -291,6 +292,31 @@ class StandardSeries(unittest.TestCase):
         self.assertEqual(result["metrics"]["n"], 3)
         self.assertTrue(result["within_declared_error_limits"])
         self.assertFalse(result["production_release"])
+
+    def test_demo_ids_refused_for_station(self):
+        self.cfg["camera"]["calibration_id"] = "NUMERIC-ONLY-03"
+        self.assertRaises(ValueError, self.evaluate)
+        self.cfg["camera"]["calibration_id"] = "AUTOMATED-TEST-ONLY"
+        self.cfg["spec"]["document_id"] = "WO01-TC-12-DEMO"
+        self.assertRaises(ValueError, self.evaluate)
+
+    def test_station_form(self):
+        from scripts.field_pack import station
+        from algorithms.common import write
+
+        write(self.base / "config.json", self.cfg)
+        record = {k: v for k, v in self.data.items() if not k.endswith("sha256")}
+        record["exposures"] = [
+            dict(capture_id=e["capture_id"], file=e["file"]) for e in self.data["exposures"]
+        ]
+        form = self.base / "form.json"
+        write(form, record)
+        before = sha(form)
+        out, result = station(form)
+        self.assertEqual(sha(form), before)
+        self.assertEqual(sha(out), result["manifest_sha256"])
+        self.assertFalse(result["production_release"])
+        self.assertRaises(FileExistsError, station, form)
 
     def test_stricter_limits(self):
         self.data["maximum_sd_mm"] = 0.0001

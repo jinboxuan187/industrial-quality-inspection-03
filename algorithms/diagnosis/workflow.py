@@ -89,11 +89,8 @@ def infer(state, k):
 
         if cfg is None:
             return {"warnings": flags + ["未提交工位标定与测量配置"]}
-        if task["identity"]["pairing_type"] == "real" and (
-            cfg.camera.kind != "calibrated"
-            or cfg.camera.station != task["record"].measurement.station_id
-        ):
-            raise ValueError("工位与标定依据不一致")
+        if task["identity"]["pairing_type"] == "real":
+            cfg.require_station(task["record"].measurement.station_id)
         result, view = measure(path, cfg.camera, cfg.spec, cfg.rois)
         images[k] = {"overlay": _jpeg(view)}
     records[k] = result

@@ -44,7 +44,10 @@ class Series(Model):
 def verify(manifest):
     source = Path(manifest).resolve()
     base = source.parent
-    series = Series.model_validate(read(source))
+    return verify_series(Series.model_validate(read(source)), base, sha(source))
+
+
+def verify_series(series, base, manifest_sha256):
 
     def evidence(file, digest):
         f = resolve(base, file)
@@ -57,11 +60,8 @@ def verify(manifest):
     cfg = MeasureRequest.model_validate(
         read(evidence(series.measurement, series.measurement_sha256))
     )
-    if (
-        cfg.camera.station != series.station_id
-        or cfg.camera.kind != "calibrated"
-        or cfg.spec.reference_mm is None
-    ):
+    cfg.require_station(series.station_id)
+    if cfg.spec.reference_mm is None:
         raise ValueError("需同工位标定和计量参考真值，演示配置不适用")
     pixels = set()
     results = []
@@ -85,7 +85,7 @@ def verify(manifest):
         station_id=series.station_id,
         standard_id=series.standard_id,
         instrument_id=series.instrument_id,
-        manifest_sha256=sha(source),
+        manifest_sha256=manifest_sha256,
         measurement_sha256=series.measurement_sha256,
         verification_sha256=series.verification_sha256,
         specification_sha256=series.specification_sha256,

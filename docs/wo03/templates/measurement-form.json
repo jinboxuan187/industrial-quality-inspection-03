@@ -1,0 +1,13 @@
+{
+  "camera": null,
+  "spec": {
+    "item": "",
+    "nominal_mm": null,
+    "lower_mm": null,
+    "upper_mm": null,
+    "uncertainty_mm": null,
+    "reference_mm": null,
+    "document_id": ""
+  },
+  "rois": [[null, null, null]]
+}

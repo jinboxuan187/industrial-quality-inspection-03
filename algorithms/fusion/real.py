@@ -42,11 +42,7 @@ def evaluate_records(root=PRIVATE):
             if sha(cfg) != q.measurement_config_sha256:
                 raise ValueError("标定文件摘要不一致")
             params = MeasureRequest.model_validate_json(cfg.read_bytes())
-            if (
-                params.camera.kind != "calibrated"
-                or params.camera.station != q.measurement.station_id
-            ):
-                raise ValueError("标定和工位不匹配")
+            params.require_station(q.measurement.station_id)
             vi, _, v = inspect_image(
                 "D03", resolve(root, q.visual.file), render=False, features=True
             )

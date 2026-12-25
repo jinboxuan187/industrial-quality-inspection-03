@@ -94,6 +94,15 @@ class MeasureRequest(BaseModel):
     spec: Specification
     rois: list[tuple[float, float, float]] = Field(min_length=1, max_length=2)
 
+    def require_station(self, station_id):
+        if (
+            self.camera.kind != "calibrated"
+            or self.camera.station != station_id
+            or self.camera.calibration_id == "NUMERIC-ONLY-03"
+            or self.spec.document_id == "WO01-TC-12-DEMO"
+        ):
+            raise ValueError("需使用同工位的正式标定和规格，演示配置不可用于现场记录")
+
 
 @router.post("/measurement", response_model=Visual)
 def dimension(image: UploadFile = File(...), parameters: str = Form(...)):

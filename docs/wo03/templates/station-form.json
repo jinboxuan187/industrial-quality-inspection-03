@@ -1,0 +1,15 @@
+{
+  "series_id": "",
+  "standard_id": "",
+  "station_id": "",
+  "instrument_id": "",
+  "verification_record": "",
+  "specification_record": "",
+  "measurement": "measurement.json",
+  "maximum_mae_mm": null,
+  "maximum_sd_mm": null,
+  "exposures": [
+    {"capture_id": "", "file": ""},
+    {"capture_id": "", "file": ""}
+  ]
+}

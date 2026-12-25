@@ -70,11 +70,31 @@ def by_id(root, identifier):
     if sha(log) != r.acquisition_sha256:
         raise ValueError("采集记录摘要失配")
     obj = read(log)
+    if not isinstance(obj, dict):
+        raise ValueError("采集日志必须是一个对象")
+    if "timestamp" in obj:
+        if (
+            Identity.model_validate({k: obj.get(k) for k in Identity.model_fields}).timestamp
+            != r.timestamp
+        ):
+            raise ValueError("日志事件时间与登记信息不一致")
     for key in ["product_id", "inspection_id", "batch_id"]:
         if obj.get(key) != getattr(r, key):
             raise ValueError("采集日志缺少一致的产品关联证据")
     for k in ["visual", "audio", "measurement"]:
         cap = getattr(r, k)
+        if k in obj:
+            meta = obj[k]
+            if not isinstance(meta, dict) or not {"station_id", "device_id", "timestamp"}.issubset(
+                meta
+            ):
+                raise ValueError("单项采集日志元数据不完整")
+            expected = cap.model_dump(mode="json")
+            logged = Capture.model_validate(
+                {key: meta.get(key, value) for key, value in expected.items()}
+            )
+            if logged.model_dump(exclude={"file"}) != cap.model_dump(exclude={"file"}):
+                raise ValueError("工位、设备、时间或关联信息与单项日志不符")
         if sha(resolve(root, cap.file)) != cap.sha256 or obj.get(k + "_sha256") != cap.sha256:
             raise ValueError("原始证据与日志不符")
     deny = benchmark_hashes()
@@ -167,11 +187,7 @@ def catalog(root=PRIVATE):
             if sha(cfg) != rec.measurement_config_sha256:
                 raise ValueError("标定文件摘要不一致")
             params = MeasureRequest.model_validate_json(cfg.read_bytes())
-            if (
-                params.camera.kind != "calibrated"
-                or params.camera.station != rec.measurement.station_id
-            ):
-                raise ValueError("标定和工位不匹配")
+            params.require_station(rec.measurement.station_id)
             seen.add(rec.inspection_id)
             if rec.split:
                 if products.setdefault(rec.product_id, rec.split) != rec.split:

@@ -191,6 +191,102 @@ class Rules(unittest.TestCase):
         self.assertEqual(len(b), 128)
 
 
+class CaseIntake(unittest.TestCase):
+    """Temporary generated files only. This does not demonstrate a real M01 pairing."""
+
+    def setUp(self):
+        import cv2, numpy as np
+        from scipy.io import wavfile
+        from algorithms.vision.fixture import sample
+        from scripts.field_pack import event
+
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        d = self.root / "cases/TECHNICAL-TEST"
+        d.mkdir(parents=True)
+        cfg = sample(d / "geometry.png", 20.02)
+        cfg["camera"].update(kind="calibrated", calibration_id="TEST-FIXTURE-ONLY")
+        cfg["spec"]["document_id"] = "TEST-FIXTURE-ONLY"
+        write(d / "measurement.json", cfg)
+        (d / "sample.png").write_bytes(
+            cv2.imencode(".png", np.full((160, 160), 144, np.uint8))[1].tobytes()
+        )
+        t = np.arange(16000) / 16000
+        wavfile.write(
+            d / "sample.wav", 16000, (np.sin(2 * np.pi * 400 * t) * 10000).astype("int16")
+        )
+        form = read(ROOT / "docs/wo03/templates/event-form.json")
+        form.update(
+            record_id=d.name,
+            verified_by="TEST-FIXTURE",
+            visual="sample.png",
+            measurement="geometry.png",
+            audio="sample.wav",
+            acquisition_log="device.json",
+        )
+        self.src = d / "event-form.json"
+        write(self.src, form)
+        base = fixture()
+        log = {k: base[k] for k in ("product_id", "inspection_id", "timestamp", "batch_id")}
+        for k in ("visual", "measurement", "audio"):
+            log[k + "_sha256"] = sha(d / form[k])
+            log[k] = dict(
+                timestamp=base["timestamp"],
+                station_id=cfg["camera"]["station"],
+                device_id="TEST-" + k,
+            )
+        self.log = log
+        self.path = d / "device.json"
+        write(self.path, log)
+        self.invoke = lambda: event(self.src)
+
+    def test_only_stage_a_candidate(self):
+        from algorithms.fusion.registry import catalog
+
+        before = sha(self.path)
+        p = self.invoke()
+        self.assertEqual(sha(self.path), before)
+        self.assertEqual(([], []), catalog(self.root))
+        self.assertRaises(FileExistsError, self.invoke)
+        r = read(p)
+        write(self.root / (r["record_id"] + ".json"), r)
+        self.assertEqual(len(catalog(self.root)[0]), 1)
+        r["audio"]["device_id"] = "OTHER"
+        write(self.root / (r["record_id"] + ".json"), r)
+        self.assertEqual(len(catalog(self.root)[1]), 1)
+
+    def test_wrong_machine_log(self):
+        self.log["audio"]["product_id"] = "OTHER"
+        write(self.path, self.log)
+        self.assertRaises(ValueError, self.invoke)
+        self.assertFalse((self.path.parent / "record.pending.local.json").exists())
+
+    def test_wrong_digest(self):
+        self.log["measurement_sha256"] = "a" * 64
+        write(self.path, self.log)
+        self.assertRaises(ValueError, self.invoke)
+
+    def test_no_capture_timestamp(self):
+        del self.log["visual"]["timestamp"]
+        write(self.path, self.log)
+        self.assertRaises(ValueError, self.invoke)
+
+    def test_reject_renamed_demo(self):
+        config = self.path.parent / "measurement.json"
+        cfg = read(config)
+        cfg["camera"]["calibration_id"] = "NUMERIC-ONLY-03"
+        write(config, cfg)
+        self.assertRaises(ValueError, self.invoke)
+
+    def test_recording_required(self):
+        f = self.path.parent / "sample.wav"
+        f.write_bytes(b"invalid fixture")
+        self.log["audio_sha256"] = sha(f)
+        write(self.path, self.log)
+        self.assertRaises(ValueError, self.invoke)
+
+
 for item in read(Path(__file__).parent / "golden/fusion.json"):
     setattr(Rules, "test_" + item["id"].lower(), lambda self, item=item: runrule(self, item))
 if __name__ == "__main__":
