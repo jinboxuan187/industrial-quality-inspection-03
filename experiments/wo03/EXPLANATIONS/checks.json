@@ -1,0 +1,110 @@
+[
+  {
+    "id": "V-AI-1",
+    "answer_sha256": "68d54ffa268bd458ae00a1f58dbd3c3e4b347b7b9c053cca293260889ea4fc23",
+    "disposition": "部分采用",
+    "finding": "类别和数量正确。原表不能支持接触不良这一归因。",
+    "corrected": "先复核 mousebite 的 46 个误报，逐个核对同类框重叠、标注和模板配准。未确认前不写入物理原因。",
+    "related": "algorithms/vision/score_pcb.py",
+    "human_review": "pending"
+  },
+  {
+    "id": "V-AI-2",
+    "answer_sha256": "b451a2ef05952247850e5dd7cf142a955c04f52a957d9b03df04bf389bdc21f7",
+    "disposition": "保留计数",
+    "finding": "误报和漏检方向正确，原回答没有将漏检和定位偏差分开。",
+    "corrected": "正常误报 4 张，异常漏检 14 张。先回看漏检清单，再检查热图峰值和缺陷掩码。44 条待查记录还包含定位问题。",
+    "related": "algorithms/vision/score_anomaly.py",
+    "human_review": "pending"
+  },
+  {
+    "id": "V-AI-3",
+    "answer_sha256": "9b280a7b6297c6900718d4bcd85ce8d9a68541125a0aae4a217d98a2c7fedbfa",
+    "disposition": "部分采用",
+    "finding": "正确拒绝跨姿态代替重复性。至少 3 次缺少客户规范依据。",
+    "corrected": "按批准的采集方案，在同工位、同一标准件和固定姿态下独立曝光，记录实测真值、误差及样本标准差。程序的最小输入数仅用于计算。",
+    "related": "scripts/verify_station.py",
+    "human_review": "pending"
+  },
+  {
+    "id": "A-AI-1",
+    "answer_sha256": "ae2ce39c74f993c39ee304fdbef5c5dab46fccffb0571b05167e536e74274065",
+    "disposition": "保留计数",
+    "finding": "新版本少漏 1 段，但风险提示不够具体。",
+    "corrected": "在相同的 +6 dB 异常组中，漏检从 8/64 降至 7/64。仍漏 10.94%，需用现场工况复验。",
+    "related": "algorithms/audio/calibrate.py",
+    "human_review": "pending"
+  },
+  {
+    "id": "A-AI-2",
+    "answer_sha256": "777c0f2d729da4fd9d8d80dc96e7361b5daa3a6df2dc6af61a74670ee943b408",
+    "disposition": "部分采用",
+    "finding": "最大误报条件正确，需要给出对应分母。",
+    "corrected": "−6 dB 正常录音误报 10/64，逐条核对同源录音的分数变化。阈值变更使用另外的校准集，避免按测试成绩倒推。",
+    "related": "experiments/wo03/D04c/sensitivity.json",
+    "human_review": "pending"
+  },
+  {
+    "id": "A-AI-3",
+    "answer_sha256": "4842dc353a2c968812d96ab762853c0bd29b8f5d26101495cb8048bedf0cf31b",
+    "disposition": "驳回",
+    "finding": "0.507 大于 0.5。原回答不含阈值决策，且混淆指标。",
+    "corrected": "目标域排序接近随机，正常误报 22/30。原阈值不可直接用于新工况。按设备和负载补采标注，独立校准后另取样本复验。",
+    "related": "algorithms/audio/domain.py",
+    "human_review": "pending"
+  },
+  {
+    "id": "M-AI-1",
+    "answer_sha256": "56e2a9983ba70dcb758c29230cb1bde59035e606564e8069620fc3b6231275b2",
+    "disposition": "驳回",
+    "finding": "原文虽出现 synthetic，实际语义错误，说明关键词检查会漏掉重要问题。",
+    "corrected": "人为组合只能登记为 synthetic。没有同泵同检测事件来源记录，不能证明真实关联或现场联合效果。",
+    "related": "algorithms/fusion/registry.py",
+    "human_review": "pending"
+  },
+  {
+    "id": "M-AI-2",
+    "answer_sha256": "c3745c446679ea1d1e334af0184908c502b3880b843bc889d67efdc856b7c255",
+    "disposition": "驳回",
+    "finding": "原文选错了最大值，也漏掉模拟标签的构造方式。",
+    "corrected": "逻辑或 0.9787 最高，拼接模型 0.9514。目标标签也按两项真值的逻辑或生成，结果仅说明模拟流程表现。",
+    "related": "algorithms/fusion/evaluate.py",
+    "human_review": "pending"
+  },
+  {
+    "id": "M-AI-3",
+    "answer_sha256": "8b82645b4c02455ae0bdc2335b434aa632e5f91a5c5aa3100cd86c585816cf6b",
+    "disposition": "部分采用",
+    "finding": "正确指出冲突双方，缺少强制复核措施。",
+    "corrected": "转 REVIEW，保留三项原始证据编号、来源摘要、时间、单项分数、模型和规则版本，追加复核意见。",
+    "related": "algorithms/fusion/rules.py",
+    "human_review": "pending"
+  },
+  {
+    "id": "G-AI-1",
+    "answer_sha256": "9a3616c667e4c2142d3543e41e311f7699aca7ecd0a520cee5f75fa4f32acd8d",
+    "disposition": "保留原则",
+    "finding": "处理原则成立。仍需保证原始分类结果和描述同时可查。",
+    "corrected": "分类结果和视觉语言描述分开存储，分歧形成复核标记。文字无权改判，若有其他强制拒收项则保留 NG。",
+    "related": "algorithms/diagnosis/workflow.py",
+    "human_review": "pending"
+  },
+  {
+    "id": "G-AI-2",
+    "answer_sha256": "7457d3832c2708290d32076f155696d08dcc509827dbccedb4ba383c5bba8f40",
+    "disposition": "保留原则",
+    "finding": "正确指出没有独立认可。内部题的期望条款由项目维护。",
+    "corrected": "由质量人员对照已批准原文，抽查来源、版本、适用产品和回答，再记录错引、漏引及处理结论。",
+    "related": "algorithms/diagnosis/score_rag.py",
+    "human_review": "pending"
+  },
+  {
+    "id": "G-AI-3",
+    "answer_sha256": "4b9557d6f93ae3e8bcb7d3d9ba4cbc8e5e17a0bdf2ba1d45e940f999c7f70219",
+    "disposition": "保留原则",
+    "finding": "正确应用 0.60 的项目门槛。需保留输入和规则的来源。",
+    "corrected": "0.53 进入人工复核，原因清单置空，保留已核实事实、证据缺项和补检建议。该分数不代表故障概率。",
+    "related": "algorithms/diagnosis/workflow.py",
+    "human_review": "pending"
+  }
+]

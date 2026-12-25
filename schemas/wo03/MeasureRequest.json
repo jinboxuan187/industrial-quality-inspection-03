@@ -1,0 +1,183 @@
+{
+  "$defs": {
+    "Camera": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration_id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Calibration Id",
+          "type": "string"
+        },
+        "station": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Station",
+          "type": "string"
+        },
+        "image_size": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Image Size",
+          "type": "array"
+        },
+        "K": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "K",
+          "type": "array"
+        },
+        "dist": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Dist",
+          "type": "array"
+        },
+        "rectified_to_mm": {
+          "items": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "title": "Rectified To Mm",
+          "type": "array"
+        },
+        "reprojection_rms_px": {
+          "maximum": 0.5,
+          "minimum": 0.0,
+          "title": "Reprojection Rms Px",
+          "type": "number"
+        },
+        "kind": {
+          "pattern": "^(synthetic|calibrated)$",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "calibration_id",
+        "station",
+        "image_size",
+        "K",
+        "dist",
+        "rectified_to_mm",
+        "reprojection_rms_px",
+        "kind"
+      ],
+      "title": "Camera",
+      "type": "object"
+    },
+    "Specification": {
+      "additionalProperties": false,
+      "properties": {
+        "item": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Item",
+          "type": "string"
+        },
+        "nominal_mm": {
+          "exclusiveMinimum": 0.0,
+          "title": "Nominal Mm",
+          "type": "number"
+        },
+        "lower_mm": {
+          "minimum": 0.0,
+          "title": "Lower Mm",
+          "type": "number"
+        },
+        "upper_mm": {
+          "exclusiveMinimum": 0.0,
+          "title": "Upper Mm",
+          "type": "number"
+        },
+        "uncertainty_mm": {
+          "minimum": 0.0,
+          "title": "Uncertainty Mm",
+          "type": "number"
+        },
+        "reference_mm": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Mm"
+        },
+        "document_id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "nominal_mm",
+        "lower_mm",
+        "upper_mm",
+        "uncertainty_mm",
+        "document_id"
+      ],
+      "title": "Specification",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "camera": {
+      "$ref": "#/$defs/Camera"
+    },
+    "spec": {
+      "$ref": "#/$defs/Specification"
+    },
+    "rois": {
+      "items": {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Rois",
+      "type": "array"
+    }
+  },
+  "required": [
+    "camera",
+    "spec",
+    "rois"
+  ],
+  "title": "MeasureRequest",
+  "type": "object"
+}

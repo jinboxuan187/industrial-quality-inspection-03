@@ -1,0 +1,15 @@
+[
+ {"id":"M02","visual":"OK","audio":"NG","expected":"REVIEW","review":true},
+ {"id":"M03","visual":"NG","audio":"OK","expected":"NG","review":true},
+ {"id":"M04","visual":"OK","audio":"OK","expected":"OK","review":false},
+ {"id":"M05","visual":"NG","audio":"NG","expected":"NG","review":false},
+ {"id":"M06","visual":"OK","audio":"OK","vc":0.55,"expected":"REVIEW","review":true},
+ {"id":"M07","visual":"OK","audio":null,"expected":"REVIEW","review":true},
+ {"id":"M11","visual":"OK","audio":"OK","dim":"NG","expected":"NG","review":false},
+ {"id":"M12","visual":"OK","audio":"OK","dim":"REVIEW","expected":"REVIEW","review":true},
+ {"id":"M13","visual":null,"audio":"OK","expected":"REVIEW","review":true},
+ {"id":"M14","visual":"OK","audio":"NG","dim":"NG","expected":"NG","review":true},
+ {"id":"M15","visual":"NG","audio":"OK","vc":0.65,"expected":"REVIEW","review":true},
+ {"id":"M16","visual":"OK","audio":"OK","ac":0.51,"expected":"REVIEW","review":true},
+ {"id":"M17","visual":"OK","audio":"OK","dim":null,"expected":"REVIEW","review":true}
+]

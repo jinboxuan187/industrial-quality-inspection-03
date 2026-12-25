@@ -1,0 +1,7 @@
+{
+ "version":"wo03-diagnosis-1.0","model":"bge-small-zh-v1.5","index":"bge-zh-kb03-v1.npz","kb_version":"kb-03.1",
+ "vlm":"Qwen3-VL-2B-Instruct","vlm_prompt":"quality-v1.txt","vlm_max_new_tokens":126,
+ "top_k":4,"rrf_k":20,"bm25_k1":1.45,"bm25_b":0.72,"dense_weight":1.0,"sparse_weight":1.0,
+ "lexical_min":1.0,"min_confidence":0.8,"force_review_below":0.6,"report_version":"report-v2.1",
+ "scope":"只提供本项目示范规则和有来源的处置建议。禁止自动放行。"
+}

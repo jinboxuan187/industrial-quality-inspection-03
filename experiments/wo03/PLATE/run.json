@@ -1,0 +1,93 @@
+{
+  "work_order": "03",
+  "subtask": "03-1",
+  "experiment_id": "PLATE-wo03-v2",
+  "timestamp": "2026-12-24T05:54:45+00:00",
+  "git": "2f9eae0440494c44bfead527416597c9fe7de44e",
+  "parameters": {
+    "dataset": "Zeiss dot plate set1 Kamera1 / 10.17632/wf2gfcsxch.2",
+    "model_version": "35x35-subpixel-v1",
+    "excluded_from_fit": [
+      5050,
+      5053
+    ]
+  },
+  "splits": {
+    "fit_images": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "test_images": [
+      6,
+      8
+    ],
+    "rejected_images": {
+      "cam5_5.png": "点阵无法逐点配准",
+      "cam5_7.png": "点阵缺失",
+      "cam5_9.png": "完整点阵需要 1225 个点，本次识别 1205 个"
+    }
+  },
+  "weights": {
+    "experiments/wo03/PLATE/intrinsics.json": "220bc93702a3511e72089bb59bb14f383f25b7d4ee3e3cd59d42da8aa92be57b"
+  },
+  "metrics": {
+    "reprojection_rms_px": 0.026623606856982687,
+    "reference_mm": 59.970977783203125,
+    "MAE_mm": 0.011865615844726562,
+    "between_pose_sd_mm": 0.0066005336515940925
+  },
+  "python": "3.9.23",
+  "ai_log": "docs/wo03/AI记录.md",
+  "human_review": "pending",
+  "measurements": [
+    {
+      "image": "cam5_6.png",
+      "measured_mm": 59.987510681152344,
+      "reference_mm": 59.970977783203125,
+      "absolute_error_mm": 0.01653289794921875,
+      "relative_error": 0.00027568164736259046,
+      "observed_px": [
+        [
+          1167.8033447265625,
+          1101.90869140625
+        ],
+        [
+          1167.243896484375,
+          1004.863037109375
+        ]
+      ]
+    },
+    {
+      "image": "cam5_8.png",
+      "measured_mm": 59.97817611694336,
+      "reference_mm": 59.970977783203125,
+      "absolute_error_mm": 0.007198333740234375,
+      "relative_error": 0.00012003028808795758,
+      "observed_px": [
+        [
+          1115.756103515625,
+          1098.4329833984375
+        ],
+        [
+          1116.529052734375,
+          1185.769287109375
+        ]
+      ]
+    }
+  ],
+  "sha256": {
+    "cam5_1.png": "2c55ce61d6afa7d978e568c9b8ae6a78fe7fc5efcc47ef56ffe8380e6b912030",
+    "cam5_2.png": "f92d04714d4f0e3b0375bc15afab96323cde655ab7b693de6bb5531b0c5d987a",
+    "cam5_3.png": "e9760e782cbfb2768c00d937a9be0154ae40694d86f79c393c0f19e87967a7da",
+    "cam5_4.png": "ec3e37c6eacb5238f16ca994b7005bbc01267a7bdc5d5e119943ba3b0b182364",
+    "cam5_5.png": "c04e8c9673b407adf87b741536becb81a93d5cfd8049a126a23bf5176c20918a",
+    "cam5_6.png": "ed251e6c265669dc5e47774e1a529fc94f21477631b6b0feb419e47fc051bd7b",
+    "cam5_7.png": "ece0153655c141239fa8c9dd5424457260928a364d52a6d0485bd0ffdd50f77a",
+    "cam5_8.png": "0cbee8db00c33977d7190a09709a4f7fdd8363597bca88ed5f311b7144b1c63b",
+    "cam5_9.png": "7b6a8b44725a859a7559bc88f331eeed09c726392ab60d27d584a34fc360cf00"
+  },
+  "pattern_sha256": "ffbfcbef2e92f9fc88cd3d0b257e9fd1829f0b45f2f8ad39ed9f35382685397c",
+  "scope": "同一标定板不同姿态的留出点距验证。两点不参与内外参拟合，不代表固定工装重复性。"
+}

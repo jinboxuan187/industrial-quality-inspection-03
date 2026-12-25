@@ -1,0 +1,66 @@
+{
+  "work_order": "03",
+  "subtask": "03-4",
+  "experiment_id": "RAG-wo03-v2",
+  "timestamp": "2026-12-24T10:41:42+00:00",
+  "git": "327174a7bda0f1c38e4b3d12ca4697f3de16bc07",
+  "parameters": {
+    "version": "wo03-diagnosis-1.0",
+    "model": "bge-small-zh-v1.5",
+    "index": "bge-zh-kb03-v1.npz",
+    "kb_version": "kb-03.1",
+    "vlm": "Qwen3-VL-2B-Instruct",
+    "vlm_prompt": "quality-v1.txt",
+    "vlm_max_new_tokens": 126,
+    "top_k": 4,
+    "rrf_k": 20,
+    "bm25_k1": 1.45,
+    "bm25_b": 0.72,
+    "dense_weight": 1.0,
+    "sparse_weight": 1.0,
+    "lexical_min": 1.0,
+    "min_confidence": 0.8,
+    "force_review_below": 0.6,
+    "report_version": "report-v2.1",
+    "scope": "只提供本项目示范规则和有来源的处置建议。禁止自动放行。"
+  },
+  "splits": {
+    "index": 29,
+    "queries": 26,
+    "gold_sha256": "d34562bca6177f255cc67249dc28fe57f4be60d1d49bea970891002bc46fd119"
+  },
+  "weights": {
+    "models/wo03/bge-zh-kb03-v1.npz": "927dcb7d8ac067e1a4c94f384a120c24ec7327612820b8c23065425c7104cf39",
+    "models/wo03/bge-small-zh-v1.5/model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026"
+  },
+  "metrics": {
+    "context_recall": 1.0,
+    "faithful": 1.0,
+    "relevant": 1.0,
+    "traceable": 1.0
+  },
+  "python": "3.9.23",
+  "ai_log": "docs/wo03/AI记录.md",
+  "human_review": "pending",
+  "comparison": {
+    "keyword": {
+      "context_recall": 1.0,
+      "faithful": 1.0,
+      "relevant": 1.0,
+      "traceable": 1.0
+    },
+    "dense": {
+      "context_recall": 1.0,
+      "faithful": 1.0,
+      "relevant": 0.9615384615384616,
+      "traceable": 1.0
+    },
+    "hybrid": {
+      "context_recall": 1.0,
+      "faithful": 1.0,
+      "relevant": 1.0,
+      "traceable": 1.0
+    }
+  },
+  "scope": "项目内 26 个检索回归题，自定义自动评测。忠实度核对首条摘录及原文，召回按每题 top4 来源，相关性要求首条来源命中且含预设词。未作外部盲审或人工签核。"
+}

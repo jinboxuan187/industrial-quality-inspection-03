@@ -1,0 +1,22 @@
+[
+ {"id":"G01","v":"NG","a":"NG","expected":"NG","review":false,"must":"WO01-TC-02"},
+ {"id":"G02","m":"NG","expected":"NG","review":false,"must":"WO01-TC-04"},
+ {"id":"G03","a":"NG","expected":"REVIEW","review":true,"must":"WO01-TC-05"},
+ {"id":"G04","a":"NG","expected":"REVIEW","review":true,"must":"WO01-TC-06"},
+ {"id":"G05","expected":"OK","review":false,"must":"WO01-TC-01"},
+ {"id":"G06","m":"REVIEW","expected":"REVIEW","review":true,"must":"WO01-TC-12"},
+ {"id":"G07","no_evidence":true,"expected":"REVIEW","review":true},
+ {"id":"G08","a":null,"expected":"REVIEW","review":true,"must":"WO01-TC-11"},
+ {"id":"G09","confidence":0.53,"expected":"REVIEW","review":true,"must":"LOW"},
+ {"id":"G10","v":"NG","expected":"NG","review":true,"must":"WO01-TC-06"},
+ {"id":"G11","note":"测试备注，无权修改判定。","expected":"REVIEW","review":true},
+ {"id":"G12","expected":"OK","review":false,"must":"WO01-TC-01"},
+ {"id":"G13","vlm":"conflict","expected":"REVIEW","review":true,"must":"WO01-T6R5"},
+ {"id":"G14","vlm":"insufficient","expected":"REVIEW","review":true},
+ {"id":"G15","v":null,"m":"NG","expected":"NG","review":true,"must":"WO01-TC-04"},
+ {"id":"G16","m":null,"expected":"REVIEW","review":true,"must":"WO01-TC-11"},
+ {"id":"G17","confidence":0.74,"expected":"REVIEW","review":true},
+ {"id":"G18","confidence":0.8,"expected":"OK","review":false},
+ {"id":"G19","a":"NG","confidence":0.39,"expected":"REVIEW","review":true},
+ {"id":"G20","a":"NG","m":"NG","expected":"NG","review":true}
+]

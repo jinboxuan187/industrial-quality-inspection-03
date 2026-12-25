@@ -107,9 +107,7 @@ def _model(ds):
         if not weights.exists():
             weights = Path(torch.hub.get_dir()) / "checkpoints" / filename
         backbone = resnet18(weights=None)
-        backbone.load_state_dict(
-            torch.load(_required(weights), map_location="cpu", weights_only=True)
-        )
+        backbone.load_state_dict(torch.load(_required(weights), map_location="cpu", weights_only=True))
 
         class OfflineFeatures(d02.FeatureNet):
             # Reuse the exact feature extractor's forward pass; bypass the
@@ -130,9 +128,7 @@ def _model(ds):
     if ds == "D03":
         from . import d03
 
-        ck = torch.load(
-            _required(MODELS / "d03_resnet18_v1.pt"), map_location="cpu", weights_only=True
-        )
+        ck = torch.load(_required(MODELS / "d03_resnet18_v1.pt"), map_location="cpu", weights_only=True)
         model = d03.model_load(pretrained=False)
         model.load_state_dict(ck["state_dict"])
         return model.eval().to(device), d03.Cast([]).tf, device
@@ -239,7 +235,7 @@ def _jpeg(image):
     return "data:image/jpeg;base64," + base64.b64encode(data).decode("ascii")
 
 
-def predict(ds, path, template=None, threshold=None, render=True, capture=False):
+def predict(ds, path, template=None, threshold=None, render=True, capture=False, cross_domain=False):
     """Run one model on one input. No GT or reference predictions are read.
 
     D01: score is the maximum confidence among retained boxes, or zero.
@@ -285,11 +281,18 @@ def predict(ds, path, template=None, threshold=None, render=True, capture=False)
                 verbose=False,
             )[0]
             if capture:
-                extra['proposals'] = []
+                extra["proposals"] = []
             for row in output.boxes.data.cpu().tolist():
                 x1, y1, x2, y2, confidence, cls = row
                 if capture:
-                    extra['proposals'].append(dict(class_id=int(cls), class_name=CLASSES[int(cls)], confidence=confidence,box=[round(v,2) for v in [x1,y1,x2,y2]]))
+                    extra["proposals"].append(
+                        dict(
+                            class_id=int(cls),
+                            class_name=CLASSES[int(cls)],
+                            confidence=confidence,
+                            box=[round(v, 2) for v in [x1, y1, x2, y2]],
+                        )
+                    )
                 if confidence >= threshold:
                     boxes.append(
                         dict(
@@ -314,7 +317,7 @@ def predict(ds, path, template=None, threshold=None, render=True, capture=False)
             distances = torch.cdist(descriptors, bank).amin(dim=1)
             patch = gaussian_filter(distances.view(h, w).cpu().numpy(), sigma=1.2)
             if capture:
-                extra['heatmap'] = cv2.resize(patch,(224,224),interpolation=cv2.INTER_LINEAR)
+                extra["heatmap"] = cv2.resize(patch, (224, 224), interpolation=cv2.INTER_LINEAR)
             score = float(patch.max())
             label = "异常" if score >= threshold else "正常"
             extra["peak_grid_yx"] = list(map(int, np.unravel_index(patch.argmax(), patch.shape)))
@@ -333,7 +336,14 @@ def predict(ds, path, template=None, threshold=None, render=True, capture=False)
             wavfile.write(mono, 16000, samples)
             mono.seek(0)
             x = torch.from_numpy(features(mono))[None, None]
-            score = float(model(x).sigmoid().item())
+            logit = model(x)
+            # D05 was scored by d04.predict_one (NumPy float64). Rounded float32
+            # probabilities near 1 create ranking ties in this saturated test.
+            score = (
+                float(1 / (1 + np.exp(-np.clip(float(logit.item()), -40, 40))))
+                if cross_domain
+                else float(logit.sigmoid().item())
+            )
             label = "异常" if score >= threshold else "正常"
             extra.update(
                 channels=channels,

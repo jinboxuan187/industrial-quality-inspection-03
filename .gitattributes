@@ -1,0 +1,8 @@
+*.jsonl -text
+*.csv -text
+*.json -text
+*.js -text
+*.cmd text eol=crlf
+prompts/*.txt text eol=lf
+*.py text eol=lf
+*.md text eol=lf

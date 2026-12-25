@@ -1,0 +1,5 @@
+{
+ "version":"wo03-diagnosis-1.0", "nodes":["register","appearance","metrology","acoustic","decision","vision_language","references","review_gate","report"],
+ "policy":"Only typed algorithm evidence and approved knowledge affect decisions. Comments and VLM outputs have no release authority.",
+ "timeout_seconds_vlm":300,"audit":"每个节点保留输入与输出摘要、结果标识、运行时间及异常类型。原始上传文件不写入日志。"
+}

@@ -1,0 +1,256 @@
+{
+  "work_order": "03",
+  "subtask": "03-1",
+  "experiment_id": "D03-wo03-v2",
+  "timestamp": "2026-12-24T02:33:50+00:00",
+  "git": "4d507c8f9740825e631514076b7ac692153d10e1",
+  "parameters": {
+    "model_version": "casting-r18-r34-d4-v2",
+    "dataset": "Casting v2 / official test 715",
+    "seed": 8123,
+    "val_modulo": 10,
+    "architectures": [
+      "resnet18",
+      "resnet34"
+    ],
+    "sizes": [
+      224,
+      256
+    ],
+    "initial": [
+      "resnet18-f37072fd.pth",
+      "resnet34-b627a593.pth"
+    ],
+    "epochs": 12,
+    "batch": 32,
+    "lr": 0.00024,
+    "weight_decay": 0.00015,
+    "threshold": 0.5,
+    "tta": "8 rotations and reflections / mean logits",
+    "validation": "sha256(decoded grayscale) mod 10 == 0, chosen only inside the WO02 training pool",
+    "selection": "minimum binary validation log loss per backbone",
+    "augmentation": [
+      "flips",
+      "quarter turns and low contrast jitter"
+    ]
+  },
+  "splits": {
+    "train": {
+      "OK": 2511,
+      "NG": 3363
+    },
+    "validation": {
+      "OK": 300,
+      "NG": 395
+    },
+    "test": {
+      "OK": 262,
+      "NG": 453
+    },
+    "excluded": {
+      "OK": 64,
+      "NG": 0
+    }
+  },
+  "weights": {
+    "models/wo03/resnet18-casting.pt": "1d12464df27bd1090e0afdb191c1d4a35b9acf30a6f87728fd8b048ec53aafd7",
+    "models/wo03/resnet34-casting.pt": "afa53d148305dca76e0176abe5a660e5e2d95ad916542cdde4512b14d5f17c71"
+  },
+  "metrics": {
+    "n": 715,
+    "accuracy": 1.0,
+    "precision_NG": 1.0,
+    "recall_NG": 1.0,
+    "f1_NG": 1.0,
+    "macro_f1": 1.0,
+    "roc_auc_NG": 1.0,
+    "confusion_matrix_true_OK_NG": [
+      [
+        262,
+        0
+      ],
+      [
+        0,
+        453
+      ]
+    ],
+    "threshold": 0.5
+  },
+  "python": "3.9.23",
+  "ai_log": "docs/wo03/AI记录.md",
+  "human_review": "pending",
+  "baseline": {
+    "n": 715,
+    "accuracy": 0.9972027972027973,
+    "precision_NG": 1.0,
+    "recall_NG": 0.9955849889624724,
+    "f1_NG": 0.9977876106194691,
+    "macro_f1": 0.9969926646253239,
+    "roc_auc_NG": 0.9999662976256677,
+    "confusion_matrix_true_OK_NG": [
+      [
+        262,
+        0
+      ],
+      [
+        2,
+        451
+      ]
+    ],
+    "threshold": 0.5
+  },
+  "selection": {
+    "split": "validation",
+    "git": "4d507c8f9740825e631514076b7ac692153d10e1",
+    "threshold": 0.5,
+    "candidates": [
+      {
+        "n": 695,
+        "accuracy": 0.9971223021582734,
+        "precision_NG": 1.0,
+        "recall_NG": 0.9949367088607595,
+        "f1_NG": 0.9974619289340102,
+        "macro_f1": 0.9970698348988988,
+        "roc_auc_NG": 0.9999493670886075,
+        "confusion_matrix_true_OK_NG": [
+          [
+            300,
+            0
+          ],
+          [
+            2,
+            393
+          ]
+        ],
+        "threshold": 0.5
+      },
+      {
+        "n": 695,
+        "accuracy": 0.9971223021582734,
+        "precision_NG": 1.0,
+        "recall_NG": 0.9949367088607595,
+        "f1_NG": 0.9974619289340102,
+        "macro_f1": 0.9970698348988988,
+        "roc_auc_NG": 0.9999493670886075,
+        "confusion_matrix_true_OK_NG": [
+          [
+            300,
+            0
+          ],
+          [
+            2,
+            393
+          ]
+        ],
+        "threshold": 0.4
+      },
+      {
+        "n": 695,
+        "accuracy": 0.9971223021582734,
+        "precision_NG": 1.0,
+        "recall_NG": 0.9949367088607595,
+        "f1_NG": 0.9974619289340102,
+        "macro_f1": 0.9970698348988988,
+        "roc_auc_NG": 0.9999493670886075,
+        "confusion_matrix_true_OK_NG": [
+          [
+            300,
+            0
+          ],
+          [
+            2,
+            393
+          ]
+        ],
+        "threshold": 0.3
+      },
+      {
+        "n": 695,
+        "accuracy": 0.9971223021582734,
+        "precision_NG": 1.0,
+        "recall_NG": 0.9949367088607595,
+        "f1_NG": 0.9974619289340102,
+        "macro_f1": 0.9970698348988988,
+        "roc_auc_NG": 0.9999493670886075,
+        "confusion_matrix_true_OK_NG": [
+          [
+            300,
+            0
+          ],
+          [
+            2,
+            393
+          ]
+        ],
+        "threshold": 0.2
+      },
+      {
+        "n": 695,
+        "accuracy": 0.99568345323741,
+        "precision_NG": 0.9949494949494949,
+        "recall_NG": 0.9974683544303797,
+        "f1_NG": 0.9962073324905183,
+        "macro_f1": 0.9955994926225546,
+        "roc_auc_NG": 0.9999493670886075,
+        "confusion_matrix_true_OK_NG": [
+          [
+            298,
+            2
+          ],
+          [
+            1,
+            394
+          ]
+        ],
+        "threshold": 0.1
+      },
+      {
+        "n": 695,
+        "accuracy": 0.9913669064748202,
+        "precision_NG": 0.9850374064837906,
+        "recall_NG": 1.0,
+        "f1_NG": 0.992462311557789,
+        "macro_f1": 0.9911806507283895,
+        "roc_auc_NG": 0.9999493670886075,
+        "confusion_matrix_true_OK_NG": [
+          [
+            294,
+            6
+          ],
+          [
+            0,
+            395
+          ]
+        ],
+        "threshold": 0.05
+      },
+      {
+        "n": 695,
+        "accuracy": 0.9913669064748202,
+        "precision_NG": 0.9850374064837906,
+        "recall_NG": 1.0,
+        "f1_NG": 0.992462311557789,
+        "macro_f1": 0.9911806507283895,
+        "roc_auc_NG": 0.9999493670886075,
+        "confusion_matrix_true_OK_NG": [
+          [
+            294,
+            6
+          ],
+          [
+            0,
+            395
+          ]
+        ],
+        "threshold": 0.02
+      }
+    ],
+    "objective": "min(2*FN+FP), closest to 0.5 on ties",
+    "sha": [
+      "1d12464df27bd1090e0afdb191c1d4a35b9acf30a6f87728fd8b048ec53aafd7",
+      "afa53d148305dca76e0176abe5a660e5e2d95ad916542cdde4512b14d5f17c71"
+    ]
+  },
+  "badcase_count": 0,
+  "near_duplicates_pending": 410
+}

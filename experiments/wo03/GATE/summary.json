@@ -1,0 +1,82 @@
+{
+  "work_order": "03",
+  "subtask": "03-4",
+  "experiment_id": "GATE-wo03-v1",
+  "pairing_type": "synthetic",
+  "split": "validation",
+  "sources": {
+    "experiments/wo03/D03/validation.jsonl": "eb0bf69fc2266a0aeea9cb6b39f63d94f222f7d9752f41dfbd046e619dccea29",
+    "experiments/wo03/D03/partitions.jsonl": "fb8017562e22218652c42e22f4d3cf4a20a6ca57d31747901b74d86489ece5d4",
+    "experiments/wo03/D03/selection.json": "def7bc63348392b6e7eb3204ab201823980b1c8066304b43dee734545205ddc1",
+    "experiments/wo03/D04c/calibration_scores.jsonl": "291524efc62f39cd5b6a2fe601db1e183f1f95893f0ac9effba6ecc1b36672a1",
+    "experiments/wo03/D04/calibration_manifest.jsonl": "f444be05ee6fe63cb4329ef39e9e675382ca7b557034c09dda3591436f9e457d",
+    "experiments/wo03/D04c/calibration.json": "32b82fd187676d4516a96ca48b4d9d48c8741520edbb12a210854be8be51de02",
+    "configs/wo03/fusion.json": "a550dad9ea97251a715fbdadca5f10291f9ebfc2c71c5f2999528c469a970191",
+    "configs/wo03/diagnosis.json": "14323f9698caa192e2effe8e1f8e87333cc07b95ce64d00b13170232a43ccc5d"
+  },
+  "groups": {
+    "V0A0": 32,
+    "V1A0": 32,
+    "V0A1": 32,
+    "V1A1": 32
+  },
+  "n": 128,
+  "rule": "At or above 0.80, maximize eligible unanimous recommendations with zero observed mistakes. Prefer lower thresholds on ties.",
+  "candidate_results": [
+    {
+      "min_confidence": 0.8,
+      "eligible": 64,
+      "review": 64,
+      "incorrect_ok": 0,
+      "incorrect_ng": 0,
+      "below_forced_threshold": 0
+    },
+    {
+      "min_confidence": 0.85,
+      "eligible": 64,
+      "review": 64,
+      "incorrect_ok": 0,
+      "incorrect_ng": 0,
+      "below_forced_threshold": 0
+    },
+    {
+      "min_confidence": 0.9,
+      "eligible": 64,
+      "review": 64,
+      "incorrect_ok": 0,
+      "incorrect_ng": 0,
+      "below_forced_threshold": 0
+    },
+    {
+      "min_confidence": 0.95,
+      "eligible": 59,
+      "review": 69,
+      "incorrect_ok": 0,
+      "incorrect_ng": 0,
+      "below_forced_threshold": 0
+    },
+    {
+      "min_confidence": 0.98,
+      "eligible": 30,
+      "review": 98,
+      "incorrect_ok": 0,
+      "incorrect_ng": 0,
+      "below_forced_threshold": 0
+    },
+    {
+      "min_confidence": 0.99,
+      "eligible": 20,
+      "review": 108,
+      "incorrect_ok": 0,
+      "incorrect_ng": 0,
+      "below_forced_threshold": 0
+    }
+  ],
+  "selected": 0.8,
+  "configured": 0.8,
+  "forced_review_below": 0.6,
+  "production_release": false,
+  "scope": "模拟验证关联。来自单模态验证和校准集，用于复核规则校准，不作为独立测试。固定下限 0.60 为建议保护值。工位标定、误判成本和人工复核仍待客户确认。",
+  "git": "e81fd2484c6ad3cfdd5e2c8dd1d3f619c41fcd17",
+  "utc": "2026-12-25T01:20:03+00:00"
+}

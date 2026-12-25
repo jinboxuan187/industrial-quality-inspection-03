@@ -1,0 +1,28 @@
+{
+  "work_order": "03-4",
+  "case": "90100000",
+  "dataset": "D01",
+  "git": "613a14cde063ccf5f39afb402fa4a3f905206c3b",
+  "run": "2026-12-24T10:21:04+00:00",
+  "model_status": "NG",
+  "vlm": {
+    "mode": "live",
+    "model": "Qwen3-VL-2B-Instruct",
+    "device": "cuda:0",
+    "generated_at": "2026-12-24T10:21:04+00:00",
+    "generated_tokens": 45,
+    "source_sha256": "b3e6e4ddd3ccb346160a708cefa4e11c6de41edeb4456817a581281d18e0a422",
+    "overlay_sha256": "7e53168993287e90c2070f19a83f7f3afddd1d40977712f73ed1313821769d14",
+    "evidence_key": "94b70dcddd2e5b3ed34f53355e2358a3107e369a9211ea8422302fa931fa3253",
+    "prompt_sha256": "137168198945e230a88e8030c4832014bff7bbf2f40e48ddda3c740480bddb49",
+    "observation": {
+      "visible": "clear",
+      "location": "PCB表面定位区域",
+      "description": "PCB表面定位区域清晰可见，无明显缺陷或异常。"
+    },
+    "consistency": "conflict",
+    "role": "仅作视觉辅助，不参与尺寸和放行决策",
+    "product_model": "BENCH-D01"
+  },
+  "role": "辅助观察，不能替代检测或作为实物合格依据。"
+}

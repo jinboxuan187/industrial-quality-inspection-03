@@ -1,0 +1,512 @@
+{
+  "subtask": "03-4",
+  "work_order": "03",
+  "experiment_id": "RAGAS-ID-v1",
+  "ragas": "0.3.8",
+  "input_sha256": "5e2d3d2db0ac2ca990d96ed3d7003233c6adfa564e9834c8c358dbb575aed34f",
+  "reference_sha256": "d34562bca6177f255cc67249dc28fe57f4be60d1d49bea970891002bc46fd119",
+  "methods": {
+    "keyword": {
+      "n": 26,
+      "mean": {
+        "recall": 1.0,
+        "precision": 0.27884615384615385,
+        "hit_at_1": 1.0
+      },
+      "by_question": [
+        {
+          "index": 1,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 2,
+          "recall": 1.0,
+          "precision": 0.5,
+          "hit_at_1": 1
+        },
+        {
+          "index": 3,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 4,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 5,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 6,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 7,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 8,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 9,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 10,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 11,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 12,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 13,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 14,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 15,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 16,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 17,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 18,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 19,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 20,
+          "recall": 1.0,
+          "precision": 0.5,
+          "hit_at_1": 1
+        },
+        {
+          "index": 21,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 22,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 23,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 24,
+          "recall": 1.0,
+          "precision": 0.5,
+          "hit_at_1": 1
+        },
+        {
+          "index": 25,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 26,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        }
+      ]
+    },
+    "dense": {
+      "n": 26,
+      "mean": {
+        "recall": 1.0,
+        "precision": 0.25961538461538464,
+        "hit_at_1": 0.9615384615384616
+      },
+      "by_question": [
+        {
+          "index": 1,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 2,
+          "recall": 1.0,
+          "precision": 0.5,
+          "hit_at_1": 1
+        },
+        {
+          "index": 3,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 4,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 5,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 6,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 7,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 8,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 0
+        },
+        {
+          "index": 9,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 10,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 11,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 12,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 13,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 14,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 15,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 16,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 17,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 18,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 19,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 20,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 21,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 22,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 23,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 24,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 25,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 26,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        }
+      ]
+    },
+    "hybrid": {
+      "n": 26,
+      "mean": {
+        "recall": 1.0,
+        "precision": 0.27884615384615385,
+        "hit_at_1": 1.0
+      },
+      "by_question": [
+        {
+          "index": 1,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 2,
+          "recall": 1.0,
+          "precision": 0.5,
+          "hit_at_1": 1
+        },
+        {
+          "index": 3,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 4,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 5,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 6,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 7,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 8,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 9,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 10,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 11,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 12,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 13,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 14,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 15,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 16,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 17,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 18,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 19,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 20,
+          "recall": 1.0,
+          "precision": 0.5,
+          "hit_at_1": 1
+        },
+        {
+          "index": 21,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 22,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 23,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 24,
+          "recall": 1.0,
+          "precision": 0.5,
+          "hit_at_1": 1
+        },
+        {
+          "index": 25,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        },
+        {
+          "index": 26,
+          "recall": 1.0,
+          "precision": 0.25,
+          "hit_at_1": 1
+        }
+      ]
+    }
+  },
+  "scope": "Ragas IDBasedContextRecall / IDBasedContextPrecision on project top-4 source IDs, with separately computed hit@1. No LLM judge, no human review.",
+  "human_review": "pending",
+  "git": "b65202fbce93079b7eee4f724bad332ab14eaf24",
+  "utc": "2026-12-25T02:23:17+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "local",
+  "utc": "2026-12-25T02:09:22+00:00",
+  "revision": "877c26c585df65a1b060526584a651746c985eb8",
+  "groups": [
+    "detection",
+    "image_baselines",
+    "anomaly",
+    "casting",
+    "sound",
+    "dimensions",
+    "fusion",
+    "references",
+    "diagnosis",
+    "gate_calibration"
+  ],
+  "verified_sha256": 20,
+  "excluded": []
+}

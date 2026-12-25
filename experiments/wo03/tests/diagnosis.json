@@ -1,0 +1,202 @@
+{
+  "utc": "2026-12-25T02:08:46+00:00",
+  "command": "QC03_LOCAL=1 python -m unittest discover -s tests/wo03 -p test_diagnosis.py -v",
+  "commit": "877c26c585df65a1b060526584a651746c985eb8",
+  "count": 48,
+  "elapsed_seconds": 11.844,
+  "result": "passed",
+  "tests": [
+    {
+      "name": "test_dense_rag",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_e2e_and_reviewer",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_failure_no_promotion",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_fictitious_error",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g01",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g02",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g03",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g04",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g05",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g06",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g07",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g08",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g09",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g10",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g11",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g12",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g13",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g14",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g15",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g16",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g17",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g18",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g19",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_g20",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_invalid_source_text",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_isolated_comments",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_kb_http",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_kb_link",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_kb_missing",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_ledger_mismatch",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_measurement_interval",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_mismatched_record",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_no_foreign_source",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_reference_version_guard",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_reject_changed_pairing",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_reject_inconsistent_weighted_score",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_reject_missing_conflict",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_replay_measurement_and_score",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_template_escape",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_threshold_consistency",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_unknown_dataset",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_unknown_standard",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_unknown_standard_code",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_unusable_vlm",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_validation_calibration",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_vlm_inconsistent",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_vlm_invalid_report",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    },
+    {
+      "name": "test_vlm_no_authority",
+      "suite": "test_diagnosis.DiagnosisChecks"
+    }
+  ]
+}

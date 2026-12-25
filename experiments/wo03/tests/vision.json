@@ -1,0 +1,162 @@
+{
+  "utc": "2026-12-25T02:08:15+00:00",
+  "command": "QC03_LOCAL=1 python -m unittest discover -s tests/wo03 -p test_vision.py -v",
+  "commit": "877c26c585df65a1b060526584a651746c985eb8",
+  "count": 38,
+  "elapsed_seconds": 14.11,
+  "result": "passed",
+  "tests": [
+    {
+      "name": "test_blank",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_boundary",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_calibration_count",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_clear",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_error_needs_reference",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_forbid_other_dataset",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_invalid_limits",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_invalid_spec_upload",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_lower",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_public_target",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_repeat",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_repeat_insufficient",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_repeat_nonphysical",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_v12_corrupt",
+      "suite": "test_vision.Boundaries"
+    },
+    {
+      "name": "test_demo_ids_refused_for_station",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_modified_evidence",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_reference_required",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_repeat_file",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_station_form",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_station_mismatch",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_stricter_limits",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_three_numeric_targets",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_two_holes",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_unsigned_configuration",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_shadow_training",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_template_required",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v01_pcb_classes",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v02_small",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v03_self_control",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v04_normal",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v05_defect",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v06_ok",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v07_ng",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v08_plate",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v09_independent",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v10_outside_demo_band",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_v11_reject_missing_markers",
+      "suite": "test_vision.VisionGolden"
+    },
+    {
+      "name": "test_vlm_and_cv_consistency",
+      "suite": "test_vision.VisionGolden"
+    }
+  ]
+}

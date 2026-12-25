@@ -1,0 +1,71 @@
+{
+  "work_order": "03",
+  "subtask": "03-1",
+  "experiment_id": "D02-wo03-v2",
+  "timestamp": "2026-12-24T02:39:09+00:00",
+  "git": "4de8cb8e2a9bec1940e146b0f0ee46d197b498cf",
+  "parameters": {
+    "model_version": "screw-wrn50-local-320-v2",
+    "dataset": "MVTec AD screw, WO02 official test",
+    "image_size": 320,
+    "map_size": 224,
+    "backbone": "wide_resnet50_2-95faca4d.pth",
+    "layers": [
+      2,
+      3
+    ],
+    "seed": 30591,
+    "neighbors": 1,
+    "calibration_stride": 8,
+    "bank_per_image": 110,
+    "score_top_k": 3,
+    "pool": 3,
+    "threshold_quantile": 0.975,
+    "sigma_pixels": 3.2,
+    "embedding_channels": 384
+  },
+  "splits": {
+    "bank": 280,
+    "calibration": 40,
+    "test": 160
+  },
+  "weights": {
+    "models/wo03/wide_resnet50_2-95faca4d.pth": "95faca4d11227dddf8633dbb5ff6c8a9003c1aa5b8945c73834b8007b10950b8",
+    "models/wo03/screw-bank.pt": "cefabf7a7dd916bce9b89c930855cf9738f58f7f7ecacd2c0c4a30deaf528d4d"
+  },
+  "metrics": {
+    "n_test": 160,
+    "image_AUROC": 0.9639270342283255,
+    "image_AUPRC": 0.9874121233093285,
+    "image_recall": 0.8823529411764706,
+    "image_precision": 0.963302752293578,
+    "image_f1": 0.9210526315789473,
+    "confusion": [
+      [
+        37,
+        4
+      ],
+      [
+        14,
+        105
+      ]
+    ],
+    "pixel_AUROC": 0.9923554764462063,
+    "pixel_AUPRC": 0.4435146831191698,
+    "peak_hit": 0.6974789915966386,
+    "AUPRO@FPR0.3": 0.9256357443160498
+  },
+  "python": "3.9.23",
+  "ai_log": "docs/wo03/AI记录.md",
+  "human_review": "pending",
+  "threshold": 0.4355629697442054,
+  "badcase_count": 44,
+  "baseline": {
+    "image_AUROC": 0.5699938511990161,
+    "pixel_AUROC": 0.9544719226221239,
+    "image_AUPRC": 0.8030176335228104,
+    "pixel_AUPRC": 0.07170423887009839,
+    "AUPRO@FPR0.3": 0.7751000283801506
+  },
+  "maps_sha": "4ae0dcd641e5c35f880c81d2db915295fef60f1e1b4e0c814f8b177ce2582a6f"
+}

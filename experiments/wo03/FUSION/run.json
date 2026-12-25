@@ -1,0 +1,169 @@
+{
+  "work_order": "03",
+  "subtask": "03-3",
+  "experiment_id": "FUSION-wo03-v2",
+  "timestamp": "2026-12-24T07:10:10+00:00",
+  "git": "79197ec917881ab3dbf40e1567e5acaca488dffc",
+  "parameters": {
+    "schema_version": "3.1.0",
+    "policy_version": "pump-review-1.0",
+    "feature_model": "paired-concat-1.0",
+    "max_span_seconds": 120,
+    "min_confidence": 0.8,
+    "confirmed_visual_ng": 0.95,
+    "visual_weight": 0.55,
+    "audio_weight": 0.45,
+    "feature_threshold": 0.5,
+    "seed": 33314,
+    "projection_size": 24,
+    "regularization": 1.0,
+    "scope": "工单03联调规则，仅作验证。未接入产线放行设备。",
+    "references": [
+      "WO01 TC-04",
+      "WO01 TC-06",
+      "WO01 TC-11",
+      "WO01 TC-12",
+      "WO03-3 M02–M10"
+    ]
+  },
+  "splits": {
+    "train": 80,
+    "test": 128,
+    "real": 0,
+    "scenarios": "2×2",
+    "pairing_type": "synthetic"
+  },
+  "weights": {
+    "models/wo03/feature-fusion.npz": "e87bd3b238b5ed6cfb3cc01ade987a92f2f9727d2ea6c5b8ac98419dd746b338",
+    "datasets/synthetic_pairs/manifest.jsonl": "c8cbf2108ccb5758edca06fe71e4e9d6980332683813c2e32852e462485c2e5e"
+  },
+  "metrics": {
+    "count": 128,
+    "association_rate": 1.0,
+    "same_pairs": {
+      "vision": {
+        "n": 128,
+        "positive": 96,
+        "threshold": 0.5,
+        "AUROC": 0.8567708333333333,
+        "AUPRC": 0.956740129367565,
+        "F1": 0.8192771084337349,
+        "Recall": 0.7083333333333334,
+        "Precision": 0.9714285714285714,
+        "FPR": 0.0625,
+        "FNR": 0.2916666666666667,
+        "confusion_matrix_tn_fp_fn_tp": [
+          30,
+          2,
+          28,
+          68
+        ]
+      },
+      "audio": {
+        "n": 128,
+        "positive": 96,
+        "threshold": 0.5,
+        "AUROC": 0.783203125,
+        "AUPRC": 0.9311700337777404,
+        "F1": 0.7027027027027027,
+        "Recall": 0.5416666666666666,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.4583333333333333,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          44,
+          52
+        ]
+      },
+      "joint": {
+        "n": 128,
+        "positive": 96,
+        "threshold": 0.5,
+        "AUROC": 0.9817708333333334,
+        "AUPRC": 0.9945599423371544,
+        "F1": 0.9513513513513514,
+        "Recall": 0.9166666666666666,
+        "Precision": 0.9887640449438202,
+        "FPR": 0.03125,
+        "FNR": 0.08333333333333333,
+        "confusion_matrix_tn_fp_fn_tp": [
+          31,
+          1,
+          8,
+          88
+        ]
+      },
+      "native_visual": {
+        "n": 128,
+        "positive": 96,
+        "threshold": 0.5,
+        "AUROC": 0.8473307291666666,
+        "AUPRC": 0.9538250373788123,
+        "F1": 0.8,
+        "Recall": 0.6666666666666666,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.3333333333333333,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          32,
+          64
+        ]
+      },
+      "native_audio": {
+        "n": 128,
+        "positive": 96,
+        "threshold": -0.41836822032928467,
+        "AUROC": 0.82421875,
+        "AUPRC": 0.9474920543956405,
+        "F1": 0.7450980392156863,
+        "Recall": 0.59375,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.40625,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          39,
+          57
+        ]
+      },
+      "logical_or": {
+        "n": 128,
+        "positive": 96,
+        "threshold": 0.5,
+        "AUROC": 0.9791666666666667,
+        "AUPRC": 0.9895833333333334,
+        "F1": 0.9787234042553191,
+        "Recall": 0.9583333333333334,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.041666666666666664,
+        "confusion_matrix_tn_fp_fn_tp": [
+          32,
+          0,
+          4,
+          92
+        ]
+      }
+    },
+    "decisions": {
+      "REVIEW": 31,
+      "NG": 64,
+      "OK": 33
+    },
+    "conflicts": 63,
+    "review_flags": 74,
+    "auto_fraction": 0.421875,
+    "auto_accuracy": 0.9814814814814815
+  },
+  "python": "3.9.23",
+  "ai_log": "docs/wo03/AI记录.md",
+  "human_review": "pending",
+  "pairing_type": "synthetic",
+  "real_effect": null,
+  "scope": "按两种单项标签的逻辑或构造联调目标。仅规则测试用模拟合格尺寸和统一时间。三态规则审核率单列。不得报告成真实产品准确率。"
+}

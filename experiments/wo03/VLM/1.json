@@ -1,0 +1,23 @@
+{
+  "case": "cast_ok_0_9996",
+  "git": "327174a7bda0f1c38e4b3d12ca4697f3de16bc07",
+  "model_status": "OK",
+  "vlm": {
+    "mode": "live",
+    "model": "Qwen3-VL-2B-Instruct",
+    "device": "cuda:0",
+    "generated_at": "2026-12-24T10:41:24+00:00",
+    "generated_tokens": 54,
+    "source_sha256": "ea088d798bc5b8a9cc6e9d89fe0da13fb732c4b1ead405166dbc5cc387acc80a",
+    "overlay_sha256": "5fcca7abe03b5a41dc138045471e84cee0ba9b89db471cf9497d1b351360549c",
+    "evidence_key": "084c75505d34b4de2e08fec392791fcfdcfd24915ef6efb81fbcd63b0327f7ca",
+    "prompt_sha256": "137168198945e230a88e8030c4832014bff7bbf2f40e48ddda3c740480bddb49",
+    "observation": {
+      "visible": "clear",
+      "location": "水泵叶轮铸件的中心区域",
+      "description": "铸件表面光滑，具有金属光泽，中心为圆形孔洞，内部结构清晰可见。"
+    },
+    "consistency": "consistent",
+    "role": "仅作视觉辅助，不参与尺寸和放行决策"
+  }
+}

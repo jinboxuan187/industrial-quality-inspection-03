@@ -1,0 +1,369 @@
+{
+  "work_order": "03",
+  "subtask": "03-2",
+  "experiment_id": "D05-wo03-v2",
+  "timestamp": "2026-12-24T06:11:38+00:00",
+  "git": "ed4f9a4d0bb4aeaffb8fb4a6852483779b1967c0",
+  "parameters": {
+    "dataset": "MIMII Pump v1.1 | Zenodo 3384388",
+    "model_version": "pump-cnn-kernel-v2.1",
+    "seed": 31107,
+    "sample_rate": 16000,
+    "frame": 1024,
+    "hop": 256,
+    "mel_bins": 96,
+    "mfcc": 20,
+    "segment_seconds": 2,
+    "max_seconds": 60,
+    "min_seconds": 0.5,
+    "folds": 4,
+    "channels": "first channel (same as WO02)",
+    "augmentation": "paired -6 dB training originals and SpecAugment masks",
+    "epochs": 24,
+    "learning_rate": 0.002,
+    "batch": 48,
+    "svm_C": 8.0,
+    "ae_epochs": 60,
+    "regularization": 0.001,
+    "cnn_weights": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "false_negative_cost": 2,
+    "feature_bank": "power spectrum + log-Mel mean, variance, temporal difference and MFCC statistics",
+    "threshold_rule": "cost on group-disjoint 4-fold validation predictions, midpoint between observed scores; no test data",
+    "evaluation_dataset": "MIMII DUE pump / 10.5281/zenodo.4740355"
+  },
+  "splits": {
+    "train": "D04 only",
+    "source_test": 60,
+    "target_test": 60
+  },
+  "weights": {
+    "models/wo03/pump-cnn.pt": "64227e1b5f1fc2cc6e64570780dcbf9a682db30feffee43748db1307de85d91b"
+  },
+  "metrics": {
+    "n": 120,
+    "positive": 60,
+    "threshold": 0.22415463719516993,
+    "AUROC": 0.4958333333333334,
+    "AUPRC": 0.49206955905300437,
+    "F1": 0.25,
+    "Recall": 0.16666666666666666,
+    "Precision": 0.5,
+    "FPR": 0.16666666666666666,
+    "FNR": 0.8333333333333334,
+    "confusion_matrix_tn_fp_fn_tp": [
+      50,
+      10,
+      50,
+      10
+    ]
+  },
+  "python": "3.9.23",
+  "ai_log": "docs/wo03/AI记录.md",
+  "human_review": "pending",
+  "domains": {
+    "source": {
+      "baseline": {
+        "n": 60,
+        "positive": 30,
+        "threshold": 0.5,
+        "AUROC": 0.59,
+        "AUPRC": 0.612329649277769,
+        "F1": 0.6666666666666666,
+        "Recall": 1.0,
+        "Precision": 0.5,
+        "FPR": 1.0,
+        "FNR": 0.0,
+        "confusion_matrix_tn_fp_fn_tp": [
+          0,
+          30,
+          0,
+          30
+        ]
+      },
+      "cnn": {
+        "n": 60,
+        "positive": 30,
+        "threshold": -0.020992550998926163,
+        "AUROC": 0.4411111111111111,
+        "AUPRC": 0.4569954829508846,
+        "F1": 0.41509433962264153,
+        "Recall": 0.36666666666666664,
+        "Precision": 0.4782608695652174,
+        "FPR": 0.4,
+        "FNR": 0.6333333333333333,
+        "confusion_matrix_tn_fp_fn_tp": [
+          18,
+          12,
+          19,
+          11
+        ]
+      },
+      "svm": {
+        "n": 60,
+        "positive": 30,
+        "threshold": -0.061613116413354874,
+        "AUROC": 0.5055555555555555,
+        "AUPRC": 0.5309509093416859,
+        "F1": 0.44,
+        "Recall": 0.36666666666666664,
+        "Precision": 0.55,
+        "FPR": 0.3,
+        "FNR": 0.6333333333333333,
+        "confusion_matrix_tn_fp_fn_tp": [
+          21,
+          9,
+          19,
+          11
+        ]
+      },
+      "ae": {
+        "n": 60,
+        "positive": 30,
+        "threshold": 0.5137947201728821,
+        "AUROC": 0.5988888888888889,
+        "AUPRC": 0.5890175847001132,
+        "F1": 0.6578947368421053,
+        "Recall": 0.8333333333333334,
+        "Precision": 0.5434782608695652,
+        "FPR": 0.7,
+        "FNR": 0.16666666666666666,
+        "confusion_matrix_tn_fp_fn_tp": [
+          9,
+          21,
+          5,
+          25
+        ]
+      },
+      "anomaly_score": {
+        "n": 60,
+        "positive": 30,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.4788888888888888,
+        "AUPRC": 0.49640684492557235,
+        "F1": 0.11428571428571428,
+        "Recall": 0.06666666666666667,
+        "Precision": 0.4,
+        "FPR": 0.1,
+        "FNR": 0.9333333333333333,
+        "confusion_matrix_tn_fp_fn_tp": [
+          27,
+          3,
+          28,
+          2
+        ]
+      }
+    },
+    "target": {
+      "baseline": {
+        "n": 60,
+        "positive": 30,
+        "threshold": 0.5,
+        "AUROC": 0.4855555555555555,
+        "AUPRC": 0.5142016344673269,
+        "F1": 0.6666666666666666,
+        "Recall": 1.0,
+        "Precision": 0.5,
+        "FPR": 1.0,
+        "FNR": 0.0,
+        "confusion_matrix_tn_fp_fn_tp": [
+          0,
+          30,
+          0,
+          30
+        ]
+      },
+      "cnn": {
+        "n": 60,
+        "positive": 30,
+        "threshold": -0.020992550998926163,
+        "AUROC": 0.48444444444444446,
+        "AUPRC": 0.5157142866559769,
+        "F1": 0.4230769230769231,
+        "Recall": 0.36666666666666664,
+        "Precision": 0.5,
+        "FPR": 0.36666666666666664,
+        "FNR": 0.6333333333333333,
+        "confusion_matrix_tn_fp_fn_tp": [
+          19,
+          11,
+          19,
+          11
+        ]
+      },
+      "svm": {
+        "n": 60,
+        "positive": 30,
+        "threshold": -0.061613116413354874,
+        "AUROC": 0.5511111111111111,
+        "AUPRC": 0.5324154031293915,
+        "F1": 0.48,
+        "Recall": 0.4,
+        "Precision": 0.6,
+        "FPR": 0.26666666666666666,
+        "FNR": 0.6,
+        "confusion_matrix_tn_fp_fn_tp": [
+          22,
+          8,
+          18,
+          12
+        ]
+      },
+      "ae": {
+        "n": 60,
+        "positive": 30,
+        "threshold": 0.5137947201728821,
+        "AUROC": 0.4577777777777778,
+        "AUPRC": 0.4791883850255471,
+        "F1": 0.5588235294117647,
+        "Recall": 0.6333333333333333,
+        "Precision": 0.5,
+        "FPR": 0.6333333333333333,
+        "FNR": 0.36666666666666664,
+        "confusion_matrix_tn_fp_fn_tp": [
+          11,
+          19,
+          11,
+          19
+        ]
+      },
+      "anomaly_score": {
+        "n": 60,
+        "positive": 30,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.5066666666666666,
+        "AUPRC": 0.5051004158402166,
+        "F1": 0.35555555555555557,
+        "Recall": 0.26666666666666666,
+        "Precision": 0.5333333333333333,
+        "FPR": 0.23333333333333334,
+        "FNR": 0.7333333333333333,
+        "confusion_matrix_tn_fp_fn_tp": [
+          23,
+          7,
+          22,
+          8
+        ]
+      }
+    }
+  },
+  "by_section": {
+    "source": {
+      "00": {
+        "n": 20,
+        "positive": 10,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.61,
+        "AUPRC": 0.6847619047619047,
+        "F1": 0.0,
+        "Recall": 0.0,
+        "Precision": 0.0,
+        "FPR": 0.0,
+        "FNR": 1.0,
+        "confusion_matrix_tn_fp_fn_tp": [
+          10,
+          0,
+          10,
+          0
+        ]
+      },
+      "01": {
+        "n": 20,
+        "positive": 10,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.22000000000000003,
+        "AUPRC": 0.39959190018787544,
+        "F1": 0.14285714285714285,
+        "Recall": 0.1,
+        "Precision": 0.25,
+        "FPR": 0.3,
+        "FNR": 0.9,
+        "confusion_matrix_tn_fp_fn_tp": [
+          7,
+          3,
+          9,
+          1
+        ]
+      },
+      "02": {
+        "n": 20,
+        "positive": 10,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.48,
+        "AUPRC": 0.5624283559577676,
+        "F1": 0.18181818181818182,
+        "Recall": 0.1,
+        "Precision": 1.0,
+        "FPR": 0.0,
+        "FNR": 0.9,
+        "confusion_matrix_tn_fp_fn_tp": [
+          10,
+          0,
+          9,
+          1
+        ]
+      }
+    },
+    "target": {
+      "00": {
+        "n": 20,
+        "positive": 10,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.57,
+        "AUPRC": 0.5840617664069676,
+        "F1": 0.0,
+        "Recall": 0.0,
+        "Precision": 0.0,
+        "FPR": 0.0,
+        "FNR": 1.0,
+        "confusion_matrix_tn_fp_fn_tp": [
+          10,
+          0,
+          10,
+          0
+        ]
+      },
+      "01": {
+        "n": 20,
+        "positive": 10,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.47,
+        "AUPRC": 0.4902216737510855,
+        "F1": 0.6086956521739131,
+        "Recall": 0.7,
+        "Precision": 0.5384615384615384,
+        "FPR": 0.6,
+        "FNR": 0.3,
+        "confusion_matrix_tn_fp_fn_tp": [
+          4,
+          6,
+          3,
+          7
+        ]
+      },
+      "02": {
+        "n": 20,
+        "positive": 10,
+        "threshold": 0.22415463719516993,
+        "AUROC": 0.44999999999999996,
+        "AUPRC": 0.572874342719544,
+        "F1": 0.16666666666666666,
+        "Recall": 0.1,
+        "Precision": 0.5,
+        "FPR": 0.1,
+        "FNR": 0.9,
+        "confusion_matrix_tn_fp_fn_tp": [
+          9,
+          1,
+          9,
+          1
+        ]
+      }
+    }
+  },
+  "scope": "跨设备工况外测，未参与训练、校准或阈值选择。不能据此放行新设备。"
+}
