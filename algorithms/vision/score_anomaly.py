@@ -65,7 +65,7 @@ def test():
 
 def recompute():
     records = rows(OUT / "predictions.jsonl")
-    base = rows(ROOT / "experiments/d02/predictions.jsonl")
+    base = rows(RUNS / "BASELINE/D02.jsonl")
     assert len(records) == 160 and {(r["case_id"], r["label"]) for r in records} == {
         (x["case_id"], x["ground_truth"]) for x in base
     }

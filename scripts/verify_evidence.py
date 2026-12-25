@@ -105,6 +105,52 @@ def detection(local):
         )
 
 
+def image_baselines(local):
+    for key, n, score in [("D02", 160, "patchcore_image_score"), ("D03", 715, "ng_probability")]:
+        data = get("BASELINE", key)
+        unique(data, "case_id", n)
+        require(
+            {(q["case_id"], q["ground_truth"]) for q in data}
+            == {(q["case_id"], q["label"]) for q in get(key)},
+            "baseline cohort " + key,
+        )
+        if local:
+            source = rows(ROOT / "experiments" / key.lower() / "predictions.jsonl")
+            require(
+                [
+                    {k: o[k] for k in ("case_id", "ground_truth", "prediction", score)}
+                    for o in source
+                ]
+                == data,
+                "baseline source mismatch " + key,
+            )
+        y = col(data, "ground_truth")
+        p = col(data, "prediction")
+        x = col(data, score)
+        t = read(ROOT / "experiments/d02/metrics.json")["image_threshold"] if key == "D02" else 0.5
+        require([int(v >= t) for v in x] == p, key + " WO02 score cutoff")
+        z = binary(y, x, t)
+        ref = run(key)["baseline"]
+        if key == "D02":
+            compare(key + " WO02", ref, dict(image_AUROC=z["AUROC"], image_AUPRC=z["AUPRC"]))
+        else:
+            compare(
+                key + " WO02",
+                ref,
+                dict(
+                    n=n,
+                    accuracy=sk.accuracy_score(y, p),
+                    precision_NG=z["Precision"],
+                    recall_NG=z["Recall"],
+                    f1_NG=z["F1"],
+                    macro_f1=sk.f1_score(y, p, average="macro"),
+                    roc_auc_NG=z["AUROC"],
+                    confusion_matrix_true_OK_NG=sk.confusion_matrix(y, p).tolist(),
+                    threshold=0.5,
+                ),
+            )
+
+
 def anomaly(local):
     data = get("D02")
     unique(data, "case_id", 160)
@@ -539,6 +585,7 @@ def verify(local=False):
         )
     for task in (
         detection,
+        image_baselines,
         anomaly,
         casting,
         sound,

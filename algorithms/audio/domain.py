@@ -6,7 +6,7 @@ from algorithms.common import write, record
 
 
 def evaluate():
-    data = rows(ROOT / "experiments/d05/predictions.jsonl")
+    data = rows(ROOT / "experiments/d05/manifest.jsonl")
     assert len(data) == len({r["source_sha256"] for r in data}) == 120
     assert not {r["source_sha256"] for r in data} & {
         r["source_sha256"] for g in inventory() for r in g

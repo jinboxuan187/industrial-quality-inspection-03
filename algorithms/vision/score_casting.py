@@ -90,7 +90,7 @@ def test():
 
 def recompute():
     records = rows(OUT / "predictions.jsonl")
-    baseline = rows(ROOT / "experiments/d03/predictions.jsonl")
+    baseline = rows(RUNS / "BASELINE/D03.jsonl")
     assert len(records) == 715 and {(r["case_id"], r["label"]) for r in records} == {
         (r["case_id"], r["ground_truth"]) for r in baseline
     }
@@ -128,7 +128,7 @@ def recompute():
             baseline=base,
             selection=read(OUT / "selection.json"),
             badcase_count=len([b for b in bad if b["stage"] == "WO03"]),
-            near_duplicates_pending=read(ROOT / "experiments/d03/audit.json")[
+            near_duplicates_pending=read(ROOT / "datasets/D03/audit.json")[
                 "near_duplicate_candidates_phash_hamming_le_2"
             ],
         ),
