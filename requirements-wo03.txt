@@ -1,0 +1,8 @@
+# Reference environment for the workbench and the original Baseline, CPython 3.9.23.
+-r requirements.txt
+langgraph==0.6.11
+langgraph-checkpoint==2.1.2
+langgraph-prebuilt==0.6.5
+langchain-core==0.3.86
+transformers==4.45.2
+jsonschema==4.25.1

@@ -1,0 +1,6 @@
+# Optional separate local worker, CPython 3.11. Set QC03_VLM_PYTHON to this Python executable.
+torch==2.4.1
+torchvision==0.19.1
+pillow==11.3.0
+transformers==4.57.6
+safetensors>=0.4.3

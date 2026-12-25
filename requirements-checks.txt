@@ -1,0 +1,2 @@
+# Browser smoke checks use installed Microsoft Edge or Chrome.
+playwright==1.60.0

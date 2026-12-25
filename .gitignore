@@ -82,3 +82,40 @@ experiments/wo03/**/maps/
 
 datasets/metrology/zeiss/
 
+
+# Local-only drawings, evaluation artifacts and operator records
+.venv*/
+.env.*
+*.local.*
+*.wav
+*.flac
+*.aiff
+*.ogg
+*.mp3
+*.tiff
+*.tif
+*.webp
+*.bmp
+*.sqlite3
+*.docx
+*.xlsx
+*.pfx
+*.p12
+*.crt
+*.ckpt
+*.h5
+*.pickle
+*.pkl
+*.tar*
+*.7z
+*.rar
+*.cache
+*.temp
+*.safetensors*
+.ruff_cache/
+.pytest_cache/
+.local/
+private/
+experiments/wo03/D01/predictions.jsonl
+experiments/wo03/D01/badcases.jsonl
+datasets/D01/inventory.jsonl
