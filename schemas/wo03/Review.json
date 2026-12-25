@@ -1,0 +1,39 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "reviewer": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "action": {
+      "enum": [
+        "HOLD",
+        "RETEST",
+        "REJECT",
+        "CONFIRM_OK"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "note": {
+      "maxLength": 800,
+      "minLength": 2,
+      "title": "Note",
+      "type": "string"
+    },
+    "previous_sequence": {
+      "minimum": 0,
+      "title": "Previous Sequence",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "reviewer",
+    "action",
+    "note",
+    "previous_sequence"
+  ],
+  "title": "Review",
+  "type": "object"
+}

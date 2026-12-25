@@ -87,4 +87,44 @@ class VisionGolden(unittest.TestCase):
         g=cv2.imdecode(np.fromfile(BASE/'cam5_7.png',dtype=np.uint8),0);self.assertRaises(ValueError,centers,g)
     def test_template_required(self):
         p=data_root('D01')/rows(RUNS/'D01/predictions.jsonl')[0]['input'];r=client.post('/api/wo03/vision',data={'dataset':'D01'},files={'image':(p.name,p.read_bytes())});self.assertEqual(r.status_code,422)
+class StandardSeries(unittest.TestCase):
+    """Protocol fixtures only. Never stored in the real-pair catalog or acceptance evidence."""
+    def setUp(self):
+        from scripts.numerical_example import build
+        from algorithms.common import write
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.base=Path(self.tmp.name);self.files=build(self.base)
+        self.cfg=read(self.base/'measurement.example.json')
+        self.cfg['camera']['kind']='calibrated'
+        self.cfg['spec']['reference_mm']=20.03
+        (self.base/'verification.txt').write_text('TEST-ONLY: simulated instrument fixture')
+        (self.base/'specification.txt').write_text('TEST-ONLY: synthetic specification')
+        self.data=dict(series_id='PROTOCOL-TEST',standard_id='NUMERIC-ONLY',station_id='DEMO-S20',instrument_id='TEST-ONLY',verification_record='verification.txt',verification_sha256=sha(self.base/'verification.txt'),specification_record='specification.txt',specification_sha256=sha(self.base/'specification.txt'),measurement='config.json',maximum_mae_mm=.1,maximum_sd_mm=.05,exposures=[dict(capture_id=f'SIM-{i}',file=r['input'],sha256=sha(self.base/r['input'])) for i,r in enumerate(self.files)])
+    def evaluate(self):
+        from scripts.verify_station import verify
+        from algorithms.common import write
+        write(self.base/'config.json',self.cfg);self.data['measurement_sha256']=sha(self.base/'config.json')
+        write(self.base/'series.json',self.data);return verify(self.base/'series.json')
+    def test_three_numeric_targets(self):
+        self.assertEqual([r['status'] for r in self.files],['OK','REVIEW','NG'])
+        result=self.evaluate();self.assertEqual(result['metrics']['n'],3);self.assertTrue(result['within_declared_error_limits']);self.assertFalse(result['production_release'])
+    def test_stricter_limits(self):
+        self.data['maximum_sd_mm']=.0001;self.assertFalse(self.evaluate()['within_declared_error_limits'])
+    def test_repeat_file(self):
+        self.data['exposures'][2]=self.data['exposures'][0];self.assertRaises(ValueError,self.evaluate)
+    def test_station_mismatch(self):
+        self.data['station_id']='OTHER';self.assertRaises(ValueError,self.evaluate)
+    def test_unsigned_configuration(self):
+        self.cfg['camera']['kind']='synthetic';self.assertRaises(ValueError,self.evaluate)
+    def test_reference_required(self):
+        self.cfg['spec']['reference_mm']=None;self.assertRaises(ValueError,self.evaluate)
+    def test_modified_evidence(self):
+        (self.base/'specification.txt').write_text('changed');self.assertRaises(ValueError,self.evaluate)
+    def test_two_holes(self):
+        from algorithms.vision.fixture import definition
+        g=np.full((768,1024),220,dtype=np.uint8)
+        for x in (250,750):cv2.circle(g,(x,375),80,32,-1,lineType=cv2.LINE_AA)
+        path=self.base/'double.png';path.write_bytes(cv2.imencode('.png',g)[1].tobytes())
+        result,_=measure(path,Camera(**definition()['camera']),spec(reference_mm=20.),[[250,375,80],[750,375,80]])
+        row=result['inspection_result']['measurements'][0];self.assertEqual(row['method'],'center_distance');self.assertAlmostEqual(row['measured_mm'],20.,places=4)
+
 if __name__=='__main__':unittest.main()

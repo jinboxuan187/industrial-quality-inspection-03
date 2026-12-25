@@ -1,0 +1,33 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "inspection_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Inspection Id",
+      "type": "string"
+    },
+    "product_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Product Id",
+      "type": "string"
+    },
+    "batch_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Batch Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    }
+  },
+  "required": [
+    "inspection_id",
+    "product_id",
+    "batch_id",
+    "timestamp"
+  ],
+  "title": "Identity",
+  "type": "object"
+}

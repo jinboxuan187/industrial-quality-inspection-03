@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "Exposure": {
+      "additionalProperties": false,
+      "properties": {
+        "capture_id": {
+          "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+          "title": "Capture Id",
+          "type": "string"
+        },
+        "file": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "capture_id",
+        "file",
+        "sha256"
+      ],
+      "title": "Exposure",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "series_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Series Id",
+      "type": "string"
+    },
+    "standard_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Standard Id",
+      "type": "string"
+    },
+    "station_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Station Id",
+      "type": "string"
+    },
+    "instrument_id": {
+      "pattern": "^[a-zA-Z0-9_.\\-\\u4e00-\\u9fff]{1,80}$",
+      "title": "Instrument Id",
+      "type": "string"
+    },
+    "verification_record": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Verification Record",
+      "type": "string"
+    },
+    "verification_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Verification Sha256",
+      "type": "string"
+    },
+    "specification_record": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Specification Record",
+      "type": "string"
+    },
+    "specification_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Specification Sha256",
+      "type": "string"
+    },
+    "measurement": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Measurement",
+      "type": "string"
+    },
+    "measurement_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Measurement Sha256",
+      "type": "string"
+    },
+    "maximum_mae_mm": {
+      "exclusiveMinimum": 0.0,
+      "title": "Maximum Mae Mm",
+      "type": "number"
+    },
+    "maximum_sd_mm": {
+      "exclusiveMinimum": 0.0,
+      "title": "Maximum Sd Mm",
+      "type": "number"
+    },
+    "exposures": {
+      "items": {
+        "$ref": "#/$defs/Exposure"
+      },
+      "minItems": 2,
+      "title": "Exposures",
+      "type": "array"
+    }
+  },
+  "required": [
+    "series_id",
+    "standard_id",
+    "station_id",
+    "instrument_id",
+    "verification_record",
+    "verification_sha256",
+    "specification_record",
+    "specification_sha256",
+    "measurement",
+    "measurement_sha256",
+    "maximum_mae_mm",
+    "maximum_sd_mm",
+    "exposures"
+  ],
+  "title": "Series",
+  "type": "object"
+}
