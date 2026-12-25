@@ -1,7 +1,7 @@
 {
   "scope": "local",
-  "utc": "2026-12-25T01:36:38+00:00",
-  "revision": "049845c74d8ef92c364f7b07ade25894604db71f",
+  "utc": "2026-12-25T02:09:22+00:00",
+  "revision": "877c26c585df65a1b060526584a651746c985eb8",
   "groups": [
     "detection",
     "image_baselines",

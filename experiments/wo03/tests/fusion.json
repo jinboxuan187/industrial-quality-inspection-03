@@ -1,11 +1,35 @@
 {
-  "utc": "2026-12-25T01:32:55+00:00",
+  "utc": "2026-12-25T02:08:31+00:00",
   "command": "QC03_LOCAL=1 python -m unittest discover -s tests/wo03 -p test_fusion.py -v",
-  "commit": "049845c74d8ef92c364f7b07ade25894604db71f",
-  "count": 26,
-  "elapsed_seconds": 16.02,
+  "commit": "877c26c585df65a1b060526584a651746c985eb8",
+  "count": 32,
+  "elapsed_seconds": 6.794,
   "result": "passed",
   "tests": [
+    {
+      "name": "test_no_capture_timestamp",
+      "suite": "test_fusion.CaseIntake"
+    },
+    {
+      "name": "test_only_stage_a_candidate",
+      "suite": "test_fusion.CaseIntake"
+    },
+    {
+      "name": "test_recording_required",
+      "suite": "test_fusion.CaseIntake"
+    },
+    {
+      "name": "test_reject_renamed_demo",
+      "suite": "test_fusion.CaseIntake"
+    },
+    {
+      "name": "test_wrong_digest",
+      "suite": "test_fusion.CaseIntake"
+    },
+    {
+      "name": "test_wrong_machine_log",
+      "suite": "test_fusion.CaseIntake"
+    },
     {
       "name": "test_contract_with_local_fixtures",
       "suite": "test_fusion.Rules"

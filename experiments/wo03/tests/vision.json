@@ -1,9 +1,9 @@
 {
-  "utc": "2026-12-25T01:32:05+00:00",
+  "utc": "2026-12-25T02:08:15+00:00",
   "command": "QC03_LOCAL=1 python -m unittest discover -s tests/wo03 -p test_vision.py -v",
-  "commit": "3948d3a8b6c5a958bfff9f427a2b59ee0d95e39e",
-  "count": 36,
-  "elapsed_seconds": 81.706,
+  "commit": "877c26c585df65a1b060526584a651746c985eb8",
+  "count": 38,
+  "elapsed_seconds": 14.11,
   "result": "passed",
   "tests": [
     {
@@ -63,6 +63,10 @@
       "suite": "test_vision.Boundaries"
     },
     {
+      "name": "test_demo_ids_refused_for_station",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
       "name": "test_modified_evidence",
       "suite": "test_vision.StandardSeries"
     },
@@ -72,6 +76,10 @@
     },
     {
       "name": "test_repeat_file",
+      "suite": "test_vision.StandardSeries"
+    },
+    {
+      "name": "test_station_form",
       "suite": "test_vision.StandardSeries"
     },
     {
