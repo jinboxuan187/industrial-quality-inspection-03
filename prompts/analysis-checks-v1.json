@@ -1,0 +1,14 @@
+[
+ {"id":"V-AI-1","module":"03-1","prompt":"只根据本次 PCB 误报表选择最该排查的类别，写出类别英文名、误报数和一个回查动作。不能编造物理原因。open 17，short 10，mousebite 46，spur 19，copper 6，pin-hole 9。","source":"D01/run.json","expected":["mousebite","46"]},
+ {"id":"V-AI-2","module":"03-1","prompt":"分析螺钉分类混淆矩阵。行依次为真实正常、异常，列为预测正常、异常，矩阵为 [[37,4],[14,105]]。分别指出误报与漏检数量，给出一个复核动作。","source":"D02/run.json","expected":["4","14"]},
+ {"id":"V-AI-3","module":"03-1","prompt":"标定板在两个不同姿态下的点距标准差为 0.0066 mm。该结果能否证明同一工位、同一姿态的重复性达标？说明还要采什么数据。","source":"PLATE/run.json","expected":["同一","重复"]},
+ {"id":"A-AI-1","module":"03-2","prompt":"泵声分类对同一批 64 条异常录音，旧版本漏检 8 条，新版本漏检 7 条。指出哪一个版本漏检较少，并给出风险提示。不要声称可用于产线。","source":"D04c/run.json","expected":["新","7"]},
+ {"id":"A-AI-2","module":"03-2","prompt":"64 条正常录音在 +6 dB、0 dB、−6 dB 下误报分别为 0、0、10 条。找出误报最高的条件和数量，并建议一个复查方向。","source":"D04c/run.json","expected":["6","10"]},
+ {"id":"A-AI-3","module":"03-2","prompt":"外部数据 D05 在目标域 AUROC 约 0.507，误报率 73.33%。基于这些数字给出是否可直接沿用原工况阈值的判断和一项补测建议，不推断故障原因。","source":"D05c/run.json","expected":["阈值"]},
+ {"id":"M-AI-1","module":"03-3","prompt":"两套独立数据没有同一台泵的采集记录，人工构造的关联只能是 real 还是 synthetic？指出唯一允许的标记和不能据此证明的事项。","source":"FUSION/run.json","expected":["synthetic"]},
+ {"id":"M-AI-2","module":"03-3","prompt":"同一批模拟数据上，视觉 F1 为 0.8193，声音 0.7027，拼接特征 0.9514，逻辑或 0.9787。按 F1 选出最高的方案并说明这种比较的适用边界。","source":"FUSION/run.json","expected":["逻辑或","0.9787"]},
+ {"id":"M-AI-3","module":"03-3","prompt":"一个质检样本的外观合格、尺寸合格、声音异常。规则要求外观和声音不一致时交人工复核。说明冲突发生在哪两项、应保留哪些原始证据。","source":"FUSION/predictions.jsonl","expected":["外观","声音","复核"]},
+ {"id":"G-AI-1","module":"03-4","prompt":"分类模型判定外观异常，视觉语言模型却描述未见异常。文字模型只有辅助说明权，不能改判。说明本例如何记录分歧和后续处置。","source":"VLM/0.json","expected":["复核"]},
+ {"id":"G-AI-2","module":"03-4","prompt":"26 道内部题的质量条款混合检索全部命中了期望出处。没有独立人员抽查。该结果能否当作现场标准已获认可？指出下一项必要的复核。","source":"RAG/run.json","expected":["抽查"]},
+ {"id":"G-AI-3","module":"03-4","prompt":"质量诊断规则规定综合置信度低于 0.60 时强制人工复核，不给确定性故障原因。当前为 0.53。请给出本次处置和禁止生成的内容。","source":"AGENT/golden.jsonl","expected":["复核","原因"]}
+]
